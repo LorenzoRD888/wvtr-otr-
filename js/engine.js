@@ -455,15 +455,18 @@ const Engine = {
         BIF:                     res.BIF || null,
         pointsUsed:              res.pointsUsed || 1
       });
-      if (res.resistance === Infinity)
-        return { total: 0, layers: results, isBarrier: true, error: null };
       totalR += res.resistance;
     }
-    var total = totalR > 0 ? 1 / totalR : 0;
+    // A layer with zero transmission (infinite resistance) makes the whole
+    // structure an absolute barrier: it takes 100 % of the resistance.
+    var infinite = totalR === Infinity;
+    var total = (!infinite && totalR > 0) ? 1 / totalR : 0;
     for (var r = 0; r < results.length; r++) {
-      results[r].resistancePct = totalR > 0 ? (results[r].resistance / totalR) * 100 : 0;
+      results[r].resistancePct = infinite
+        ? (results[r].resistance === Infinity ? 100 : 0)
+        : (totalR > 0 ? (results[r].resistance / totalR) * 100 : 0);
     }
-    return { total: total, layers: results, totalResistance: totalR, isBarrier: false, error: null };
+    return { total: total, layers: results, totalResistance: totalR, isBarrier: infinite, error: null };
   },
 
   validateArrhenius: function(mat) {

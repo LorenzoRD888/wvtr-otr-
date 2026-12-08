@@ -89,7 +89,7 @@ function drawBarChart() {
   for (var i = 0; i < State.calcResult.layers.length; i++) {
     var layer = State.calcResult.layers[i];
     labels.push('L' + (i + 1));
-    barData.push(parseFloat(layer.resistancePct.toFixed(1)));
+    barData.push(isFinite(layer.resistancePct) ? parseFloat(layer.resistancePct.toFixed(1)) : 0);
     colors.push(LAYER_COLORS[i % LAYER_COLORS.length]);
   }
   var prec = getDisplayPrecision();

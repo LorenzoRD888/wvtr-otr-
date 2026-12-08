@@ -162,3 +162,17 @@ test('materials.json: every entry has an id and a name, ids are unique', () => {
     ids.add(String(m.id));
   }
 });
+
+test('calcTotal: a zero-transmission layer (glass, Al foil) gives every layer a resistancePct', () => {
+  const mats = [
+    { id: 1, name: 'Glass', family: 'Other', wvtrValues: [{ value: 0, thickness: 3200, temperature: 38, humidity: 90 }], otrValues: [] },
+    { id: 2, name: 'PE', family: 'PE', wvtrValues: [{ value: 5, thickness: 20, temperature: 38, humidity: 90 }], otrValues: [] }
+  ];
+  const { Engine } = ctx();
+  const r = Engine.calcTotal([{ mid: 2, thick: 20 }, { mid: 1, thick: 3200 }, { mid: 2, thick: 20 }], mats, { temperature: 38, humidity: 90 });
+  assert.equal(r.error, null);
+  assert.equal(r.total, 0);
+  assert.equal(r.isBarrier, true);
+  assert.equal(r.layers.length, 3);
+  assert.equal(JSON.stringify(Array.from(r.layers, l => l.resistancePct)), '[0,100,0]');
+});

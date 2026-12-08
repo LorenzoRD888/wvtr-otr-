@@ -159,7 +159,7 @@ function renderCalc() {
             (res && res.transmissionAtThickness > 0 ? '<span class="badge badge-green">'+res.transmissionAtThickness.toFixed(3)+'</span>' : '')+
             (res && res.isBarrier ? '<span class="badge badge-purple">BARRIER</span>' : '')+
             '</div></div>'+
-            (res ? '<div style="margin-top:.35rem;font-size:.68rem;color:var(--text-light)">R: '+rStr(res.resistance)+' - '+res.resistancePct.toFixed(1)+'%</div>' : '')+
+            (res ? '<div style="margin-top:.35rem;font-size:.68rem;color:var(--text-light)">R: '+rStr(res.resistance)+' - '+(isFinite(res.resistancePct)?res.resistancePct.toFixed(1):'—')+'%</div>' : '')+
             '</div>';
     }
 
@@ -172,6 +172,10 @@ function renderCalc() {
     var resultHTML = '';
     if(State.calcError) {
         resultHTML = '<div class="alert alert-error">'+State.calcError+'</div>';
+    } else if(State.calcResult && !State.calcResult.error && State.calcResult.isBarrier && State.calcResult.total === 0){
+        var zeroL = State.calcResult.layers.filter(function(x){ return x.resistance === Infinity; }).map(function(x){ return escHtml(x.materialName); });
+        resultHTML = '<div class="result-card fade-in"><div class="result-value">≈ 0</div><div class="result-unit">'+unit+'</div></div>' +
+            '<div class="alert alert-info" style="margin-top:.5rem">Absolute barrier: '+zeroL.join(', ')+' has a transmission rate of 0 in the database (e.g. glass or a continuous aluminium foil), so the structure total is effectively zero. Real values depend on edges, seals and pinholes.</div>';
     } else if(hasResult){
         var prec = getDisplayPrecision();
         resultHTML = '<div class="result-card fade-in"><div class="result-value">'+formatWithSigFigs(State.calcResult.total, prec)+'</div><div class="result-unit">'+unit+'</div></div>';
@@ -180,7 +184,7 @@ function renderCalc() {
             var rl = State.calcResult.layers[r];
             var prec2 = getDisplayPrecision();
             var bifStr = (rl.BIF && isFinite(rl.BIF)) ? ' · BIF '+Math.round(rl.BIF)+'×' : '';
-            detail += '<div><strong>'+escHtml(rl.materialName)+'</strong> ('+rl.thickness+'um): '+label+' = '+formatWithSigFigs(rl.transmissionAtThickness, prec2)+' '+unit+' R='+formatWithSigFigs(rl.resistance, prec2)+' '+rl.resistancePct.toFixed(1)+'%'+bifStr+'</div>';
+            detail += '<div><strong>'+escHtml(rl.materialName)+'</strong> ('+rl.thickness+'um): '+label+' = '+formatWithSigFigs(rl.transmissionAtThickness, prec2)+' '+unit+' R='+formatWithSigFigs(rl.resistance, prec2)+' '+(isFinite(rl.resistancePct)?rl.resistancePct.toFixed(1):'—')+'%'+bifStr+'</div>';
         }
         detail += '<div style="padding-top:.25rem;border-top:2px solid #93c5fd;margin-top:.25rem"><strong>Total R:</strong> '+rStr(State.calcResult.totalResistance)+'</div>';
         resultHTML += '<div class="result-detail">'+detail+'</div>';
