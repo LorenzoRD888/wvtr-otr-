@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Builds guides/*.html from guides/src/*.html (body fragments) + one template.
+Run from the site root:  python3 tools/build-guides.py
+Each source file starts with a comment holding the metadata:
+<!-- title: ... | desc: ... | cta: #/calc | cta_text: ... -->
+Ads: one in-article unit after the 2nd <h2> section and one before the CTA,
+only on these content pages (AdSense: no ads on tool screens)."""
+import glob, os, re, html
+
+AD_CLIENT = 'ca-pub-8643763701588437'
+AD_SLOT   = '7492385316'          # display unit; replace with an in-article unit if you create one
+DATE      = '2026-12-08'
+
+HEAD = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — BarrierLab</title>
+<meta name="description" content="{desc}">
+<meta name="author" content="Lorenzo Venturelli">
+<link rel="canonical" href="https://wvtr-otr-calculator.com/guides/{slug}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BarrierLab">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="https://wvtr-otr-calculator.com/guides/{slug}">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="guides.css">
+<script src="../js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{{"@context":"https://schema.org","@type":"{schema}","headline":"{title}","description":"{desc}",
+ "author":{{"@type":"Person","name":"Lorenzo Venturelli","url":"https://wvtr-otr-calculator.com/about.html"}},
+ "publisher":{{"@type":"Organization","name":"BarrierLab","url":"https://wvtr-otr-calculator.com/"}},
+ "datePublished":"{date}","dateModified":"{date}","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/{slug}"}}
+</script>
+</head>
+<body>
+<header class="g-header"><div class="in">
+  <a class="g-brand" href="../">BarrierLab<small>WVTR / OTR Calculator</small></a>
+  <nav><a href="./">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
+</div></header>
+<main>
+<div class="crumbs">{crumbs}</div>
+'''
+FOOT = '''
+{related}
+</main>
+<footer>
+  <a href="../">Calculator</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
+  <div>© 2026 BarrierLab · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
+</footer>
+</body>
+</html>
+'''
+AD = ('\n<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span>'
+      '<ins class="adsbygoogle" style="display:block" data-ad-client="{c}" data-ad-slot="{s}" '
+      'data-ad-format="auto" data-full-width-responsive="true"></ins>'
+      '<script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script></aside>\n').format(c=AD_CLIENT, s=AD_SLOT)
+
+def meta(src):
+    m = re.match(r'\s*<!--(.*?)-->', src, re.S)
+    d = {}
+    for part in m.group(1).split('|'):
+        k, v = part.split(':', 1); d[k.strip()] = v.strip()
+    return d, src[m.end():].strip()
+
+def with_ads(body):
+    h2 = [m.start() for m in re.finditer(r'<h2[ >]', body)]
+    out = body
+    cta = out.find('<a class="cta"')
+    if cta > 0: out = out[:cta] + AD + out[cta:]
+    if len(h2) >= 2: out = out[:h2[1]] + AD + out[h2[1]:]
+    return out
+
+os.chdir(os.path.join(os.path.dirname(__file__), '..'))
+pages = []
+for f in sorted(glob.glob('guides/src/*.html')):
+    d, body = meta(open(f, encoding='utf-8').read())
+    d['slug'] = os.path.basename(f); d['body'] = body; d['order'] = int(d.get('order', 99))
+    pages.append(d)
+pages.sort(key=lambda p: p['order'])
+
+def card(p): return f'<a class="card" href="{p["slug"]}"><h2>{p["title"]}</h2><p>{p["desc"]}</p></a>\n'
+
+for p in pages:
+    related = [q for q in pages if q is not p][:3]
+    rel = '<h2>Related guides</h2>\n<div class="cards">\n' + ''.join(card(q) for q in related) + '</div>'
+    page = HEAD.format(title=p['title'], desc=html.escape(p['desc'], quote=True), slug=p['slug'], client=AD_CLIENT,
+                       schema='TechArticle', date=DATE,
+                       crumbs='<a href="../">Home</a> › <a href="./">Guides</a>')
+    page += with_ads(p['body']) + FOOT.format(related=rel)
+    open('guides/' + p['slug'], 'w', encoding='utf-8').write(page)
+
+idx = HEAD.format(title='Guides: barrier packaging calculations',
+                  desc='Practical guides for packaging engineers: multilayer WVTR/OTR calculation, units, test methods, temperature and humidity effects, coated films, blisters, shelf life and PPWR labelling.',
+                  slug='', client=AD_CLIENT, schema='CollectionPage', date=DATE,
+                  crumbs='<a href="../">Home</a> › Guides')
+idx += ('<h1>Guides</h1>\n<p class="lead">Short, practical explanations of the calculations behind BarrierLab, '
+        'with worked examples and their limits. Written by an industrial chemist working in polymer films.</p>\n'
+        '<div class="cards">\n' + ''.join(card(p) for p in pages) + '</div>\n' + AD)
+idx += FOOT.format(related='')
+open('guides/index.html', 'w', encoding='utf-8').write(idx)
+print('built', len(pages), 'guides')

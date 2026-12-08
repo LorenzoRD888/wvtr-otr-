@@ -1,0 +1,38 @@
+<!-- title: WVTR and OTR units: conversions and normalisation | desc: How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability. | order: 2 -->
+<h1>WVTR and OTR units: conversions and normalisation</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 6 min read</p>
+<p class="lead">Datasheets from Europe, the US and Asia report barrier data in different units, at different thicknesses and sometimes per atmosphere of driving force. Before comparing two films, everything has to be brought to the same basis.</p>
+
+<h2>Transmission rate, permeance and permeability</h2>
+<p>Three quantities are often confused:</p>
+<table>
+<tr><th>Quantity</th><th>What it describes</th><th>Typical unit</th></tr>
+<tr><td>Transmission rate (WVTR, OTR)</td><td>Amount passing through a given film per area and time, at stated conditions</td><td>g/m²·day, cm³/m²·day</td></tr>
+<tr><td>Permeance</td><td>Transmission rate divided by the partial-pressure difference across the film</td><td>cm³/m²·day·atm, g/m²·day·kPa</td></tr>
+<tr><td>Permeability (coefficient)</td><td>Permeance multiplied by thickness: a property of the material, independent of thickness</td><td>cm³·µm/m²·day·atm, cm³·mil/100 in²·day·atm</td></tr>
+</table>
+<p>For OTR, most datasheets quote the rate measured with 100 % oxygen on one side, so the value is effectively "per atmosphere" even when the unit omits it. Packaging in air sees only about 0.21 atm of oxygen, so the real ingress is roughly a fifth of that number.</p>
+
+<h2>Area and gauge conversions</h2>
+<p>100 square inches are 0.064516 m², so</p>
+<div class="formula">1 g/100 in²·day = 15.50 g/m²·day &nbsp;&nbsp;·&nbsp;&nbsp; 1 cm³/100 in²·day = 15.50 cm³/m²·day</div>
+<p>Thickness: 1 mil = 25.4 µm, and in North American film trade "gauge" means hundredths of a mil, so 48 gauge ≈ 12 µm and 92 gauge ≈ 23 µm.</p>
+<div class="example"><strong>Example.</strong> A US datasheet gives OTR = 0.05 cm³/100 in²·day for a 48-gauge metallised PET. In metric: 0.05 × 15.5 = 0.78 cm³/m²·day for that film.</div>
+
+<h2>Normalising by thickness</h2>
+<p>For a homogeneous polymer, transmission rate × thickness is constant at the same conditions. A value at one thickness converts to another as</p>
+<div class="formula">TR(t₂) = TR(t₁) × t₁ / t₂</div>
+<p>Kuraray, for example, quotes EVOH OTR "per 20 µm" (cm³·20 µm/m²·day·atm). For a 5 µm EVOH layer that value is multiplied by 20/5 = 4.</p>
+<div class="note"><strong>Do not normalise coatings.</strong> Metallised, AlO<sub>x</sub> and SiO<sub>x</sub> films owe their barrier to a coating tens of nanometres thick. Their transmission rate does not scale with the substrate thickness, so it must be used as measured.</div>
+
+<h2>Normalising by driving force</h2>
+<p>For water vapour the driving force is the vapour-pressure difference, p<sub>sat</sub>(T) × ΔRH. Two WVTR values at the same temperature but different RH can be compared by scaling with ΔRH — for non-hygroscopic polymers only. 38 °C/90 % RH and 23 °C/85 % RH differ in both temperature and driving force; converting between them needs the Arrhenius law as well (see <a href="arrhenius-barrier-temperature.html">this guide</a>).</p>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li>Mixing a per-20 µm EVOH value with a per-film value of another layer.</li>
+<li>Comparing OTR at 0 % RH with OTR at 85 % RH for EVOH or polyamide — the difference can be an order of magnitude.</li>
+<li>Converting a coated film by thickness.</li>
+<li>Reading "cc" as cm³(STP) of gas: it is a volume at standard conditions, not a mass.</li>
+</ul>
+<a class="cta" href="../#/calc">Enter your layers in the calculator →</a>

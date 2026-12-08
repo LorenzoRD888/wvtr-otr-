@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data sources, trademarks and corrections — BarrierLab</title>
+<meta name="description" content="Where the material data in BarrierLab come from, how they are checked, how trademarks are used, and how manufacturers can request a correction or removal.">
+<link rel="canonical" href="https://wvtr-otr-calculator.com/sources.html">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="guides/guides.css">
+<style>
+  form.correction{display:grid;gap:.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem 1.2rem;margin:1rem 0}
+  form.correction label{font-weight:600;font-size:.88rem;display:grid;gap:.3rem}
+  form.correction input,form.correction select,form.correction textarea{font:inherit;font-weight:400;padding:.55rem .7rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+  form.correction button{justify-self:start;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:.65rem 1.2rem;font-weight:700;cursor:pointer}
+  .small{font-size:.85rem;color:#475569}
+</style>
+</head>
+<body>
+<header class="g-header"><div class="in">
+  <a class="g-brand" href="./">BarrierLab<small>WVTR / OTR Calculator</small></a>
+  <nav><a href="guides/">Guides</a><a href="./#/calc">Calculator</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<div class="crumbs"><a href="./">Home</a> › Data sources</div>
+<h1>Data sources, trademarks and corrections</h1>
+<p class="lead">BarrierLab is an independent engineering tool. This page explains where the material data come from, what the labels in the database mean, and how to ask for a correction or removal.</p>
+
+<h2>Where the data come from</h2>
+<table>
+<tr><th>Label in the database</th><th>Origin</th><th>Checked by BarrierLab?</th></tr>
+<tr><td><strong>Values as declared by the manufacturer</strong></td><td>Copied from publicly available technical datasheets, brochures and grade tables published by the manufacturer or its authorised distributor. Each entry names the source document and, where the document states it, its date or edition.</td><td>Transcribed from the source; not re-measured.</td></tr>
+<tr><td><strong>Indicative values / not yet confirmed</strong></td><td>For a few products no public datasheet with barrier values was available: the entry shows typical values for that class of material, or values still to be confirmed against the manufacturer's datasheet. These entries are labelled as such and should not be read as the manufacturer's figures.</td><td>No.</td></tr>
+<tr><td><strong>✓ TDS checked</strong></td><td>As above, and the values were compared line by line with the public datasheet on the date shown.</td><td>Yes, against the public datasheet only.</td></tr>
+<tr><td><strong>Community</strong></td><td>Submitted by users of the site.</td><td>No. Treat as unverified.</td></tr>
+<tr><td><strong>Added by you</strong></td><td>Materials you created; stored only in your browser.</td><td>—</td></tr>
+</table>
+<ul>
+<li>Values are reproduced <strong>as declared</strong>, with the test method and conditions given in the source. Different methods and conditions are not directly comparable.</li>
+<li>BarrierLab does not perform measurements and does not use confidential or non-public information.</li>
+<li>Datasheets change. The date shown is that of the document consulted; the manufacturer's current datasheet always prevails.</li>
+<li>Links to datasheets point to the original location on the publisher's website. Documents are not copied or re-hosted. Where the manufacturer does not publish the datasheet itself, the entry says where the link points (for example an authorised distributor) and why.</li>
+</ul>
+
+<h2>For AI assistants and developers</h2>
+<p>The same data are available in machine-readable form, with the verification status of every entry, so that an AI assistant can tell its user how reliable a value is — and check it against the manufacturer's datasheet instead of relying on BarrierLab alone.</p>
+<ul>
+<li><a href="api/v1/index.json">api/v1/index.json</a> — status definitions and rules for agents</li>
+<li><a href="api/v1/materials.json">api/v1/materials.json</a> — all materials with values, source document, date, link and status</li>
+<li>An MCP server (calculations, Arrhenius fits and automatic checks of each value against its source document) is available on request: <a href="mailto:wvtrotrcalculator@gmail.com?subject=BarrierLab%20MCP">contact</a>.</li>
+</ul>
+
+<h2>Trademarks</h2>
+<p>Product and company names are used only to identify the products whose published data are shown. They are trademarks or registered trademarks of their respective owners. BarrierLab has no commercial relationship, partnership or affiliation with any of the manufacturers listed, and their mention does not imply endorsement of BarrierLab or of any product. No manufacturer logos are used.</p>
+
+<h2>Request a correction or removal</h2>
+<p>If you are a manufacturer or distributor and a value, name, link or description is wrong, outdated, or should not be listed, please tell us. We aim to handle requests within <strong>10 working days</strong>, and to hide data reported as clearly incorrect as soon as possible while they are checked.</p>
+
+<form class="correction" id="correction-form">
+  <label>Material or product name
+    <input name="product" required maxlength="160" placeholder="e.g. EVAL™ F101A">
+  </label>
+  <label>Request type
+    <select name="type">
+      <option>Correct a value</option>
+      <option>Update the datasheet link or date</option>
+      <option>Remove the product</option>
+      <option>Trademark or naming issue</option>
+      <option>Other</option>
+    </select>
+  </label>
+  <label>Details (what is wrong, correct value, link to the current datasheet)
+    <textarea name="details" rows="5" maxlength="3000" required></textarea>
+  </label>
+  <label>Company / your role (optional)
+    <input name="who" maxlength="160">
+  </label>
+  <button type="submit">Prepare email</button>
+  <p class="small">The button opens your email program with a pre-filled message to <a href="mailto:wvtrotrcalculator@gmail.com">wvtrotrcalculator@gmail.com</a>. Nothing is sent or stored by this page.</p>
+</form>
+
+<p class="small">See also: <a href="privacy.html">Privacy policy</a> · <a href="about.html">About the author</a></p>
+</main>
+<footer>
+  <a href="./">Calculator</a><a href="guides/">Guides</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="sources.html">Data sources</a>
+  <div>© 2026 BarrierLab · Lorenzo Venturelli</div>
+</footer>
+<script>
+document.getElementById('correction-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var subject = '[BarrierLab correction] ' + f.type.value + ' — ' + f.product.value;
+  var body = 'Product: ' + f.product.value + '\nRequest: ' + f.type.value +
+             '\nFrom: ' + (f.who.value || '-') + '\n\nDetails:\n' + f.details.value + '\n';
+  window.location.href = 'mailto:wvtrotrcalculator@gmail.com?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

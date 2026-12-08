@@ -1,0 +1,34 @@
+<!-- title: Predicting barrier performance at other temperatures (Arrhenius) | desc: How WVTR and OTR change with temperature, how to fit an activation energy from datasheet values, why two temperatures are not enough, and how to estimate a whole laminate. | order: 4 -->
+<h1>Predicting barrier performance at other temperatures</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 8 min read</p>
+<p class="lead">Datasheets give transmission rates at one or two standard conditions, but products are stored at 5 °C, 25 °C or 40 °C. Over a limited temperature range, transmission follows the Arrhenius law, which lets you move between temperatures with a single parameter: the activation energy.</p>
+
+<h2>The Arrhenius law for transmission rates</h2>
+<div class="formula">TR(T) = A · exp(−E<sub>a</sub> / R T) &nbsp;&nbsp;⇔&nbsp;&nbsp; ln TR = ln A − (E<sub>a</sub>/R) · (1/T)</div>
+<p>T is the absolute temperature (K) and R = 8.314 J/(mol·K). Plotting ln TR against 1/T gives a straight line whose slope is −E<sub>a</sub>/R. Once E<sub>a</sub> is known, a value measured at T<sub>1</sub> converts to T<sub>2</sub> as</p>
+<div class="formula">TR(T<sub>2</sub>) = TR(T<sub>1</sub>) · exp[ −(E<sub>a</sub>/R) · (1/T<sub>2</sub> − 1/T<sub>1</sub>) ]</div>
+<div class="example"><strong>Example.</strong> A film with E<sub>a</sub> = 40 kJ/mol has 2.2 times the transmission rate at 38 °C that it has at 23 °C (same RH): exp[(40000/8.314)·(1/296.15 − 1/311.15)] = 2.19.</div>
+
+<h2>Apparent activation energy of WVTR</h2>
+<p>For water vapour there is a subtlety. At constant relative humidity the driving force itself grows with temperature, because the saturation vapour pressure rises: from 2.8 kPa at 23 °C to 6.6 kPa at 38 °C, a factor of 2.36. That alone corresponds to about 44 kJ/mol. The activation energy you obtain by fitting WVTR values measured at the same RH is therefore an <strong>apparent</strong> value:</p>
+<div class="formula">E<sub>a,WVTR</sub> (constant RH) ≈ E<sub>p</sub>(H<sub>2</sub>O) + ΔH<sub>vap</sub> &nbsp;&nbsp;(ΔH<sub>vap</sub> ≈ 43–44 kJ/mol)</div>
+<p>Handbook tables usually list E<sub>p</sub>, the activation energy of the pressure-normalised permeability. Do not mix the two. For oxygen the partial pressure is fixed, so the fitted value equals E<sub>p</sub>(O<sub>2</sub>). Polyamides, EVOH, PET and PLA absorb water, so their E<sub>p</sub>(H<sub>2</sub>O) is small or even negative and their apparent WVTR activation energy stays well below that of polyolefins.</p>
+
+<h2>Fitting E<sub>a</sub> from data — and how much to trust it</h2>
+<ul>
+<li><strong>Same humidity.</strong> Mixing 85 % and 90 % RH points confounds humidity with temperature, especially for hygroscopic polymers.</li>
+<li><strong>Same thickness, or normalised.</strong> Convert every point to one reference thickness first.</li>
+<li><strong>At least three temperatures.</strong> With two points the line passes exactly through both: R² = 1 tells you nothing, and there is no way to estimate an uncertainty.</li>
+<li><strong>Look at the confidence interval, not only at R².</strong> With three points the regression has one degree of freedom, and the 95 % interval uses a Student-t value of 12.7, not 1.96. A fit that looks perfect can still carry ±10 kJ/mol or more.</li>
+<li><strong>Stay inside the measured range.</strong> Glass transitions (PET ≈ 70–80 °C, PLA ≈ 55–60 °C, EVOH when wet) and melting of polyolefins break the straight line.</li>
+</ul>
+<p>The Arrhenius predictor in BarrierLab reports E<sub>a</sub> with its 95 % confidence interval, a fit-quality rating (high / good / poor / unverified for two temperatures) and a 95 % prediction interval at the target temperature.</p>
+
+<h2>A whole laminate</h2>
+<p>Each layer has its own activation energy, so the laminate does not follow a single Arrhenius line exactly. Close to the reference temperature it behaves like one with a resistance-weighted average:</p>
+<div class="formula">E<sub>a,eff</sub> = Σ (R<sub>i</sub> · E<sub>a,i</sub>) / Σ R<sub>i</sub></div>
+<p>The layers that carry most of the resistance dominate. The calculator shows E<sub>a,eff</sub> under every result, uses measured fits where the database has them and family-typical values elsewhere (labelled "estimated"), and lists the expected transmission rate at 5, 23, 30 and 40 °C with a range.</p>
+
+<a class="cta" href="../#/arrhenius">Open the Arrhenius predictor →</a>
+
+<p class="refs">Further reading: Brandrup, Immergut, Grulke (eds.), <em>Polymer Handbook</em>, chapter on permeability and diffusion data; Robertson, <em>Food Packaging: Principles and Practice</em>; Siracusa, "Food packaging permeability behaviour: a report", Int. J. Polym. Sci. (2012).</p>

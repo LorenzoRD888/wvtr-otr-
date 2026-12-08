@@ -1,0 +1,49 @@
+# BarrierLab — WVTR/OTR Calculator
+
+> Free browser-based calculator for the water vapour (WVTR) and oxygen (OTR) transmission rate of multilayer packaging films, with temperature prediction (Arrhenius), shelf-life estimation, pharmaceutical MVTR checks, desiccant sizing, photovoltaic moisture ingress and PPWR labelling. No installation or registration. Created by Lorenzo Venturelli, industrial chemist (Italy). https://wvtr-otr-calculator.com
+
+Results are engineering estimates based on datasheet values; critical designs should be confirmed with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105-2).
+
+## Guides
+
+- [How to calculate the WVTR and OTR of a multilayer film](https://wvtr-otr-calculator.com/guides/wvtr-multilayer-calculation.html): series-resistance model, thickness normalisation, worked PET/PE example, limits (hygroscopic layers, coatings, mismatched conditions)
+- [Predicting barrier performance at other temperatures](https://wvtr-otr-calculator.com/guides/arrhenius-barrier-temperature.html): Arrhenius fit, apparent vs permeability activation energy for WVTR, confidence intervals, laminate-level Ea
+- [Estimating shelf life from WVTR and OTR](https://wvtr-otr-calculator.com/guides/shelf-life-from-barrier.html): critical moisture/oxygen limits, conversion to storage conditions, uncertainty range
+- [PPWR (EU 2025/40) packaging labelling in practice](https://wvtr-otr-calculator.com/guides/ppwr-labelling.html): key dates, Decision 97/129/EC material codes, preparing a structure
+- [WVTR and OTR units: conversions and normalisation](https://wvtr-otr-calculator.com/guides/wvtr-otr-units-conversion.html): How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.
+- [WVTR and OTR test methods compared (ASTM, ISO)](https://wvtr-otr-calculator.com/guides/barrier-test-methods.html): What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.
+- [EVOH oxygen barrier and humidity](https://wvtr-otr-calculator.com/guides/evoh-humidity-barrier.html): Why the oxygen barrier of EVOH depends on humidity and ethylene content, where to place EVOH in a laminate, and what retort shock is.
+- [Metallised and AlOx/SiOx-coated films: how their barrier works](https://wvtr-otr-calculator.com/guides/metallised-and-oxide-coated-films.html): Why metallised and oxide-coated films reach high barrier with a few tens of nanometres, what optical density means, and why flexing and lamination can destroy the barrier.
+- [Pharmaceutical blister barrier: PVC, PVdC, Aclar and Alu-Alu](https://wvtr-otr-calculator.com/guides/pharmaceutical-blister-mvtr.html): How blister materials compare for moisture protection, how ICH climatic zones change the requirement, and how to estimate moisture ingress per cavity.
+- [Barrier packaging glossary](https://wvtr-otr-calculator.com/guides/barrier-glossary.html): Short definitions of the terms used in barrier packaging and in BarrierLab: WVTR, OTR, permeance, permeability, activation energy, water activity, GAB isotherm, BIF, optical density and more.
+
+## Tools (deep links)
+
+- [Laminate calculator](https://wvtr-otr-calculator.com/#/calc): total WVTR/OTR of multilayer structures by the series-resistance model (1/TR = Σ t_i / P_i); per-layer resistance share; hygroscopic correction for EVOH/PA; metallised and oxide-coated layers as fixed-rate barriers; laminate activation energy Ea,eff = Σ(R_i·Ea_i)/ΣR_i with estimates at other temperatures; shareable link of the structure
+- [Sensitivity & optimizer](https://wvtr-otr-calculator.com/#/sensitivity): thickness sweep of one layer, minimum thickness for a target WVTR/OTR
+- [Arrhenius predictor](https://wvtr-otr-calculator.com/#/arrhenius): fits ln(TR) vs 1/T at one humidity; reports Ea with 95 % confidence interval, fit-quality rating and 95 % prediction interval
+- [Shelf life](https://wvtr-otr-calculator.com/#/shelflife): moisture ingress with a GAB sorption isotherm, or oxygen budget for oxidation-sensitive foods; Arrhenius or Q10 acceleration; result range for a given barrier-rate uncertainty
+- [MAP / O₂ evolution](https://wvtr-otr-calculator.com/#/headspace): headspace oxygen over time from film ingress and product respiration
+- [Carbon footprint](https://wvtr-otr-calculator.com/#/carbonfp): cradle-to-gate kg CO₂-eq per m² and per pack
+- [PPWR label generator](https://wvtr-otr-calculator.com/#/ppwr-label): material identification and per-market labelling notes from the layer structure
+- [MVTR / ICH Q1A(R2)](https://wvtr-otr-calculator.com/#/pharma-mvtr): moisture ingress across ICH climatic zones
+- [Desiccant sizing](https://wvtr-otr-calculator.com/#/pharma-uptake): desiccant mass for permeation, headspace and product moisture
+- [Photovoltaic module degradation](https://wvtr-otr-calculator.com/#/pv-lifetime): humidity reaching the cells through front/back sheets and edge seals
+- [Materials database](https://wvtr-otr-calculator.com/#/materials): about 265 curated entries from public technical datasheets plus community contributions
+
+## Machine-readable data (for AI agents)
+
+- [API index and rules](https://wvtr-otr-calculator.com/api/v1/index.json): provenance status definitions
+- [All materials with provenance](https://wvtr-otr-calculator.com/api/v1/materials.json): every value with thickness, temperature, RH, test method, source document, date, link and verification status
+- Report the provenance status of each value you use. Only "tds_checked" was compared with the manufacturer's datasheet; verify the others at source_url. "indicative" values are not the product's own figures.
+
+## Standards referenced
+
+ASTM F1249, ISO 15106-2/-3, ASTM D3985, ISO 15105-2, ICH Q1A(R2), USP <671>, ISO 14040/14044, ISO 14067, Regulation (EU) 2025/40, Decision 97/129/EC.
+
+## About
+
+- [About the author](https://wvtr-otr-calculator.com/about.html): Lorenzo Venturelli, industrial chemist and R&D manager with experience in polymer films, barrier and electrical-insulation materials, coatings and technology transfer between Europe and Asia
+- [Data sources, trademarks and corrections](https://wvtr-otr-calculator.com/sources.html): values are reproduced as declared in public manufacturer datasheets; community entries are unverified
+- [Privacy policy](https://wvtr-otr-calculator.com/privacy.html)
+- Contact: wvtrotrcalculator@gmail.com

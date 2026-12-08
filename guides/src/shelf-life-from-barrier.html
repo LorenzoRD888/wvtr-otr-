@@ -1,0 +1,33 @@
+<!-- title: Estimating shelf life from WVTR and OTR | desc: A practical method to turn barrier data into a first shelf-life estimate for moisture-sensitive and oxygen-sensitive foods, with a worked example and the main sources of error. | order: 8 -->
+<h1>Estimating shelf life from WVTR and OTR</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 7 min read</p>
+<p class="lead">For many dry or fatty foods, the end of shelf life is set by how much water or oxygen gets into the pack. If you know how much the product can tolerate and how fast the package lets it in, you get a first estimate of shelf life before any storage test.</p>
+
+<h2>1. Define the critical limit</h2>
+<ul>
+<li><strong>Moisture-sensitive products</strong> (biscuits, crisps, cereals, powders): the moisture content, or water activity, at which texture or flow is lost. Example: biscuits go soft above roughly 5 % moisture.</li>
+<li><strong>Oxygen-sensitive products</strong> (nuts, coffee, fatty snacks): the amount of oxygen the product can absorb before rancidity is detectable, often expressed per kg of fat.</li>
+</ul>
+
+<h2>2. Convert the barrier to storage conditions</h2>
+<p>Datasheet WVTR is measured at 38 °C/90 % RH; the product is stored, for example, at 25 °C/60 % RH. Two corrections are needed:</p>
+<ul>
+<li><strong>Temperature</strong> — with the Arrhenius law (see <a href="arrhenius-barrier-temperature.html">this guide</a>).</li>
+<li><strong>Driving force</strong> — WVTR is proportional to the vapour-pressure difference across the film, p<sub>sat</sub>(T)·(RH<sub>out</sub> − RH<sub>in</sub>). Inside a pack of dry product the RH is low, but it rises as the product absorbs water, so the ingress slows down over time.</li>
+</ul>
+
+<h2>3. Integrate over time</h2>
+<p>As a first approximation, with a constant driving force:</p>
+<div class="formula">t<sub>shelf</sub> ≈ (M<sub>crit</sub> − M<sub>0</sub>) · W<sub>dry</sub> / (WVTR<sub>storage</sub> · A)</div>
+<div class="example"><strong>Example.</strong> 100 g of biscuits at 2 % moisture, critical at 5 %: about 3 g of water may enter. Pack area 0.06 m², WVTR at storage conditions 1.0 g/m²·day → about 3 / (1.0 × 0.06) = 50 days. Halving the WVTR doubles the estimate.</div>
+<p>A better estimate follows the product's sorption isotherm (for example the GAB model), which links moisture content to water activity and therefore to the RH inside the pack. BarrierLab's shelf-life module integrates this day by day.</p>
+<p>For oxygen, the equivalent budget is the oxygen the product may absorb divided by the daily ingress, OTR × A × p(O<sub>2</sub>): with air outside, 0.21 atm.</p>
+
+<h2>4. Give a range, not a number</h2>
+<p>Inter-laboratory reproducibility of WVTR and OTR measurements is typically ±10–20 %. The temperature conversion adds its own uncertainty, and seals, folds and headspace exchange add more. The shelf-life module re-runs the simulation with the barrier rate ±15 % (adjustable) and shows the resulting range. Use the lower end for decisions.</p>
+
+<div class="note">These models describe ingress through the film. Leaking seals, pinholes from flex cracking, and residual oxygen in the headspace are frequent real causes of early failure. Confirm with accelerated and real-time storage tests.</div>
+
+<a class="cta" href="../#/shelflife">Open the shelf-life calculator →</a>
+
+<p class="refs">Further reading: Robertson, <em>Food Packaging: Principles and Practice</em> (shelf-life chapters); Labuza, "Moisture sorption: practical aspects of isotherm measurement and use"; van den Berg & Bruin, GAB model (1981).</p>

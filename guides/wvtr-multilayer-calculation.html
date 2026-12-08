@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to calculate the WVTR and OTR of a multilayer film — BarrierLab</title>
+<meta name="description" content="The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).">
+<meta name="author" content="Lorenzo Venturelli">
+<link rel="canonical" href="https://wvtr-otr-calculator.com/guides/wvtr-multilayer-calculation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BarrierLab">
+<meta property="og:title" content="How to calculate the WVTR and OTR of a multilayer film">
+<meta property="og:description" content="The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).">
+<meta property="og:url" content="https://wvtr-otr-calculator.com/guides/wvtr-multilayer-calculation.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="guides.css">
+<script src="../js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8643763701588437" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"How to calculate the WVTR and OTR of a multilayer film","description":"The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).",
+ "author":{"@type":"Person","name":"Lorenzo Venturelli","url":"https://wvtr-otr-calculator.com/about.html"},
+ "publisher":{"@type":"Organization","name":"BarrierLab","url":"https://wvtr-otr-calculator.com/"},
+ "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/wvtr-multilayer-calculation.html"}
+</script>
+</head>
+<body>
+<header class="g-header"><div class="in">
+  <a class="g-brand" href="../">BarrierLab<small>WVTR / OTR Calculator</small></a>
+  <nav><a href="./">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
+</div></header>
+<main>
+<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
+<h1>How to calculate the WVTR and OTR of a multilayer film</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 7 min read</p>
+<p class="lead">A laminate lets less water vapour or oxygen through than any of its layers alone. If each layer's transmission rate is known at the same test condition, the laminate value follows from one simple rule: resistances in series add up.</p>
+
+<h2>The series-resistance model</h2>
+<p>In steady state the same flux of water or oxygen crosses every layer. Each layer opposes that flux with a resistance equal to the inverse of its transmission rate at the thickness actually used. Just like electrical resistors in series, the resistances add:</p>
+<div class="formula">1 / TR<sub>laminate</sub> = Σ 1 / TR<sub>i</sub> = Σ R<sub>i</sub></div>
+<p>TR is the transmission rate (WVTR in g/m²·day, OTR in cm³/m²·day). The rule only holds when every TR<sub>i</sub> refers to the <strong>same temperature and relative humidity</strong>, and to the same test method family.</p>
+
+
+<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<h2>Step 1 — bring each layer to the thickness you use</h2>
+<p>Datasheets report a transmission rate at a reference thickness. For a homogeneous polymer, the product <em>TR × thickness</em> (the permeance coefficient) is constant, so</p>
+<div class="formula">TR<sub>i</sub>(t) = TR<sub>ref</sub> × t<sub>ref</sub> / t &nbsp;&nbsp;⇒&nbsp;&nbsp; R<sub>i</sub> = t / (TR<sub>ref</sub> × t<sub>ref</sub>)</div>
+<p>Doubling a layer doubles its resistance and halves its own transmission rate.</p>
+
+<h2>Step 2 — add the resistances</h2>
+<div class="example">
+<strong>Worked example — PET 12 µm / LDPE 50 µm at 38 °C, 90 % RH</strong>
+<table>
+<tr><th>Layer</th><th>Datasheet value</th><th>Resistance R = t / (TR·t<sub>ref</sub>)</th><th>Share</th></tr>
+<tr><td>PET 12 µm</td><td>WVTR 40 g/m²·day at 12 µm</td><td>12 / (40 × 12) = 0.025</td><td>9 %</td></tr>
+<tr><td>LDPE 50 µm</td><td>WVTR 8 g/m²·day at 25 µm</td><td>50 / (8 × 25) = 0.250</td><td>91 %</td></tr>
+<tr><th>Laminate</th><th></th><th>R = 0.275 → WVTR = 1/0.275 = <strong>3.6 g/m²·day</strong></th><th></th></tr>
+</table>
+<p>The polyethylene carries 91 % of the moisture resistance: making the PET thicker would barely change the result; making the sealant thicker would.</p>
+</div>
+<p>The share of resistance per layer is the most useful design number. The layer with the largest share is the one worth optimising; layers with a few percent can be chosen for cost, sealing or stiffness instead.</p>
+
+<h2>Oxygen: the same rule, a different hierarchy</h2>
+<p>For OTR the ranking of materials changes completely. A few micrometres of EVOH or a metallised/AlO<sub>x</sub> layer usually dominate the oxygen barrier, while polyolefins contribute almost nothing. With hypothetical values at the same condition — PET 12 µm at 110 cm³/m²·day, EVOH 5 µm at 1.2, PE 50 µm at 3000 — the EVOH carries about 99 % of the resistance and the laminate OTR is ≈ 1.2 cm³/m²·day.</p>
+
+<h2>When the simple model is not enough</h2>
+<h3>Hygroscopic barrier layers (EVOH, PA)</h3>
+<p>Water plasticises EVOH and polyamides, so their oxygen permeability rises steeply with humidity. The humidity the EVOH actually "sees" depends on the layers around it: an EVOH buried between polyolefins stays drier than an EVOH next to a moist product. The calculator applies an exponential humidity correction, P = P<sub>ref</sub>·exp(β·ΔRH), when the material entry provides β.</p>
+<h3>Metallised and oxide-coated films</h3>
+<p>The barrier of MET-PET, AlO<sub>x</sub> and SiO<sub>x</sub> comes from a coating tens of nanometres thick, and transmission goes through its defects. It does not scale with the substrate thickness, so these layers must be entered as a fixed transmission rate, not normalised by thickness. Flex-cracking and lamination can degrade them substantially.</p>
+<h3>Mismatched test conditions</h3>
+<p>WVTR is often quoted at 38 °C / 90 % RH and sometimes at 23 °C / 85 % RH; OTR at 23 °C with 0 %, 50 % or 85 % RH. Combining values from different conditions is the most common error. Convert first (temperature with Arrhenius, humidity with care), or use data measured at the same condition. The calculator only offers conditions common to all selected layers for this reason.</p>
+<h3>Adhesives, coatings and interfaces</h3>
+<p>Lamination adhesives and primers add a small resistance that the model can include as an extra layer. Delamination, pinholes, flex damage and seals are not described by the model: a package can perform far worse than its film.</p>
+
+
+<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<a class="cta" href="../#/calc">Try it in the laminate calculator →</a>
+
+<h2>Checklist</h2>
+<ul>
+<li>All layers at the same temperature, RH and method family.</li>
+<li>Polymers normalised by thickness; coatings entered as fixed values.</li>
+<li>Look at the resistance share before changing thicknesses.</li>
+<li>Check hygroscopic layers at the real humidity of use.</li>
+<li>Validate the final structure with a measurement on the laminate.</li>
+</ul>
+<p class="refs">Further reading: ASTM F1249 (WVTR, modulated IR sensor); ISO 15106 (WVTR); ASTM D3985 and ISO 15105-2 (OTR, coulometric sensor); Crank, <em>The Mathematics of Diffusion</em>.</p>
+<h2>Related guides</h2>
+<div class="cards">
+<a class="card" href="wvtr-otr-units-conversion.html"><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p></a>
+<a class="card" href="barrier-test-methods.html"><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p></a>
+<a class="card" href="arrhenius-barrier-temperature.html"><h2>Predicting barrier performance at other temperatures (Arrhenius)</h2><p>How WVTR and OTR change with temperature, how to fit an activation energy from datasheet values, why two temperatures are not enough, and how to estimate a whole laminate.</p></a>
+</div>
+</main>
+<footer>
+  <a href="../">Calculator</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
+  <div>© 2026 BarrierLab · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
+</footer>
+</body>
+</html>

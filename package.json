@@ -1,0 +1,8 @@
+{
+  "name": "barrierlab",
+  "private": true,
+  "description": "BarrierLab — WVTR/OTR calculator (static site). No build step.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

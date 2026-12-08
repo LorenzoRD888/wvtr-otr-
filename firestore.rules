@@ -1,0 +1,128 @@
+rules_version = '2';
+
+// =====================================================================
+// BarrierLab (wvtr-community) — Firestore security rules
+//
+// Deploy:  firebase deploy --only firestore:rules
+//   or paste into Firebase console → Firestore → Rules → Publish.
+// Before publishing: Authentication → Sign-in method → enable "Anonymous".
+// Test first in the console's Rules Playground (see SECURITY.md).
+//
+// Model
+//   • Every browser signs in anonymously → request.auth.uid identifies it.
+//   • materials/            public read; create by anyone signed in; edits
+//                           only by the author (authorUid) or an admin;
+//                           counters only in +1 steps; one vote per user.
+//   • admins/{uid}          create by hand in the console for your own uid.
+//   • Nothing else is readable or writable: there is no private data on the
+//     server (personal laminates/materials stay in the user's browser).
+// =====================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(me())); }
+
+    function str(v, max) { return v is string && v.size() <= max; }
+    function noTags(v)   { return !v.matches('.*[<>].*'); }
+    function okUrl(v)    { return v == '' || (str(v, 500) && v.matches('^https?://.*')); }
+    function changed()   { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // -----------------------------------------------------------------
+    // Community materials
+    // -----------------------------------------------------------------
+    function contentKeys() {
+      return ['name','family','application','testMethodWVTR','testMethodOTR','isMetallized',
+              'hygroscopicBetaWVTR','hygroscopicRefRHWVTR','hygroscopicBetaOTR','hygroscopicRefRHOTR',
+              'wvtrValues','otrValues','validConditions','author','company','tdsLink','updatedAt'];
+    }
+    function validMaterial(d) {
+      return str(d.name, 120) && d.name.size() > 0 && noTags(d.name)
+          && str(d.family, 40) && str(d.application, 40)
+          && str(d.author, 80) && noTags(d.author)
+          && str(d.company, 120) && noTags(d.company)
+          && str(d.testMethodWVTR, 80) && str(d.testMethodOTR, 80)
+          && okUrl(d.tdsLink)
+          && d.isMetallized is bool
+          && d.wvtrValues is list && d.wvtrValues.size() <= 100
+          && d.otrValues is list && d.otrValues.size() <= 100
+          && d.validConditions is list && d.validConditions.size() <= 100;
+    }
+    function votesOf(d) { return d.get('reliabilityVotes', {'up': 0, 'down': 0}); }
+    function voteBefore(matId) {
+      return exists(/databases/$(database)/documents/materials/$(matId)/votes/$(me()))
+             ? get(/databases/$(database)/documents/materials/$(matId)/votes/$(me())).data.type : 'none';
+    }
+    function voteAfter(matId) {
+      return existsAfter(/databases/$(database)/documents/materials/$(matId)/votes/$(me()))
+             ? getAfter(/databases/$(database)/documents/materials/$(matId)/votes/$(me())).data.type : 'none';
+    }
+    function delta(before, after, kind) {
+      return (after == kind ? 1 : 0) - (before == kind ? 1 : 0);
+    }
+    function validVoteChange(matId) {
+      let b = voteBefore(matId);
+      let a = voteAfter(matId);
+      let vb = votesOf(resource.data);
+      let va = request.resource.data.reliabilityVotes;
+      return b != a
+          && va.get('up', 0)   == vb.get('up', 0)   + delta(b, a, 'up')
+          && va.get('down', 0) == vb.get('down', 0) + delta(b, a, 'down');
+    }
+
+    match /materials/{matId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(contentKeys().concat(['createdAt', 'authorUid']))
+        && request.resource.data.authorUid == me()
+        && validMaterial(request.resource.data);
+
+      allow update: if signedIn() && (
+          // author edits the content (legacy docs without authorUid: admin only)
+          (resource.data.get('authorUid', '') == me()
+            && changed().hasOnly(contentKeys())
+            && validMaterial(request.resource.data))
+          // usage counter: +1 per write
+       || (changed().hasOnly(['usageCount', 'lastUsageMonth'])
+            && request.resource.data.usageCount == resource.data.get('usageCount', 0) + 1
+            && str(request.resource.data.lastUsageMonth, 7))
+          // reliability vote: counters must match the voter's vote document
+       || (changed().hasOnly(['reliabilityVotes']) && validVoteChange(matId))
+       || isAdmin()
+      );
+
+      allow delete: if isAdmin();
+
+      match /votes/{voterId} {
+        allow read: if signedIn() && voterId == me();
+        // The vote document may only change together with the counters
+        // (same batch); validVoteChange() on the material checks the numbers.
+        allow create, update: if signedIn() && voterId == me()
+          && request.resource.data.keys().hasOnly(['type'])
+          && request.resource.data.type in ['up', 'down']
+          && getAfter(/databases/$(database)/documents/materials/$(matId)).data.get('reliabilityVotes', {})
+             != get(/databases/$(database)/documents/materials/$(matId)).data.get('reliabilityVotes', {});
+        allow delete: if signedIn() && voterId == me()
+          && getAfter(/databases/$(database)/documents/materials/$(matId)).data.get('reliabilityVotes', {})
+             != get(/databases/$(database)/documents/materials/$(matId)).data.get('reliabilityVotes', {});
+      }
+    }
+
+    // New measurement conditions proposed for a community material
+    match /pending_conditions/{id} {
+      allow create: if signedIn()
+        && str(request.resource.data.materialName, 120)
+        && request.resource.data.type in ['wvtr', 'otr', 'co2']
+        && request.resource.data.value is number
+        && request.resource.data.thickness is number;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Admin list: managed by hand in the Firebase console
+    match /admins/{id} {
+      allow read, write: if false;
+    }
+  }
+}

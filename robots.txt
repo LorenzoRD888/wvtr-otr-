@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wvtr-otr-calculator.com/sitemap.xml

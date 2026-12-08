@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BarrierLab — Free WVTR &amp; OTR Calculator for Multilayer Packaging Films</title>
+  <meta name="description" content="Free online WVTR and OTR calculator for multilayer packaging films: series-resistance laminate model, Arrhenius temperature prediction, shelf life, ICH Q1A(R2) MVTR, desiccant sizing and PPWR labelling. 260+ curated materials.">
+  <meta name="author" content="Lorenzo Venturelli">
+  <link rel="canonical" href="https://wvtr-otr-calculator.com/">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BarrierLab">
+  <meta property="og:title" content="BarrierLab — Free WVTR &amp; OTR Calculator">
+  <meta property="og:description" content="Calculate the water vapour and oxygen transmission rate of any multilayer film, predict shelf life and check PPWR labelling. Free, no registration.">
+  <meta property="og:url" content="https://wvtr-otr-calculator.com/">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BarrierLab — WVTR/OTR Calculator",
+    "url": "https://wvtr-otr-calculator.com/",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Any (web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "author": { "@type": "Person", "name": "Lorenzo Venturelli", "url": "https://wvtr-otr-calculator.com/about.html" },
+    "description": "Browser-based calculator for water vapour (WVTR) and oxygen (OTR) transmission rates of multilayer packaging films, with Arrhenius temperature prediction, shelf-life, pharmaceutical MVTR and PPWR labelling tools."
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><path d='M50 20 L70 55 A25 25 0 1 1 30 55 Z' fill='white'/></svg>">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <!-- Bump on every deploy: lazily-loaded modules use it to bypass stale caches -->
+  <script>window.APP_VERSION = '2026-12-08';</script>
+
+  <!-- Google AdSense: site ownership only. Ads are shown on the guide pages
+       (content), never on the calculator screens — see tools/build-guides.py.
+       Keep "Auto ads" OFF in AdSense, or exclude this page. -->
+  <meta name="google-adsense-account" content="ca-pub-8643763701588437">
+
+  <!-- Google Analytics 4 — inactive until a Measurement ID is set in js/analytics.js -->
+  <script src="js/analytics.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="verified.js"></script>
+  <script src="source-checks.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Resolved by the Firebase module below once auth is ready (or failed) -->
+  <script>window.fbReady = new Promise(function (r) { window._fbResolve = r; });</script>
+</head>
+<body>
+
+<!-- ================================================================
+     🔥 FIREBASE — public community database + anonymous auth
+     Security is enforced by firestore.rules (see repository root);
+     the API key below is a public identifier, not a secret.
+     ================================================================ -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, deleteDoc,
+           query, orderBy, updateDoc, doc, increment, writeBatch, Timestamp }
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged }
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { initializeAppCheck, ReCaptchaV3Provider }
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js";
+
+  const firebaseConfig = {
+    apiKey:            "AIzaSyA6qFSRGcknbBbjVzV4F3CoLkdBA_fqkvk",
+    authDomain:        "wvtr-community.firebaseapp.com",
+    projectId:         "wvtr-community",
+    storageBucket:     "wvtr-community.firebasestorage.app",
+    messagingSenderId: "317445771576",
+    appId:             "1:317445771576:web:62908e2b54fbbcb08ab1cd"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  try {
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider('6LdbV_osAAAAAKcvWRUyaS94L8xVaVcKioxCI72i'),
+      isTokenAutoRefreshEnabled: true
+    });
+  } catch (e) { console.warn('App Check init failed:', e); }
+
+  const db   = getFirestore(app);
+  const auth = getAuth(app);
+
+  window.communityDB  = db;
+  window.fbAddDoc     = addDoc;
+  window.fbGetDocs    = getDocs;
+  window.fbGetDoc     = getDoc;
+  window.fbSetDoc     = setDoc;
+  window.fbDeleteDoc  = deleteDoc;
+  window.fbCollection = collection;
+  window.fbQuery      = query;
+  window.fbOrderBy    = orderBy;
+  window.fbUpdateDoc  = updateDoc;
+  window.fbDoc        = doc;
+  window.fbIncrement  = increment;
+  window.fbWriteBatch = writeBatch;
+  window.fbTimestamp  = Timestamp;
+
+  // ── Anonymous auth: gives every browser a verifiable uid that the
+  //    Firestore rules can check (ownership of materials, laminates, votes).
+  let _uid = null;
+  window.getAuthUid = function () { return _uid; };
+  onAuthStateChanged(auth, function (user) {
+    if (user) {
+      _uid = user.uid;
+      console.log('🔐 Signed in anonymously, uid:', _uid);
+      window._fbResolve(true);
+    }
+  });
+  signInAnonymously(auth).catch(function (e) {
+    console.warn('Anonymous sign-in failed — community writes disabled:', e.code || e);
+    window._fbResolve(false);
+  });
+
+  // Legacy per-browser id (pre-auth); kept for older code paths that read it.
+  window.getOrCreateUserId = function() {
+    let id = localStorage.getItem('wvtr_uid');
+    if(!id) {
+      id = 'anon_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      localStorage.setItem('wvtr_uid', id);
+    }
+    return id;
+  };
+
+  function needAuth() {
+    if (!_uid) throw new Error('Not connected to the community database (sign-in unavailable).');
+    return _uid;
+  }
+
+  // ── Save material to community ──────────────────────────────────
+  window.saveToCommunity = async function(mat) {
+    try {
+      const uid = needAuth();
+      if (window.sanitizeMaterial) mat = Object.assign({}, mat, window.sanitizeMaterial(mat));
+      const payload = {
+        name:                  String(mat.name || '').slice(0, 120),
+        family:                mat.family              || "Other",
+        application:           mat.application         || "neutral",
+        testMethodWVTR:        mat.testMethodWVTR      || "",
+        testMethodOTR:         mat.testMethodOTR       || "",
+        isMetallized:          !!mat.isMetallized,
+        hygroscopicBetaWVTR:   mat.hygroscopicBetaWVTR || 0,
+        hygroscopicRefRHWVTR:  mat.hygroscopicRefRHWVTR|| 50,
+        hygroscopicBetaOTR:    mat.hygroscopicBetaOTR  || 0,
+        hygroscopicRefRHOTR:   mat.hygroscopicRefRHOTR || 50,
+        wvtrValues:            mat.wvtrValues          || [],
+        otrValues:             mat.otrValues           || [],
+        validConditions:       mat.validConditions     || [],
+        author:                String(mat.author || "Community").slice(0, 80),
+        company:               String(mat.company || "").slice(0, 120),
+        tdsLink:               /^https?:\/\//i.test(mat.tdsLink || '') ? mat.tdsLink : "",
+        updatedAt:             new Date().toISOString()
+      };
+      let docRef;
+      if(mat.firebaseDocId) {
+        await updateDoc(doc(db, "materials", mat.firebaseDocId), payload);
+        docRef = { id: mat.firebaseDocId };
+      } else {
+        payload.createdAt = new Date().toISOString();
+        payload.authorUid = uid;
+        docRef = await addDoc(collection(db, "materials"), payload);
+      }
+      return { success: true, id: docRef.id };
+    } catch(e) {
+      console.error("❌ Save error:", e);
+      const msg = e && e.code === 'permission-denied'
+        ? 'Only the author of this community material can edit it.'
+        : (e.message || String(e));
+      return { success: false, error: msg };
+    }
+  };
+
+  // ── Load materials from community ──────────────────────────────
+  window.loadFromCommunity = async function() {
+    try {
+      const snapshot = await getDocs(query(collection(db, "materials"), orderBy("createdAt", "desc")));
+      const mats = [];
+      snapshot.forEach(d => {
+        const data = d.data();
+        if(data.testMethod && !data.testMethodWVTR && !data.testMethodOTR) {
+          data.testMethodWVTR = data.testMethod;
+          data.testMethodOTR  = data.testMethod;
+        }
+        const clean = window.sanitizeMaterial ? window.sanitizeMaterial : (x => x);
+        mats.push(clean({
+          id:               'fb_' + d.id,
+          firebaseDocId:    d.id,
+          ...data,
+          testMethod:       data.testMethod         || "",
+          author:           data.author             || "Community",
+          company:          data.company            || "",
+          tdsLink:          /^https?:\/\//i.test(data.tdsLink || '') ? data.tdsLink : "",
+          isMetallized:     data.isMetallized       || false,
+          isCommunity:      true,
+          isMine:           !!(_uid && data.authorUid === _uid),
+          usageCount:       data.usageCount         || 0,
+          lastUsageMonth:   data.lastUsageMonth     || '',
+          reliabilityVotes: data.reliabilityVotes   || { up: 0, down: 0 }
+        }));
+      });
+      return mats;
+    } catch(e) {
+      console.error("❌ Load error:", e);
+      return null;   // null = failed (≠ empty collection)
+    }
+  };
+
+  // ── Reliability vote: one vote per user, enforced by the rules.
+  //    The vote document and the counters change in a single batch.
+  //    newType: 'up' | 'down' | null (remove vote). Returns the vote now stored.
+  window.castVote = async function(docId, newType) {
+    const uid = needAuth();
+    const matRef  = doc(db, 'materials', docId);
+    const voteRef = doc(db, 'materials', docId, 'votes', uid);
+    const prevSnap = await getDoc(voteRef);
+    const prev = prevSnap.exists() ? prevSnap.data().type : null;
+    if (prev === newType) newType = null;           // clicking the same vote again removes it
+    if (!prev && !newType) return null;
+    const batch = writeBatch(db);
+    const upd = {};
+    if (prev)    upd['reliabilityVotes.' + prev]    = increment(-1);
+    if (newType) upd['reliabilityVotes.' + newType] = increment(1);
+    batch.update(matRef, upd);
+    if (newType) batch.set(voteRef, { type: newType });
+    else         batch.delete(voteRef);
+    await batch.commit();
+    return newType;
+  };
+
+  window.recordCommunityUsage = async function(docId, month) {
+    if (!_uid) return;
+    await updateDoc(doc(db, 'materials', docId), { usageCount: increment(1), lastUsageMonth: month });
+  };
+
+</script>
+
+<!-- ================================================================
+     APP SHELL
+     ================================================================ -->
+<a class="skip-link" href="#app-content">Skip to content</a>
+<div class="app">
+
+  <header>
+    <div class="header-top">
+
+      <a class="brand" href="./" onclick="if(typeof goTo==='function'){goTo('home');return false;}" aria-label="BarrierLab home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">BarrierLab</span>
+          <span class="brand-sub">WVTR / OTR Calculator</span>
+        </span>
+      </a>
+
+      <a class="header-link" href="guides/">Guides</a>
+
+      <div class="mode-switch">
+        <span class="mode-switch-label" id="mode-label">Permeability type</span>
+        <div class="mode-toggle mode-toggle-highlighted" role="radiogroup" aria-labelledby="mode-label">
+          <label title="Water Vapour Transmission Rate (g/m²·day)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+            </svg>
+            <input type="radio" name="mode" value="wvtr" checked onchange="setMode('wvtr')">
+            <span>WVTR</span>
+          </label>
+          <label title="Oxygen Transmission Rate (cc/m²·day)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/>
+            </svg>
+            <input type="radio" name="mode" value="otr" onchange="setMode('otr')">
+            <span>OTR</span>
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <nav class="nav-tabs" id="nav-tabs" aria-label="Main"></nav>
+    <nav id="nav-subtabs" style="display:none" aria-label="Section"></nav>
+  </header>
+
+  <main id="app-content" tabindex="-1">
+    <!-- Static introduction: readable by crawlers and without JavaScript.
+         Replaced by the calculator as soon as the app starts. -->
+    <div class="static-intro">
+      <h1>BarrierLab — free WVTR &amp; OTR calculator for multilayer packaging films</h1>
+      <p>BarrierLab calculates the water vapour (WVTR) and oxygen (OTR) transmission rate of multilayer films with the
+      series-resistance model, using a database of about 265 materials transcribed from public manufacturer datasheets.
+      It also predicts barrier performance at other temperatures (Arrhenius), estimates shelf life, checks moisture
+      protection of pharmaceutical packs across ICH climatic zones, sizes desiccants, and prepares PPWR labelling notes.
+      No registration is needed and nothing you enter leaves your browser unless you share it.</p>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="#/calc">Laminate calculator</a> — total WVTR/OTR, resistance share of each layer, laminate activation energy</li>
+        <li><a href="#/arrhenius">Arrhenius predictor</a> — activation energy with confidence interval from multi-temperature data</li>
+        <li><a href="#/shelflife">Shelf life</a> — moisture or oxygen limited, with an uncertainty range</li>
+        <li><a href="#/pharma-mvtr">MVTR / ICH Q1A(R2)</a> and <a href="#/pharma-uptake">desiccant sizing</a></li>
+        <li><a href="#/headspace">MAP / O₂ evolution</a>, <a href="#/carbonfp">carbon footprint</a>, <a href="#/ppwr-label">PPWR label</a>, <a href="#/pv-lifetime">PV module moisture</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="guides/wvtr-multilayer-calculation.html">How to calculate the WVTR and OTR of a multilayer film</a></li>
+        <li><a href="guides/wvtr-otr-units-conversion.html">WVTR and OTR units: conversions and normalisation</a></li>
+        <li><a href="guides/barrier-test-methods.html">WVTR and OTR test methods compared</a></li>
+        <li><a href="guides/arrhenius-barrier-temperature.html">Predicting barrier performance at other temperatures</a></li>
+        <li><a href="guides/">All guides →</a></li>
+      </ul>
+      <p class="static-intro-note">Loading the calculator… If it does not appear, JavaScript may be disabled: the guides above work without it.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Site">
+      <a href="guides/">Guides</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="sources.html">Data sources</a>
+      <a href="mailto:wvtrotrcalculator@gmail.com">Contact</a>
+    </nav>
+    <div>© 2026 BarrierLab · Lorenzo Venturelli · Results are engineering estimates — validate critical designs with measurements.</div>
+  </footer>
+
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <h2 id="modal-title"></h2>
+      <button class="btn btn-sm btn-outline" onclick="Modal.close()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body"   id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     CORE SCRIPTS (always loaded). Feature modules — shelf life, carbon
+     footprint, MAP, pharma, PV, PPWR — are loaded on first use by the
+     module registry in app.js (Modules.register … scripts: [...]).
+     ================================================================ -->
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+<script src="js/share.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/render.js"></script>
+<script src="js/home.js"></script>
+<script src="js/pfas.js"></script>
+<script src="js/provenance.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/nav.js"></script>
+<script>initApp();</script>
+<script src="js/tour.js" defer></script>
+</body>
+</html>

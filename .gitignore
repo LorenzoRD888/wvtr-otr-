@@ -1,0 +1,7 @@
+node_modules/
+tools/service-account.json
+tools/node_modules/
+tools/package*.json
+.DS_Store
+mcp/node_modules/
+Claude outputs/

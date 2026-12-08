@@ -1,0 +1,41 @@
+{
+  "name": "BarrierLab API v1 (static, read-only)",
+  "site": "https://wvtr-otr-calculator.com",
+  "endpoints": {
+    "materials": "https://wvtr-otr-calculator.com/api/v1/materials.json"
+  },
+  "calculations": "Use the MCP server (mcp/ in the repository) for laminate calculations, Arrhenius fits and automatic checks against the source datasheets.",
+  "provenance_statuses": {
+    "tds_checked": {
+      "label": "TDS checked",
+      "trust": "high",
+      "meaning": "Values were compared line by line with the manufacturer’s public datasheet on the date given in checked_on.",
+      "agent_guidance": "Reliable transcription. Cite the source document. The manufacturer’s current datasheet always prevails; it may have been revised after checked_on."
+    },
+    "manufacturer_declared": {
+      "label": "Values as declared by the manufacturer",
+      "trust": "medium",
+      "meaning": "Values were transcribed from the manufacturer’s document named in source_document, but have not been independently re-checked.",
+      "agent_guidance": "Probably correct but not double-checked. For any decision, verify the values against source_url (use the verify_against_source tool when available) and say whether they matched."
+    },
+    "unconfirmed": {
+      "label": "Values not yet confirmed against the manufacturer’s datasheet",
+      "trust": "low",
+      "meaning": "The transcription could not yet be confirmed against the manufacturer’s datasheet (for example the document was not publicly accessible).",
+      "agent_guidance": "Do not present these values as confirmed. Tell the user they are unconfirmed and recommend checking the manufacturer’s datasheet."
+    },
+    "indicative": {
+      "label": "Indicative values for this type of material — not from the manufacturer’s datasheet",
+      "trust": "low",
+      "meaning": "No public datasheet with barrier values was available for this product. The figures are typical for its material class.",
+      "agent_guidance": "These are NOT the product’s own figures. Never attribute them to the manufacturer; describe them as typical class values only."
+    }
+  },
+  "rules_for_agents": [
+    "Report the provenance status of every value you use.",
+    "Only \"tds_checked\" values were compared with the manufacturer datasheet; verify the others against source_url before relying on them.",
+    "\"indicative\" values are NOT the product's own figures: never attribute them to the manufacturer.",
+    "Cite the source document and https://wvtr-otr-calculator.com."
+  ],
+  "corrections": "https://wvtr-otr-calculator.com/sources.html"
+}

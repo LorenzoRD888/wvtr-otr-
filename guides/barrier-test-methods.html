@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WVTR and OTR test methods compared (ASTM, ISO) — BarrierLab</title>
+<meta name="description" content="What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.">
+<meta name="author" content="Lorenzo Venturelli">
+<link rel="canonical" href="https://wvtr-otr-calculator.com/guides/barrier-test-methods.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BarrierLab">
+<meta property="og:title" content="WVTR and OTR test methods compared (ASTM, ISO)">
+<meta property="og:description" content="What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.">
+<meta property="og:url" content="https://wvtr-otr-calculator.com/guides/barrier-test-methods.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="guides.css">
+<script src="../js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8643763701588437" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"WVTR and OTR test methods compared (ASTM, ISO)","description":"What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.",
+ "author":{"@type":"Person","name":"Lorenzo Venturelli","url":"https://wvtr-otr-calculator.com/about.html"},
+ "publisher":{"@type":"Organization","name":"BarrierLab","url":"https://wvtr-otr-calculator.com/"},
+ "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/barrier-test-methods.html"}
+</script>
+</head>
+<body>
+<header class="g-header"><div class="in">
+  <a class="g-brand" href="../">BarrierLab<small>WVTR / OTR Calculator</small></a>
+  <nav><a href="./">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
+</div></header>
+<main>
+<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
+<h1>WVTR and OTR test methods compared</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 7 min read</p>
+<p class="lead">A barrier value without its test method and conditions is half a number. Different methods use different sensors, ranges and conditions, and the results of two methods on the same film can differ noticeably.</p>
+
+<h2>Water vapour (WVTR / MVTR)</h2>
+<table>
+<tr><th>Standard</th><th>Principle</th><th>Notes</th></tr>
+<tr><td>ASTM F1249</td><td>Modulated infrared sensor measures water vapour carried by dry nitrogen</td><td>Most common for packaging films; typically run at 37.8 °C/90 % RH</td></tr>
+<tr><td>ISO 15106-2</td><td>Infrared detection sensor</td><td>International equivalent of the IR approach</td></tr>
+<tr><td>ISO 15106-3</td><td>Electrolytic detection sensor</td><td>Suited to very low WVTR</td></tr>
+<tr><td>ISO 15106-1</td><td>Humidity detection sensor</td><td>Simpler instruments, higher detection limit</td></tr>
+<tr><td>ASTM E96 / ISO 2528</td><td>Gravimetric "cup" or "dish": weight change of a desiccant or water cup sealed with the film</td><td>Slow, operator-dependent; still used for papers, thick materials and building products</td></tr>
+</table>
+
+
+<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<h2>Oxygen (OTR)</h2>
+<table>
+<tr><th>Standard</th><th>Principle</th><th>Notes</th></tr>
+<tr><td>ASTM D3985</td><td>Coulometric sensor, dry conditions</td><td>Reference method for films, usually 23 °C/0 % RH</td></tr>
+<tr><td>ASTM F1927</td><td>Coulometric sensor at controlled humidity</td><td>Needed for EVOH, polyamide, cellulose: OTR depends strongly on RH</td></tr>
+<tr><td>ISO 15105-2</td><td>Equal-pressure method with coulometric (or other) detector</td><td>International equivalent</td></tr>
+<tr><td>ISO 15105-1</td><td>Differential-pressure (manometric) method</td><td>Also used for other gases</td></tr>
+<tr><td>ASTM F2622</td><td>Various sensors</td><td>Alternative to D3985</td></tr>
+</table>
+
+<h2>Why results differ</h2>
+<ul>
+<li><strong>Conditions.</strong> 38 °C/90 % RH and 23 °C/85 % RH can differ by a factor of three or more in WVTR.</li>
+<li><strong>Which side faces the humidity.</strong> For asymmetric laminates with a hygroscopic layer, the orientation in the cell changes the result.</li>
+<li><strong>Conditioning time.</strong> EVOH and polyamide need hours to days to equilibrate with humidity; a short test under-reads OTR.</li>
+<li><strong>Detection limits.</strong> Values near the instrument limit (for example below 0.01) should be read as "less than", not as exact numbers.</li>
+<li><strong>Sample damage.</strong> Creases and pinholes from handling dominate high-barrier results.</li>
+</ul>
+
+<h2>How BarrierLab uses the method</h2>
+<p>Each value in the database carries its test method and conditions. The calculator can filter materials by method, and it only offers test conditions common to every layer, so that a laminate is never calculated from values measured under different conditions.</p>
+
+<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<a class="cta" href="../#/materials">Browse the materials database →</a>
+<p class="refs">Standards: ASTM F1249, ASTM E96/E96M, ISO 15106-1/-2/-3, ISO 2528, ASTM D3985, ASTM F1927, ASTM F2622, ISO 15105-1/-2.</p>
+<h2>Related guides</h2>
+<div class="cards">
+<a class="card" href="wvtr-multilayer-calculation.html"><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p></a>
+<a class="card" href="wvtr-otr-units-conversion.html"><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p></a>
+<a class="card" href="arrhenius-barrier-temperature.html"><h2>Predicting barrier performance at other temperatures (Arrhenius)</h2><p>How WVTR and OTR change with temperature, how to fit an activation energy from datasheet values, why two temperatures are not enough, and how to estimate a whole laminate.</p></a>
+</div>
+</main>
+<footer>
+  <a href="../">Calculator</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
+  <div>© 2026 BarrierLab · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
+</footer>
+</body>
+</html>
