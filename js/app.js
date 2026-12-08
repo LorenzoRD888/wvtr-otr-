@@ -442,6 +442,7 @@ function postCalcRender() {
     drawBarChart();
     drawLaminateCurveChart();
     drawHygroscopicTimeChart();
+    if (typeof drawLamEaChart === 'function') drawLamEaChart();
 }
 
 

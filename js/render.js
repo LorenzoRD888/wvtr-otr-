@@ -255,6 +255,7 @@ function renderCalc() {
 // ====================================================================
 function renderLaminateEaBox() {
     var res = State.calcResult;
+    State._lamEaChart = null;
     if (!res || !res.layers || !res.layers.length || !State.selCond) return '';
     var ea;
     try { ea = Engine.calcLaminateEa(State.layers, DB.materials, res.layers, State.mode); }
@@ -278,6 +279,9 @@ function renderLaminateEaBox() {
                '<td class="muted">' + formatWithSigFigs(lo, 2) + ' – ' + formatWithSigFigs(hi, 2) + '</td></tr>';
     }).join('');
 
+    // Data for the chart drawn after render (drawLamEaChart in charts.js)
+    State._lamEaChart = { T0: T0, RH: RH, total: res.total, Ea: ea.Ea, ci: ea.EaCI95, temps: temps, estimated: ea.confidence === 'estimated' };
+
     var layerRows = ea.layers.map(function (l) {
         var src = l.source === 'measured'
             ? 'fit (' + l.quality + ')' + (l.EaCI95 ? ' ±' + (l.EaCI95 / 1000).toFixed(1) : '')
@@ -293,6 +297,7 @@ function renderLaminateEaBox() {
         '<div class="lam-ea-value">E<sub>a,eff</sub> ≈ ' + (ea.Ea / 1000).toFixed(1) +
             ' <span class="muted">± ' + (ea.EaCI95 / 1000).toFixed(1) + ' kJ/mol</span></div>' +
         (rows ? '<table class="mini-table"><thead><tr><th>Estimated at</th><th>' + label + ' (' + unit + ')</th><th>range</th></tr></thead><tbody>' + rows + '</tbody></table>' : '') +
+        '<div class="lam-ea-chart"><canvas id="lamEaCanvas" role="img" aria-label="' + label + ' versus temperature: calculated point and Arrhenius estimates"></canvas></div>' +
         '<details class="lam-ea-details"><summary>How is this calculated?</summary>' +
         '<p>The temperature dependence of a multilayer is dominated by the layers carrying most of the resistance: ' +
         'E<sub>a,eff</sub> = Σ(R<sub>i</sub>·E<sub>a,i</sub>)/ΣR<sub>i</sub>. Each layer uses its own Arrhenius fit when the database has ' +

@@ -854,3 +854,5 @@ header :focus-visible{outline-color:#fff}
 .static-intro a{color:var(--primary)}
 .static-intro-note{color:var(--text-light);font-size:.85rem;margin-top:1.2rem}
 @media (max-width:700px){.header-link{margin-left:0;font-size:.7rem}}
+.lam-ea-chart{position:relative;height:260px;margin:.5rem 0 .25rem;background:#fff;border:1px solid var(--border);border-radius:8px;padding:.35rem}
+.lam-ea-chart canvas{width:100%!important;height:100%!important}

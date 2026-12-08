@@ -649,6 +649,83 @@ function drawArrTempChart(mat, r, isCustomEa) {
 }
 
 // ====================================================================
+// 🌡️ LAMINATE ACTIVATION ENERGY — transmission vs temperature
+// Calculated point at the selected condition, Arrhenius curve through it
+// with Ea,eff, a ±CI95 band, and the estimated points from the table.
+// ====================================================================
+function drawLamEaChart() {
+  destroyChart('lamEa');
+  var d = State._lamEaChart;
+  var canvas = document.getElementById('lamEaCanvas');
+  if (!d || !canvas || typeof Chart === 'undefined' || !(d.total > 0)) return;
+
+  var R = Engine.R_GAS || 8.314;
+  function at(Tc, EaJ) {
+    return d.total * Math.exp(-EaJ / R * (1 / (Tc + 273.15) - 1 / (d.T0 + 273.15)));
+  }
+  function range(Tc) {
+    var a = at(Tc, d.Ea - d.ci), b = at(Tc, d.Ea + d.ci);
+    return [Math.min(a, b), Math.max(a, b)];
+  }
+  var tMin = Math.min(0, d.T0 - 5), tMax = Math.max(50, d.T0 + 5);
+  var mid = [], lo = [], hi = [];
+  for (var t = tMin; t <= tMax + 1e-9; t += 1) {
+    var r = range(t);
+    mid.push({ x: t, y: at(t, d.Ea) });
+    lo.push({ x: t, y: r[0] });
+    hi.push({ x: t, y: r[1] });
+  }
+  var est = d.temps.map(function (t) { return { x: t, y: at(t, d.Ea) }; });
+  var unit = getUnit(), label = getLabel();
+  var isMobile = window.innerWidth < 480;
+  var fmt = function (v) { return formatWithSigFigs(v, getDisplayPrecision()); };
+
+  chartInstances.lamEa = new Chart(canvas.getContext('2d'), {
+    type: 'line',
+    data: { datasets: [
+      { label: 'range-lo', data: lo, borderColor: 'transparent', backgroundColor: 'transparent', pointRadius: 0, order: 3 },
+      { label: '95% range', data: hi, borderColor: 'transparent', backgroundColor: 'rgba(59,130,246,0.15)', pointRadius: 0, fill: '-1', order: 3 },
+      { label: 'Arrhenius, Ea,eff ' + (d.Ea / 1000).toFixed(1) + ' kJ/mol', data: mid, borderColor: '#3b82f6',
+        borderWidth: 2, borderDash: d.estimated ? [6, 4] : [], pointRadius: 0, order: 2 },
+      { label: 'Estimated', data: est, type: 'scatter', borderColor: '#3b82f6', backgroundColor: '#fff',
+        borderWidth: 2, pointRadius: 5, pointHoverRadius: 7, order: 1 },
+      { label: 'Calculated at ' + d.T0 + '°C / ' + d.RH + '%', data: [{ x: d.T0, y: d.total }], type: 'scatter',
+        borderColor: '#16a34a', backgroundColor: '#16a34a', pointRadius: 7, pointHoverRadius: 9, order: 0 }
+    ] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      plugins: {
+        legend: { position: 'bottom', labels: {
+          boxWidth: 10, font: { size: isMobile ? 9 : 10 }, padding: 8,
+          filter: function (item) { return item.datasetIndex !== 0; }
+        } },
+        tooltip: {
+          filter: function (item) { return item.datasetIndex >= 3; },
+          callbacks: {
+            title: function (items) { return items[0].parsed.x + '°C / ' + d.RH + '% RH'; },
+            label: function (c) {
+              if (c.datasetIndex === 4) return 'Calculated: ' + fmt(c.parsed.y) + ' ' + unit;
+              var r = range(c.parsed.x);
+              return 'Estimated: ' + fmt(c.parsed.y) + ' ' + unit + '  (range ' + fmt(r[0]) + ' – ' + fmt(r[1]) + ')';
+            }
+          }
+        }
+      },
+      scales: {
+        x: { type: 'linear', min: tMin, max: tMax, title: { display: true, text: 'Temperature (°C)', font: { size: 10 } },
+             ticks: { font: { size: 9 } } },
+        y: { type: 'logarithmic', title: { display: true, text: label + ' (' + unit + ')', font: { size: 10 } },
+             ticks: { font: { size: 9 }, callback: function (v) {
+               var m = v / Math.pow(10, Math.floor(Math.log10(v) + 1e-9));
+               return [1, 2, 5].some(function (k) { return Math.abs(m - k) < 1e-6; }) ? fmt(v) : '';
+             } } }
+      }
+    }
+  });
+}
+
+// ====================================================================
 // 📉 ARRHENIUS - LINEAR PLOT (ln vs 1/T)
 // ====================================================================
 function drawArrLinChart(mat, r, isCustomEa) {
