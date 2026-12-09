@@ -2135,5 +2135,13 @@ window.SOURCE_CHECKS = {
   "total": 2,
   "converted": 0,
   "url": "https://www.toraytpa.com/wp-content/uploads/2019/06/TFN-PWX5-Technical-Data-Sheet-Metric.pdf"
+ },
+ "356": {
+  "date": "2026-12-09",
+  "result": "all_values_found",
+  "found": 1,
+  "total": 1,
+  "converted": 1,
+  "url": "https://www.toraytpa.com/wp-content/uploads/2019/06/LUM-MK12-Techincal-Data-Sheet-English-1.pdf"
  }
 };
