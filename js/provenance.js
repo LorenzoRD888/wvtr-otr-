@@ -7,6 +7,9 @@
 // Statuses (from most to least reliable):
 //   tds_checked            values compared line by line with the
 //                          manufacturer's public datasheet (verified.js)
+//   auto_extracted         read automatically from the manufacturer's
+//                          datasheet and passed automatic checks; not
+//                          reviewed by a person
 //   manufacturer_declared  transcribed from a manufacturer document,
 //                          not independently re-checked
 //   unconfirmed            transcription not yet confirmed against the
@@ -24,6 +27,12 @@
             trust: 'high',
             meaning: 'Values were compared line by line with the manufacturer’s public datasheet on the date given in checked_on.',
             agent_guidance: 'Reliable transcription. Cite the source document. The manufacturer’s current datasheet always prevails; it may have been revised after checked_on.'
+        },
+        auto_extracted: {
+            label: 'Extracted automatically from the manufacturer’s datasheet',
+            trust: 'medium',
+            meaning: 'Values were read automatically from the datasheet at source_url and passed automatic checks (each number, its unit, thickness and test conditions found in the document; plausible for the material type). Not reviewed by a person.',
+            agent_guidance: 'Likely correct, but machine-extracted and not reviewed by a person. Say so when you use them, cite source_url, and for any decision check the values against the datasheet.'
         },
         manufacturer_declared: {
             label: 'Values as declared by the manufacturer',
@@ -108,6 +117,7 @@
         if (/NOT FROM TDS|class values?\b/i.test(src)) return 'indicative';
         if (/UNVERIFIED|not confirmed against|verify against (the )?official/i.test(src)) return 'unconfirmed';
         if (findVerified(m.name, opts.verified)) return 'tds_checked';
+        if (m.autoExtracted && m.autoExtracted.date) return 'auto_extracted';
         return 'manufacturer_declared';
     }
 
@@ -130,6 +140,7 @@
             source_url: url || null,
             source_url_note: m.tdsLinkNote || null,
             checked_on: v ? (v.date || null) : null,
+            extracted_on: status === 'auto_extracted' ? m.autoExtracted.date : null,
             check_note: v ? (v.note || null) : null,
             automatic_check: ac ? {
                 date: ac.date, result: ac.result, values_found: ac.found, values_total: ac.total, values_converted: ac.converted || 0,

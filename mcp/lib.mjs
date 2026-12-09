@@ -212,7 +212,7 @@ export function arrheniusFit(BL, { id, mode, predict_at_c }) {
 // ---------------------------------------------------------------------
 // Verification against the source document
 // ---------------------------------------------------------------------
-function numberVariants(v) {
+export function numberVariants(v) {
   const out = new Set();
   const n = Number(v);
   if (!isFinite(n)) return [];
@@ -283,7 +283,7 @@ function findInText(text, v, thickness) {
   return { found: false };
 }
 
-async function documentText(url, fetchImpl = fetch) {
+export async function documentText(url, fetchImpl = fetch) {
   // FIX: time limit — a site that never answers used to block the check forever
   const res = await fetchImpl(url, { headers: { 'User-Agent': 'BarrierLab-MCP/0.1 (+https://wvtr-otr-calculator.com/sources.html)' },
                                      redirect: 'follow', signal: AbortSignal.timeout(25000) });

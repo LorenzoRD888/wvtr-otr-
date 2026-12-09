@@ -1,0 +1,44 @@
+# Re-reads the manufacturer's datasheet for every new candidate film and
+# adds it to the database only if every automatic check passes.
+# Runs when the weekly discovery task pushes files to data/candidates/pending,
+# or by hand from the Actions tab.
+name: Ingest candidate films
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/candidates/pending/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ingest-candidates
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install PDF reader
+        run: npm ci --prefix mcp --no-audit --no-fund
+      - name: Check candidates against their datasheets
+        run: node tools/ingest-candidates.mjs
+      - name: Tests
+        run: npm test
+      - name: Rebuild API
+        run: node tools/build-api.mjs
+      - name: Commit
+        run: |
+          git config user.name "barrierlab-bot"
+          git config user.email "barrierlab-bot@users.noreply.github.com"
+          git add -A materials.json source-checks.js api data/candidates
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Add films from candidates ($(date -u +%F))"
+          git push

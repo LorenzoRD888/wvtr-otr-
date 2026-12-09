@@ -20,6 +20,7 @@ manufacturer's datasheet instead of trusting BarrierLab blindly.
 | Status | Meaning | What the agent is told to do |
 |---|---|---|
 | `tds_checked` | Compared line by line with the public datasheet (date in `checked_on`) | Cite the source |
+| `auto_extracted` | Read automatically from the datasheet and passed automatic checks; not reviewed by a person (date in `extracted_on`) | Say it is machine-extracted; check before decisions |
 | `manufacturer_declared` | Transcribed, not double-checked | Verify with `verify_against_source` before relying on it, report the outcome |
 | `unconfirmed` | Not yet confirmed against the datasheet | Say the values are unconfirmed |
 | `indicative` | Typical class values, NOT the product's figures | Never attribute them to the manufacturer |

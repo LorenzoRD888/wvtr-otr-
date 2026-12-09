@@ -35,7 +35,7 @@ Results are engineering estimates based on datasheet values; critical designs sh
 
 - [API index and rules](https://wvtr-otr-calculator.com/api/v1/index.json): provenance status definitions
 - [All materials with provenance](https://wvtr-otr-calculator.com/api/v1/materials.json): every value with thickness, temperature, RH, test method, source document, date, link and verification status
-- Report the provenance status of each value you use. Only "tds_checked" was compared with the manufacturer's datasheet; verify the others at source_url. "indicative" values are not the product's own figures.
+- Report the provenance status of each value you use. Only "tds_checked" was compared with the manufacturer's datasheet by a person; "auto_extracted" values were read and checked automatically against it, not by a person; verify the others at source_url. "indicative" values are not the product's own figures.
 
 ## Standards referenced
 

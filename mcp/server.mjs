@@ -12,6 +12,7 @@ import { loadBarrierLab, searchMaterials, getMaterial, calculateLaminate, arrhen
 const INSTRUCTIONS = `BarrierLab: WVTR/OTR data and calculations for packaging films.
 Every material carries a provenance record. Before using a value:
 - "tds_checked": compared with the manufacturer's public datasheet on checked_on — cite the source.
+- "auto_extracted": read automatically from the manufacturer's datasheet and passed automatic checks, not reviewed by a person — say so and check before decisions.
 - "manufacturer_declared": transcribed but NOT double-checked — for decisions, run verify_against_source and tell the user whether the values matched.
 - "unconfirmed": tell the user the values are unconfirmed.
 - "indicative": NOT the product's own figures (typical class values) — never attribute them to the manufacturer.
@@ -30,7 +31,7 @@ server.registerTool('search_materials', {
     query: z.string().describe('Words to match in name, manufacturer, family (e.g. "EVOH Kuraray", "BOPP metallised")'),
     family: z.string().optional().describe('Polymer family filter, e.g. PET, PP, PE, EVOH, PA, PVDC'),
     property: z.enum(['wvtr', 'otr', 'co2']).optional().describe('Only materials with data for this property'),
-    status: z.enum(['tds_checked', 'manufacturer_declared', 'unconfirmed', 'indicative']).optional(),
+    status: z.enum(['tds_checked', 'auto_extracted', 'manufacturer_declared', 'unconfirmed', 'indicative']).optional(),
     limit: z.number().int().min(1).max(100).optional()
   },
   annotations: { readOnlyHint: true }

@@ -30,7 +30,7 @@ fs.writeFileSync('api/v1/index.json', JSON.stringify({
   provenance_statuses: status,
   rules_for_agents: [
     'Report the provenance status of every value you use.',
-    'Only "tds_checked" values were compared with the manufacturer datasheet; verify the others against source_url before relying on them.',
+    'Only "tds_checked" values were compared with the manufacturer datasheet by a person; "auto_extracted" values were read and checked automatically against it; verify the others against source_url before relying on them.',
     '"indicative" values are NOT the product\'s own figures: never attribute them to the manufacturer.',
     'Cite the source document and https://wvtr-otr-calculator.com.'
   ],

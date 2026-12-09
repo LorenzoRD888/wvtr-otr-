@@ -483,7 +483,7 @@ function verifiedTitle(v) {
 
 function dataSourceHTML(m, isComm) {
     var p = Provenance.describe(m, { isCommunity: isComm });
-    var colors = { tds_checked: '#166534', manufacturer_declared: 'var(--text)', unconfirmed: '#b45309',
+    var colors = { tds_checked: '#166534', auto_extracted: '#1d4ed8', manufacturer_declared: 'var(--text)', unconfirmed: '#b45309',
                    indicative: '#b45309', community: '#6d28d9', user: 'var(--text)' };
     var lines = '<div style="font-weight:600;color:' + colors[p.status] + '">' +
                 (p.status === 'tds_checked' ? '\u2713 ' : '') + _escHtml(p.label) + '</div>';
@@ -493,6 +493,7 @@ function dataSourceHTML(m, isComm) {
         if (p.source_document) lines += '<div>Source: ' + _escHtml(p.source_document) + (p.source_date ? ' <span style="white-space:nowrap">(' + _escHtml(p.source_date) + ')</span>' : '') + '</div>';
         else lines += '<div>Source: manufacturer\u2019s public technical documentation</div>';
     }
+    if (p.extracted_on) lines += '<div style="color:#1d4ed8">Read automatically from the datasheet on ' + _escHtml(p.extracted_on) + '; every value, unit, thickness and test condition was found in the document. Not reviewed by a person.</div>';
     if (p.checked_on) lines += '<div style="color:#166534">Checked against the public datasheet on ' + _escHtml(p.checked_on) + (p.check_note ? ' \u2014 ' + _escHtml(p.check_note) : '') + '</div>';
     if (p.source_url_note) lines += '<div>Link: ' + _escHtml(p.source_url_note) + '</div>';
     if (p.automatic_check && p.automatic_check.values_total) {
@@ -555,6 +556,7 @@ function matCardHTML(m, q) {
     badges += '<span class="badge" style="font-size:0.65rem;background:'+appMeta.bg+';color:'+appMeta.color+';border:1px solid '+appMeta.color+'33">'+appMeta.icon+' '+appMeta.label+'</span> ';
     if(isComm)         badges += '<span class="badge badge-purple" style="font-size:0.65rem">Community</span> ';
     if(verified && Provenance.classify(m) === 'tds_checked') badges += '<span class="badge-verified" title="' + _escAttr(verifiedTitle(verified)) + '">\u2713 TDS checked</span> ';
+    if(m.autoExtracted && !isComm && Provenance.classify(m) === 'auto_extracted') badges += '<span class="badge" style="font-size:0.65rem;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe" title="Read automatically from the manufacturer\u2019s datasheet on ' + _escAttr(m.autoExtracted.date) + '; not reviewed by a person">Auto from TDS</span> ';
     if(typeof pfasBadgeHTML === 'function') badges += pfasBadgeHTML(m);
     if(m.isMetallized) badges += '<span class="badge badge-yellow" style="font-size:0.65rem">Metallized</span> ';
     if(arrOk)          badges += '<span class="badge badge-green" style="font-size:0.65rem">Arrhenius</span> ';
