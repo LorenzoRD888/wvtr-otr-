@@ -1,0 +1,14 @@
+{
+  "name": "CONTROL TEST — Lumirror MK12 with a misread value (must be rejected)",
+  "company": "Toray Plastics (America)",
+  "family": "PET",
+  "isMetallized": true,
+  "barrierCoating": true,
+  "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2019/06/LUM-MK12-Techincal-Data-Sheet-English-1.pdf",
+  "tdsSource": "Toray Plastics (America) Lumirror MK12 Product Data Sheet (English)",
+  "wvtrValues": [
+    { "value": 6.2, "thickness": 12, "temperature": 38, "humidity": 90, "testMethod": "ASTM F1249",
+      "original": { "value": "0.4", "unit": "g/100in2/day", "quote": "MVTR - 100 °F, 90% RH ASTM F1249 g/100in2/day 0.4" } }
+  ],
+  "otrValues": []
+}
