@@ -4,13 +4,13 @@
  "data_updated": "2024-05-20",
  "generated": "2026-12-09",
  "license_note": "Values transcribed from public manufacturer documents; see provenance of each entry. Cite https://wvtr-otr-calculator.com.",
- "count": 266,
+ "count": 267,
  "status_counts": {
   "manufacturer_declared": 229,
   "tds_checked": 21,
   "unconfirmed": 3,
   "indicative": 12,
-  "auto_extracted": 1
+  "auto_extracted": 2
  },
  "materials": [
   {
@@ -15414,6 +15414,76 @@
      "result": "all_values_found",
      "values_found": 2,
      "values_total": 2,
+     "values_converted": 0,
+     "meaning": "Numbers searched in the source document by an automatic tool; found means the number appears in the document, not that it was checked in context."
+    },
+    "agent_guidance": "Likely correct, but machine-extracted and not reviewed by a person. Say so when you use them, cite source_url, and for any decision check the values against the datasheet.",
+    "how_to_verify": "Open source_url and compare each value with the table for the same property, thickness, temperature and RH. Units may differ (1 g/100 in²·day = 15.5 g/m²·day)."
+   }
+  },
+  {
+   "id": 355,
+   "name": "Lumirror® MK61",
+   "manufacturer": "Toray Plastics (America)",
+   "family": "PET",
+   "is_metallized_or_coated": true,
+   "values": [
+    {
+     "property": "WVTR",
+     "value": 0.47,
+     "unit": "g/m²·day",
+     "thickness_um": 9.2,
+     "temperature_c": 38,
+     "humidity_pct": 90,
+     "test_method": "ASTM F1249"
+    },
+    {
+     "property": "WVTR",
+     "value": 0.47,
+     "unit": "g/m²·day",
+     "thickness_um": 12.2,
+     "temperature_c": 38,
+     "humidity_pct": 90,
+     "test_method": "ASTM F1249"
+    },
+    {
+     "property": "OTR",
+     "value": 0.47,
+     "unit": "cm³/m²·day·atm",
+     "thickness_um": 9.2,
+     "temperature_c": 23,
+     "humidity_pct": 0,
+     "test_method": "ASTM D3985"
+    },
+    {
+     "property": "OTR",
+     "value": 0.47,
+     "unit": "cm³/m²·day·atm",
+     "thickness_um": 12.2,
+     "temperature_c": 23,
+     "humidity_pct": 0,
+     "test_method": "ASTM D3985"
+    }
+   ],
+   "hygroscopic_beta": null,
+   "density_kg_m3": null,
+   "provenance": {
+    "status": "auto_extracted",
+    "trust": "medium",
+    "label": "Extracted automatically from the manufacturer’s datasheet",
+    "meaning": "Values were read automatically from the datasheet at source_url and passed automatic checks (each number, its unit, thickness and test conditions found in the document; plausible for the material type). Not reviewed by a person.",
+    "source_document": "Toray Plastics (America) Lumirror MK61 Product Data Sheet (metric), DS-00048 / 1",
+    "source_date": null,
+    "source_url": "https://www.toraytpa.com/wp-content/uploads/2019/07/LUM-MK61-Techincal-Data-Sheet-Metric.pdf",
+    "source_url_note": null,
+    "checked_on": null,
+    "extracted_on": "2026-12-09",
+    "check_note": null,
+    "automatic_check": {
+     "date": "2026-12-09",
+     "result": "all_values_found",
+     "values_found": 4,
+     "values_total": 4,
      "values_converted": 0,
      "meaning": "Numbers searched in the source document by an automatic tool; found means the number appears in the document, not that it was checked in context."
     },
