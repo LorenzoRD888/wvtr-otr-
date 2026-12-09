@@ -14375,7 +14375,178 @@
   ],
   "validConditions": [],
   "reliabilityVotes": { "up": 0, "down": 0 }
-}
-
-]
+},
+  {
+    "id": 354,
+    "name": "Lumirror® MK61",
+    "family": "PET",
+    "company": "Toray Plastics (America)",
+    "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2019/07/LUM-MK61-Techincal-Data-Sheet-Metric.pdf",
+    "tdsSource": "Toray Plastics (America) Lumirror MK61 Product Data Sheet (metric), DS-00048 / 1",
+    "supplierEmail": null,
+    "isMetallized": true,
+    "application": "general",
+    "foodContact": false,
+    "foodContactRegulations": [],
+    "density": null,
+    "gwp": null,
+    "haze": null,
+    "hazeUnit": "%",
+    "hazeMethod": null,
+    "meltingTemp": null,
+    "meltingTempMethod": null,
+    "shrinkageMD": null,
+    "shrinkageTD": null,
+    "shrinkageConditions": null,
+    "shrinkageMethod": null,
+    "hygroscopicBetaWVTR": null,
+    "hygroscopicRefRHWVTR": null,
+    "hygroscopicBetaOTR": null,
+    "hygroscopicRefRHOTR": null,
+    "testMethodOTR": "ASTM D3985",
+    "testMethodWVTR": "ASTM F1249",
+    "otrValues": [
+      {
+        "value": 0.47,
+        "thickness": 9.2,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      },
+      {
+        "value": 0.47,
+        "thickness": 12.2,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      }
+    ],
+    "wvtrValues": [
+      {
+        "value": 0.47,
+        "thickness": 9.2,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      },
+      {
+        "value": 0.47,
+        "thickness": 12.2,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      }
+    ],
+    "co2Values": [],
+    "validConditions": [],
+    "reliabilityVotes": {
+      "up": 0,
+      "down": 0
+    },
+    "_familyDetail": "Metallized (Al) coextruded BOPET",
+    "autoExtracted": {
+      "date": "2026-12-09",
+      "method": "weekly discovery + independent re-read of the datasheet (tools/ingest-candidates.mjs)",
+      "evidence": [
+        {
+          "property": "wvtr",
+          "value": 0.47,
+          "printed": "0.47 g/m2/day",
+          "context": "0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47 O 2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47 Metal Bond S"
+        },
+        {
+          "property": "wvtr",
+          "value": 0.47,
+          "printed": "0.47 g/m2/day",
+          "context": "0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47 O 2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47 Metal Bond S"
+        },
+        {
+          "property": "otr",
+          "value": 0.47,
+          "printed": "0.47 cc/m2/day",
+          "context": "0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47 O 2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47 Metal Bond S"
+        },
+        {
+          "property": "otr",
+          "value": 0.47,
+          "printed": "0.47 cc/m2/day",
+          "context": "0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47 O 2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47 Metal Bond S"
+        }
+      ]
+    }
+  },
+  {
+    "id": 355,
+    "name": "Torayfan® PWX5 (18 µm)",
+    "family": "PP",
+    "company": "Toray Plastics (America)",
+    "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2019/06/TFN-PWX5-Technical-Data-Sheet-Metric.pdf",
+    "tdsSource": "Toray Plastics (America) Torayfan PWX5 Product Data Sheet (metric), DS-00021 / 2",
+    "supplierEmail": null,
+    "isMetallized": true,
+    "application": "general",
+    "foodContact": false,
+    "foodContactRegulations": [],
+    "density": null,
+    "gwp": null,
+    "haze": null,
+    "hazeUnit": "%",
+    "hazeMethod": null,
+    "meltingTemp": null,
+    "meltingTempMethod": null,
+    "shrinkageMD": null,
+    "shrinkageTD": null,
+    "shrinkageConditions": null,
+    "shrinkageMethod": null,
+    "hygroscopicBetaWVTR": null,
+    "hygroscopicRefRHWVTR": null,
+    "hygroscopicBetaOTR": null,
+    "hygroscopicRefRHOTR": null,
+    "testMethodOTR": "ASTM D3985",
+    "testMethodWVTR": "ASTM F1249",
+    "otrValues": [
+      {
+        "value": 0.78,
+        "thickness": 18,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      }
+    ],
+    "wvtrValues": [
+      {
+        "value": 0.09,
+        "thickness": 18,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      }
+    ],
+    "co2Values": [],
+    "validConditions": [],
+    "reliabilityVotes": {
+      "up": 0,
+      "down": 0
+    },
+    "_familyDetail": "Metallized (Al) high-barrier BOPP, heat sealable",
+    "autoExtracted": {
+      "date": "2026-12-09",
+      "method": "weekly discovery + independent re-read of the datasheet (tools/ingest-candidates.mjs)",
+      "evidence": [
+        {
+          "property": "wvtr",
+          "value": 0.09,
+          "printed": "0.09 g/m2/day",
+          "context": "Initiation Temp (>200g/25mm) 1 °C 85 MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.09 O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 0.78"
+        },
+        {
+          "property": "otr",
+          "value": 0.78,
+          "printed": "0.78 cc/m2/day",
+          "context": "% RH ASTM F1249 g/m 2 /day 0.09 O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 0.78"
+        }
+      ]
+    }
+  }
+  ]
 }

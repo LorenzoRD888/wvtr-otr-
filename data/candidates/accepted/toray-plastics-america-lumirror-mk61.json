@@ -58,5 +58,40 @@
         "quote": "O2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47"
       }
     }
-  ]
+  ],
+  "_result": {
+    "date": "2026-12-09",
+    "ok": true,
+    "reasons": [],
+    "evidence": [
+      {
+        "property": "wvtr",
+        "value": 0.47,
+        "printed": "0.47 g/m2/day",
+        "context": "0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47 O 2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47 Metal Bond S",
+        "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47"
+      },
+      {
+        "property": "wvtr",
+        "value": 0.47,
+        "printed": "0.47 g/m2/day",
+        "context": "0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47 O 2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47 Metal Bond S",
+        "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47"
+      },
+      {
+        "property": "otr",
+        "value": 0.47,
+        "printed": "0.47 cc/m2/day",
+        "context": "0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47 O 2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47 Metal Bond S",
+        "quote": "O2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47"
+      },
+      {
+        "property": "otr",
+        "value": 0.47,
+        "printed": "0.47 cc/m2/day",
+        "context": "0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47 O 2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47 Metal Bond S",
+        "quote": "O2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47"
+      }
+    ]
+  }
 }
