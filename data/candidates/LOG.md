@@ -8,3 +8,6 @@
 | 2026-12-09 | ✅ added #355 | Torayfan® PWX5 (18 µm) (Toray Plastics (America)) | 2 values checked |
 | 2026-12-09 | ✅ added #356 | CONTROL TEST — Lumirror MK12 with a misread value (must be rejected) (Toray Plastics (America)) | 1 values checked |
 | 2026-12-09 | ↩️ removed | #354–#356 | re-checked with the stricter row-by-row rules (the control test had passed the first version) |
+| 2026-12-09 | ❌ rejected | CONTROL TEST — Lumirror MK12 with a misread value (must be rejected) (Toray Plastics (America)) | WVTR 6.2 at 12 µm, 38 °C / 90 % RH: "0.4" is not on any WVTR row after its unit |
+| 2026-12-09 | ❌ rejected | Lumirror® MK61 (Toray Plastics (America)) | OTR 0.47 at 9.2 µm, 23 °C / 0 % RH: no OTR row in the datasheet |
+| 2026-12-09 | ✅ added #354 | Torayfan® PWX5 (18 µm) (Toray Plastics (America)) | 2 values checked |

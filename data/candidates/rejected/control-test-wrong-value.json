@@ -20,5 +20,13 @@
       }
     }
   ],
-  "otrValues": []
+  "otrValues": [],
+  "_result": {
+    "date": "2026-12-09",
+    "ok": false,
+    "reasons": [
+      "WVTR 6.2 at 12 µm, 38 °C / 90 % RH: \"0.4\" is not on any WVTR row after its unit"
+    ],
+    "evidence": []
+  }
 }
