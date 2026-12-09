@@ -76,7 +76,7 @@ export function parseUnit(unit, prop) {
       return v;
     },
     // what must be written near the number in the document
-    hint: flags.per100in2 ? /100\s*(sq\.?\s*)?in|in\s*[²2]|square\s*inch/i
+    hint: flags.per100in2 ? /100\s*(sq\.?\s*)?in(ch(es)?)?\s*[²2]?|square\s*inch(es)?/i
         : flags.mpa ? /MPa/ : flags.bar ? /\bbar\b/i : flags.kpa ? /kPa/i
         : isW ? /g\s*[\/·.(]?\s*\(?\s*m\s*[²2]|m\s*[²2]|g\s*\/\s*m/i
               : /(cc|cm\s*[³3]|ml)\s*[\/·.(]?\s*\(?\s*m\s*[²2]|m\s*[²2]/i
@@ -130,45 +130,105 @@ export function plausible(c, prop, r) {
 const round = x => Number(Number(x).toPrecision(3));
 
 // --------------------------------------------------------------------
-// Text checks
+// Text checks — row by row. A datasheet value is accepted only if it is on
+// the SAME ROW as its property name (WVTR/MVTR, OTR/O2…), after the unit,
+// with the test temperature and humidity on that row (or in the heading just
+// above it), and in the column of the right thickness when the sheet lists
+// several thicknesses side by side.
 // --------------------------------------------------------------------
-function findNumber(text, printed, hint) {
-  const forms = new Set(numberVariants(printed));
-  for (const f of [...forms]) if (f.includes('.')) forms.add(f.replace('.', ','));
-  const hits = [];
-  for (const form of forms) {
-    const re = new RegExp('(^|[^0-9.,])' + form.replace(/[.,]/g, '[.,]') + '(?![0-9])', 'g');
-    let m;
-    while ((m = re.exec(text))) {
-      const i = m.index + m[1].length;
-      const around = text.slice(Math.max(0, i - 250), i + 250);
-      if (hint && !hint.test(around)) continue;
-      if (!/WVTR|MVTR|OTR|O2TR|oxygen|water\s*vapou?r|moisture|transmission|permeab|barrier/i.test(text.slice(Math.max(0, i - 600), i + 600))) continue;
-      hits.push(text.slice(Math.max(0, i - 80), i + 80).replace(/\s+/g, ' ').trim());
-    }
+const LABELS = {
+  wvtr: /\b(WVTR|MVTR|W\.V\.T\.R\.?|water[\s-]*vapou?r[\s-]*(transmission|permeability|permeation|barrier)|moisture[\s-]*(vapou?r[\s-]*)?(transmission|barrier|permeability))/gi,
+  otr: /\b(OTR|O2TR|O₂TR|O2[\s-]*(barrier|transmission|permeability|GTR)|oxygen[\s-]*(gas[\s-]*)?(transmission|barrier|permeability|permeation))/gi
+};
+const NEXT_LABEL = /\b(thickness|gauge|yield|tensile|elongation|modulus|haze|gloss|coefficient|COF|optical\s*density|shrink|seal|hot\s*tack|wetting|density|tear|puncture|dart|metal\s*bond|light\s*transmission|clarity|melting|WVTR|MVTR|OTR|O2TR|O2\s*barrier|oxygen|water\s*vapou?r|moisture|carbon\s*dioxide|CO2|nitrogen)/i;
+const METHOD = /\b(ASTM|ISO|DIN|JIS|GB\/?T|TAPPI|BS\s*EN|EN)\s*[A-Z]?\s*-?\s*\d+(?:[-–]\d+)*(?:[-:]\d+)?/gi;
+const NUM = /(?<![0-9.,])\d+(?:[.,]\d+)?(?![0-9])/g;
+
+function rowsFor(text, re) {
+  const out = [];
+  re.lastIndex = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    const from = m.index + m[0].length;
+    let rest = text.slice(from, from + 260);
+    const nx = rest.search(NEXT_LABEL);
+    if (nx > 0) rest = rest.slice(0, nx);
+    out.push({ label: m[0], at: m.index, row: rest, head: text.slice(Math.max(0, m.index - 300), m.index) });
   }
-  return hits;
+  return out;
 }
 
-function hasAny(text, nums, extra) {
-  for (const n of nums) {
-    for (const form of numberVariants(n)) {
-      const re = new RegExp('(^|[^0-9.,])' + form.replace(/[.,]/g, '[.,]') + '(?![0-9])');
-      if (re.test(text) && (!extra || extra.test(text))) return true;
-    }
-  }
-  return false;
+function numbersAfterUnit(row, hint) {
+  const h = new RegExp(hint.source, hint.flags.replace('g', '') + 'g');
+  let last = -1, mm;
+  while ((mm = h.exec(row))) last = mm.index + mm[0].length;
+  if (last < 0) return null;                                    // unit not on this row
+  const tail = row.slice(last).replace(METHOD, ' ').replace(/\d+(?:[.,]\d+)?\s*(°\s*[CF]|deg\b|%)/gi, ' ');
+  return (tail.match(NUM) || []).map(x => x.replace(',', '.'));
 }
 
-function conditionsInText(text, r) {
+const sameNum = (a, b) => Math.abs(Number(a) - Number(b)) <= 1e-9 + 1e-6 * Math.abs(Number(b));
+
+function hasCond(s, r) {
   const T = r.temperature, F = Math.round(T * 9 / 5 + 32);
-  const tempOk = hasAny(text, [T]) || hasAny(text, [F, round(T * 9 / 5 + 32)], /°\s*F|deg\.?\s*F|\bF\b/);
-  const rhOk = r.humidity === 0 ? /\b0\s*%|dry|0\s*RH/i.test(text) : hasAny(text, [r.humidity]);
-  const t = r.thickness;
-  const thickOk = hasAny(text, [t, round(t)]) ||
-                  hasAny(text, [Math.round(t * 3.937)], /\bga\b|gauge/i) ||
-                  hasAny(text, [Number((t / 25.4).toFixed(2)), Number((t / 25.4).toFixed(1))], /\bmil/i);
-  return { tempOk, rhOk, thickOk };
+  const temp = new RegExp('(^|[^0-9.,])(' + T + '|' + F + ')\\s*(°|º|deg|\\s*[CF]\\b)', 'i').test(s);
+  const rh = r.humidity === 0 ? /(^|[^0-9.,])0\s*%|\bdry\b|0\s*%?\s*RH/i.test(s)
+                              : new RegExp('(^|[^0-9.,])' + r.humidity + '\\s*(%|percent)', 'i').test(s);
+  return { temp, rh };
+}
+
+// Thickness columns: numbers on the "Thickness" row, converted to µm
+function thicknessColumns(text) {
+  const rows = rowsFor(text, /\b(thickness|gauge|nominal\s*thickness)\b/gi);
+  for (const r of rows) {
+    const unit = r.row.match(/micron|µm|μm|\bum\b|\bmil\b|\bmils\b|\bga\b|gauge/i);
+    if (!unit) continue;
+    const nums = (r.row.slice(r.row.indexOf(unit[0]) + unit[0].length).replace(METHOD, ' ').match(NUM) || []).map(Number);
+    if (!nums.length) continue;
+    const f = /mil/i.test(unit[0]) ? 25.4 : /ga|gauge/i.test(unit[0]) ? 1 / 3.937 : 1;
+    return nums.map(n => n * f);
+  }
+  return null;
+}
+
+export function findValueInRow(text, prop, r, printed, hint) {
+  const rows = rowsFor(text, LABELS[prop]);
+  if (!rows.length) return { ok: false, why: `no ${prop.toUpperCase()} row in the datasheet` };
+  const cols = thicknessColumns(text);
+  let lastWhy = `"${printed}" is not on any ${prop.toUpperCase()} row after its unit`;
+  for (const row of rows) {
+    const nums = numbersAfterUnit(row.row, hint);
+    if (!nums) { lastWhy = `the unit is not on the ${prop.toUpperCase()} row`; continue; }
+    const idx = nums.findIndex(n => sameNum(n, printed));
+    if (idx < 0) continue;
+    const cond = hasCond(row.label + row.row, r);
+    if (!cond.temp || !cond.rh) {
+      const h = hasCond(row.head, r);
+      if (!(cond.temp || h.temp)) { lastWhy = `test temperature ${r.temperature} °C is not on the ${prop.toUpperCase()} row`; continue; }
+      if (!(cond.rh || h.rh)) { lastWhy = `humidity ${r.humidity} % is not on the ${prop.toUpperCase()} row`; continue; }
+    }
+    // Several values on the row: they must line up with the thickness columns
+    const distinct = new Set(nums.map(Number));
+    if (nums.length > 1) {
+      if (cols && cols.length === nums.length) {
+        const ti = cols.findIndex(t => Math.abs(t - r.thickness) <= Math.max(0.03 * r.thickness, 0.15));
+        if (ti < 0) { lastWhy = `thickness ${r.thickness} µm is not one of the columns (${cols.map(round).join(', ')})`; continue; }
+        if (!sameNum(nums[ti], printed)) { lastWhy = `"${printed}" is in another thickness column (${r.thickness} µm shows ${nums[ti]})`; continue; }
+      } else if (distinct.size > 1) {
+        lastWhy = `the ${prop.toUpperCase()} row has several different values and they cannot be matched to a thickness`; continue;
+      }
+    } else if (cols && cols.length === 1 && Math.abs(cols[0] - r.thickness) > Math.max(0.03 * r.thickness, 0.15)) {
+      lastWhy = `the datasheet is for ${round(cols[0])} µm, not ${r.thickness} µm`; continue;
+    }
+    if (!cols && !hasThickness(text, r.thickness)) { lastWhy = `thickness ${r.thickness} µm not found in the datasheet`; continue; }
+    return { ok: true, context: (row.label + row.row).replace(/\s+/g, ' ').trim().slice(0, 200) };
+  }
+  return { ok: false, why: lastWhy };
+}
+
+function hasThickness(text, t) {
+  const forms = [t, round(t), Math.round(t * 3.937), Number((t / 25.4).toFixed(2)), Number((t / 25.4).toFixed(1))];
+  return forms.some(n => numberVariants(n).some(f => new RegExp('(^|[^0-9.,])' + f.replace(/[.,]/g, '[.,]') + '\\s*(µm|μm|um|micron|mil|ga\\b|gauge)', 'i').test(text)));
 }
 
 // --------------------------------------------------------------------
@@ -233,15 +293,11 @@ export async function checkCandidate(c, { materials, fetchImpl = fetch, manufact
     const expected = unit.toDb(Number(o.value), r.thickness);
     if (!(Math.abs(expected - r.value) <= Math.max(0.03 * r.value, 0.006)))
       return fail(`${where}: ${o.value} ${o.unit} converts to ${round(expected)}, not ${r.value}`);
-    const hits = findNumber(text, o.value, unit.hint);
-    if (!hits.length) return fail(`${where}: "${o.value}" with its unit was not found in the datasheet`);
-    const cond = conditionsInText(text, r);
-    if (!cond.tempOk) return fail(`${where}: test temperature ${r.temperature} °C not found in the datasheet`);
-    if (!cond.rhOk) return fail(`${where}: humidity ${r.humidity} % not found in the datasheet`);
-    if (!cond.thickOk) return fail(`${where}: thickness ${r.thickness} µm not found in the datasheet`);
+    const hit = findValueInRow(text, prop, r, String(o.value), unit.hint);
+    if (!hit.ok) return fail(`${where}: ${hit.why}`);
     const pl = plausible(c, prop, r);
     if (!pl.ok) return fail(`${where}: implausible — ${pl.note}`);
-    evidence.push({ property: prop, value: r.value, printed: `${o.value} ${o.unit}`, context: hits[0], quote: o.quote || null });
+    evidence.push({ property: prop, value: r.value, printed: `${o.value} ${o.unit}`, context: hit.context, quote: o.quote || null });
   }
   return { ok: true, reasons: [], evidence, kind: doc.kind };
 }

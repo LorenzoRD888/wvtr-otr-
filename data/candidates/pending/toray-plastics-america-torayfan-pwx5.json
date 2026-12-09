@@ -34,26 +34,5 @@
         "quote": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m2/day 0.78"
       }
     }
-  ],
-  "_result": {
-    "date": "2026-12-09",
-    "ok": true,
-    "reasons": [],
-    "evidence": [
-      {
-        "property": "wvtr",
-        "value": 0.09,
-        "printed": "0.09 g/m2/day",
-        "context": "Initiation Temp (>200g/25mm) 1 °C 85 MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.09 O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 0.78",
-        "quote": "MVTR - 38°C, 90% RH ASTM F1249 g/m2/day 0.09"
-      },
-      {
-        "property": "otr",
-        "value": 0.78,
-        "printed": "0.78 cc/m2/day",
-        "context": "% RH ASTM F1249 g/m 2 /day 0.09 O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 0.78",
-        "quote": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m2/day 0.78"
-      }
-    ]
-  }
+  ]
 }

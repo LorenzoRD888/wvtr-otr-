@@ -38,7 +38,7 @@ test('a value that is not in the datasheet rejects the film', async () => {
   const c = candidate(); c.wvtrValues[0].value = 45; c.wvtrValues[0].original.value = '45';
   const r = await checkCandidate(c, opts());
   assert.equal(r.ok, false);
-  assert.match(r.reasons[0], /not found/);
+  assert.match(r.reasons[0], /not on any WVTR row/);
 });
 
 test('a wrong unit conversion rejects the film', async () => {
@@ -104,4 +104,34 @@ test('the new entry carries the auto_extracted record', () => {
   assert.equal(m.id, 400);
   assert.ok(m.autoExtracted.date);
   assert.equal(m.wvtrValues[0].original, undefined);
+});
+
+test('a number from another row near the barrier line is not accepted (control case)', async () => {
+  const page = `<html><body><p>LUMIFILM MK12 metallized polyester film. Typical properties, not specifications. One side metallized, one side treated for adhesion. Suitable for lamination.</p>
+  Thickness - micron 12 12 Coefficient of Friction ASTM D1894 0.4 0.4
+  MVTR - 100 °F, 90% RH ASTM F1249 g/100in2/day 0.04 0.04
+  O2 Barrier - 73 °F, 0% RH ASTM D3985 cc/100in2/day 0.04 0.04</body></html>`;
+  const c = candidate({ name: 'LUMIFILM MK12', family: 'PET', barrierCoating: true, otrValues: [],
+    wvtrValues: [{ value: 6.2, thickness: 12, temperature: 38, humidity: 90, testMethod: 'ASTM F1249',
+                   original: { value: '0.4', unit: 'g/100in2/day' } }] });
+  const r = await checkCandidate(c, opts(page));
+  assert.equal(r.ok, false);
+  assert.match(r.reasons[0], /not on any WVTR row/);
+  // the right value passes
+  c.wvtrValues[0].value = 0.62; c.wvtrValues[0].original.value = '0.04';
+  const ok = await checkCandidate(c, opts(page));
+  assert.equal(ok.ok, true, ok.reasons.join('; '));
+});
+
+test('with several thickness columns, the value must be in the right column', async () => {
+  const page = `<html><body><p>EXAMPLEFILM PX biaxially oriented polypropylene film, transparent, both sides treated for printing and lamination. Typical values, not specifications, measured on production rolls in our plant.</p>
+  Thickness µm 15 20 25
+  WVTR (38 °C, 90% RH) ASTM F1249 g/m²·day 7.5 5.6 4.5</body></html>`;
+  const base = { name: 'EXAMPLEFILM PX', family: 'PP', otrValues: [] };
+  const good = candidate({ ...base, wvtrValues: [{ value: 5.6, thickness: 20, temperature: 38, humidity: 90, original: { value: '5.6', unit: 'g/m²·day' } }] });
+  assert.equal((await checkCandidate(good, opts(page))).ok, true);
+  const wrong = candidate({ ...base, wvtrValues: [{ value: 7.5, thickness: 20, temperature: 38, humidity: 90, original: { value: '7.5', unit: 'g/m²·day' } }] });
+  const r = await checkCandidate(wrong, opts(page));
+  assert.equal(r.ok, false);
+  assert.match(r.reasons[0], /another thickness column/);
 });

@@ -20,19 +20,5 @@
       }
     }
   ],
-  "otrValues": [],
-  "_result": {
-    "date": "2026-12-09",
-    "ok": true,
-    "reasons": [],
-    "evidence": [
-      {
-        "property": "wvtr",
-        "value": 6.2,
-        "printed": "0.4 g/100in2/day",
-        "context": "2.4 2.2 TD 1.1 1.0 Coefficient of Friction A-side vs. B-side ASTM D1894 m S 0.5 0.4 m D 0.5 0.4 Optical Density ASTM 1003 2.8 2.8 MVTR - 100 °F, 90% RH ASTM F12",
-        "quote": "MVTR - 100 °F, 90% RH ASTM F1249 g/100in2/day 0.4"
-      }
-    ]
-  }
+  "otrValues": []
 }

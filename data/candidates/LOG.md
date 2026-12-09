@@ -7,3 +7,4 @@
 | 2026-12-09 | ✅ added #354 | Lumirror® MK61 (Toray Plastics (America)) | 4 values checked |
 | 2026-12-09 | ✅ added #355 | Torayfan® PWX5 (18 µm) (Toray Plastics (America)) | 2 values checked |
 | 2026-12-09 | ✅ added #356 | CONTROL TEST — Lumirror MK12 with a misread value (must be rejected) (Toray Plastics (America)) | 1 values checked |
+| 2026-12-09 | ↩️ removed | #354–#356 | re-checked with the stricter row-by-row rules (the control test had passed the first version) |
