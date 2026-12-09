@@ -180,40 +180,8 @@ function renderHome() {
         '</div>' +
     '</div>' +
 
-    // 3 COMMUNITY WIDGETS
-    '<div class="home-widgets-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:2rem">' +
-
-        // Widget 1: Most Used
-        '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">' +
-            '<div style="padding:0.9rem 1.25rem;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">' +
-                '<div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#64748b">This Month</div>' +
-                '<div style="font-size:0.85rem;font-weight:700;color:#0f172a;margin-top:0.1rem">Most Used</div></div>' +
-                '<div style="width:8px;height:8px;border-radius:50%;background:#22c55e"></div>' +
-            '</div>' +
-            '<div id="top3-ranking" style="overflow-y:auto;max-height:320px;flex:1"><div style="padding:1.25rem;text-align:center;color:#94a3b8;font-size:0.78rem">Loading...</div></div>' +
-        '</div>' +
-
-        // Widget 2: New Materials
-        '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">' +
-            '<div style="padding:0.9rem 1.25rem;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">' +
-                '<div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#64748b">Community</div>' +
-                '<div style="font-size:0.85rem;font-weight:700;color:#0f172a;margin-top:0.1rem">New Materials</div></div>' +
-                '<div style="display:flex;align-items:center;gap:0.35rem"><div style="width:8px;height:8px;border-radius:50%;background:#22c55e"></div><span style="font-size:0.62rem;color:#94a3b8">last 10</span></div>' +
-            '</div>' +
-            '<div id="new-community-list" style="overflow-y:auto;max-height:320px;flex:1"><div style="padding:1.25rem;text-align:center;color:#94a3b8;font-size:0.78rem">Loading...</div></div>' +
-        '</div>' +
-
-        // Widget 3: Recently Updated
-        '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">' +
-            '<div style="padding:0.9rem 1.25rem;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">' +
-                '<div><div style="font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#64748b">Community</div>' +
-                '<div style="font-size:0.85rem;font-weight:700;color:#0f172a;margin-top:0.1rem">Recently Updated</div></div>' +
-                '<div style="display:flex;align-items:center;gap:0.35rem"><div style="width:8px;height:8px;border-radius:50%;background:#f59e0b"></div><span style="font-size:0.62rem;color:#94a3b8">last 10</span></div>' +
-            '</div>' +
-            '<div id="updated-community-list" style="overflow-y:auto;max-height:320px;flex:1"><div style="padding:1.25rem;text-align:center;color:#94a3b8;font-size:0.78rem">Loading...</div></div>' +
-        '</div>' +
-
-    '</div>' +
+    // Community widgets (Most used / New / Recently updated) removed from the
+    // home: with little activity they looked empty. Functions kept below.
 
     // CAPABILITIES
     '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:2rem">' +
@@ -326,19 +294,6 @@ function renderHome() {
 function initHomeAnimations() {
     if (State.tab !== 'home') return;
     if (typeof BarrierFilm !== 'undefined') BarrierFilm.mount(document.querySelector('.barrier-demo'));
-    function loadWidgets() {
-        renderMostUsedMaterials();
-        renderNewCommunityMaterials();
-        renderUpdatedCommunityMaterials();
-    }
-    if (window.communityDB) { loadWidgets(); }
-    else {
-        var attempts = 0;
-        var iv = setInterval(function() {
-            attempts++;
-            if (window.communityDB || attempts > 30) { clearInterval(iv); loadWidgets(); }
-        }, 200);
-    }
     initDemoCharts();
     initCountUp();
 }
