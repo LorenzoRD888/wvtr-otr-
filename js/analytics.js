@@ -10,7 +10,7 @@
 //    page_path "/#/<tab>", so you can see which modules are used.
 // ====================================================================
 (function () {
-  var GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';   // ← set your ID here
+  var GA_MEASUREMENT_ID = 'G-LDP327G3MH';
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -33,8 +33,11 @@
   document.head.appendChild(s);
 
   gtag('js', new Date());
-  // Page views are sent manually on every tab change (see below)
-  gtag('config', GA_MEASUREMENT_ID, { send_page_view: false, anonymize_ip: true });
+  // The app (index.html) sends a page_view on every tab change (below);
+  // static pages (guides, sources, about, privacy) send one on load.
+  var isApp = /^\/(index\.html)?$/.test(location.pathname);
+  gtag('config', GA_MEASUREMENT_ID, { send_page_view: !isApp, anonymize_ip: true });
+  if (!isApp) return;
 
   var lastTab = null;
   document.addEventListener('app:render', function (e) {
