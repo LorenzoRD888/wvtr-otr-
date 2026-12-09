@@ -39,7 +39,7 @@ HEAD = '''<!DOCTYPE html>
 <body>
 <header class="g-header"><div class="in">
   <a class="g-brand" href="../">BarrierLab<small>WVTR / OTR Calculator</small></a>
-  <nav><a href="./">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
+  <nav><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
 </div></header>
 <main>
 <div class="crumbs">{crumbs}</div>
@@ -48,7 +48,7 @@ FOOT = '''
 {related}
 </main>
 <footer>
-  <a href="../">Calculator</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
+  <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 BarrierLab · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
 </body>

@@ -313,7 +313,7 @@ export function toMaterial(c, id, evidence) {
     id, name: c.name.trim(), family: c.family, company: c.company.trim(),
     tdsLink: c.tdsLink, tdsSource: c.tdsSource.trim(),
     supplierEmail: null, isMetallized: c.isMetallized === true, application: c.application || 'general',
-    foodContact: false, foodContactRegulations: [], density: null, gwp: null,
+    foodContact: null, foodContactRegulations: [], density: null, gwp: null,   // unknown unless the datasheet says so
     haze: null, hazeUnit: '%', hazeMethod: null, meltingTemp: null, meltingTempMethod: null,
     shrinkageMD: null, shrinkageTD: null, shrinkageConditions: null, shrinkageMethod: null,
     hygroscopicBetaWVTR: null, hygroscopicRefRHWVTR: null, hygroscopicBetaOTR: null, hygroscopicRefRHOTR: null,

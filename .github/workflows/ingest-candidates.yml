@@ -34,11 +34,13 @@ jobs:
         run: npm test
       - name: Rebuild API
         run: node tools/build-api.mjs
+      - name: Rebuild material pages and sitemap
+        run: python3 tools/build-materials.py
       - name: Commit
         run: |
           git config user.name "barrierlab-bot"
           git config user.email "barrierlab-bot@users.noreply.github.com"
-          git add -A materials.json source-checks.js api data/candidates
+          git add -A materials.json source-checks.js api data/candidates materials sitemap.xml
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "Add films from candidates ($(date -u +%F))"
           git push
