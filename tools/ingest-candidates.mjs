@@ -138,9 +138,9 @@ const round = x => Number(Number(x).toPrecision(3));
 // --------------------------------------------------------------------
 const LABELS = {
   wvtr: /\b(WVTR|MVTR|W\.V\.T\.R\.?|water[\s-]*vapou?r[\s-]*(transmission|permeability|permeation|barrier)|moisture[\s-]*(vapou?r[\s-]*)?(transmission|barrier|permeability))/gi,
-  otr: /\b(OTR|O2TR|O₂TR|O2[\s-]*(barrier|transmission|permeability|GTR)|oxygen[\s-]*(gas[\s-]*)?(transmission|barrier|permeability|permeation))/gi
+  otr: /\b(OTR|O\s*[2₂]\s*-?\s*(TR|GTR)\b|O\s*[2₂][\s-]*(barrier|transmission|permeability|permeation)|oxygen[\s-]*(gas[\s-]*)?(transmission|barrier|permeability|permeation))/gi
 };
-const NEXT_LABEL = /\b(thickness|gauge|yield|tensile|elongation|modulus|haze|gloss|coefficient|COF|optical\s*density|shrink|seal|hot\s*tack|wetting|density|tear|puncture|dart|metal\s*bond|light\s*transmission|clarity|melting|WVTR|MVTR|OTR|O2TR|O2\s*barrier|oxygen|water\s*vapou?r|moisture|carbon\s*dioxide|CO2|nitrogen)/i;
+const NEXT_LABEL = /\b(thickness|gauge|yield|tensile|elongation|modulus|haze|gloss|coefficient|COF|optical\s*density|shrink|seal|hot\s*tack|wetting|density|tear|puncture|dart|metal\s*bond|light\s*transmission|clarity|melting|WVTR|MVTR|OTR|O\s*[2₂]\s*TR|O\s*[2₂]\s*barrier|oxygen|water\s*vapou?r|moisture|carbon\s*dioxide|CO2|nitrogen)/i;
 const METHOD = /\b(ASTM|ISO|DIN|JIS|GB\/?T|TAPPI|BS\s*EN|EN)\s*[A-Z]?\s*-?\s*\d+(?:[-–]\d+)*(?:[-:]\d+)?/gi;
 const NUM = /(?<![0-9.,])\d+(?:[.,]\d+)?(?![0-9])/g;
 

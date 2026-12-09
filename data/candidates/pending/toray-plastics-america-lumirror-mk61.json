@@ -58,13 +58,5 @@
         "quote": "O2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47"
       }
     }
-  ],
-  "_result": {
-    "date": "2026-12-09",
-    "ok": false,
-    "reasons": [
-      "OTR 0.47 at 9.2 µm, 23 °C / 0 % RH: no OTR row in the datasheet"
-    ],
-    "evidence": []
-  }
+  ]
 }
