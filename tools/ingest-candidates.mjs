@@ -217,7 +217,7 @@ export async function checkCandidate(c, { materials, fetchImpl = fetch, manufact
 
   let doc;
   try { doc = await documentText(c.tdsLink, fetchImpl); }
-  catch (e) { return fail(`datasheet could not be downloaded (${e.message})`); }
+  catch (e) { reasons.push(`datasheet could not be downloaded (${e.message})`); return { ok: false, retry: true, reasons }; }
   const text = doc.text.replace(/\s+/g, ' ');
   if (text.replace(/\s/g, '').length < 200) return fail('datasheet has no readable text');
 
@@ -315,6 +315,13 @@ async function main() {
     catch (e) { c = null; res = { ok: false, reasons: ['invalid JSON'] }; }
     if (!res) res = await checkCandidate(c, { materials: materials.concat(accepted), manufacturers });
     const label = c && c.name ? `${c.name} (${c.company})` : f;
+    // Download problems are often temporary: try again next run, up to 3 times
+    if (res.retry && c && (c._attempts || 0) < 2) {
+      log.push(`| ${TODAY} | ⏳ retry | ${label} | ${res.reasons.join('; ').replace(/\|/g, '/')} |`);
+      console.log(`RETRY     ${label}: ${res.reasons.join('; ')}`);
+      if (!dry) fs.writeFileSync(path.join(pending, f), JSON.stringify({ ...c, _attempts: (c._attempts || 0) + 1 }, null, 2));
+      continue;
+    }
     if (res.ok) {
       const m = toMaterial(c, nextId++, res.evidence);
       accepted.push(m);
@@ -327,7 +334,8 @@ async function main() {
     if (!dry) {
       const dest = path.join(DIR, res.ok ? 'accepted' : 'rejected');
       fs.mkdirSync(dest, { recursive: true });
-      fs.writeFileSync(path.join(dest, f), JSON.stringify({ ...(c || {}), _result: { date: TODAY, ok: res.ok, reasons: res.reasons, evidence: res.evidence || [] } }, null, 2));
+      const { _attempts, ...rest } = c || {};
+      fs.writeFileSync(path.join(dest, f), JSON.stringify({ ...rest, _result: { date: TODAY, ok: res.ok, reasons: res.reasons, evidence: res.evidence || [] } }, null, 2));
       fs.unlinkSync(path.join(pending, f));
     }
   }
