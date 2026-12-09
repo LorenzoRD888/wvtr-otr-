@@ -153,18 +153,8 @@ function renderHome() {
             '</button>' +
         '</div>' +
         '<section class="barrier-demo" aria-label="Animated cross-section of a multilayer moisture barrier">' +
-            '<div class="film-head">' +
-                '<h2>See what a barrier changes.</h2>' +
-                '<div class="film-toggle" role="group" aria-label="Barrier layer">' +
-                    '<button type="button" data-barrier="0" aria-pressed="false">Without barrier</button>' +
-                    '<button type="button" data-barrier="1" aria-pressed="true">With barrier</button>' +
-                '</div>' +
-            '</div>' +
-            '<div class="film-viewport"><canvas role="img" aria-label="Water molecules travel from left to right towards a bonded three-layer cross-section. With the barrier layer most stop at it and a few pass; without it they all pass to the protected side."></canvas></div>' +
-            '<div class="film-foot">' +
-                '<div class="layer-key"><span><i class="outer-key"></i>Outer layer</span><span><i class="barrier-key"></i>Barrier layer</span><span><i class="inner-key"></i>Inner layer</span></div>' +
-                '<button type="button" class="film-calc" onclick="homeDemoCalc()">Calculate a PET / AlOx-PET / PE structure &#8594;</button>' +
-            '</div>' +
+            '<div class="film-viewport"><canvas role="img" aria-label="Water molecules travel from left to right towards a bonded three-layer cross-section. Most stop at the barrier layer; a few slowly pass to the protected side."></canvas></div>' +
+            '<div class="layer-key"><span><i class="outer-key"></i>Outer layer</span><span><i class="barrier-key"></i>Barrier layer</span><span><i class="inner-key"></i>Inner layer</span></div>' +
         '</section>' +
     '</div>' +
 
@@ -354,31 +344,3 @@ function initHomeAnimations() {
 }
 
 
-// ====================================================================
-// homeDemoCalc — opens the calculator with the structure shown in the
-// home animation: PET 12 µm / AlOx-coated PET / PE 50 µm at 38°C / 90% RH
-// ====================================================================
-function homeDemoCalc() {
-    var want = [
-        { id: 104, name: 'Mylar® LB (48 ga / 12 µm)', thick: 12 },
-        { id: 153, name: 'Flex Films F-PUX (FLEXALOXPROTECT™, AlOx BOPET)', thick: 9.5 },
-        { id: 56,  name: 'Ethy-Lyte™ HD200', thick: 50 }
-    ];
-    var layers = [];
-    for (var i = 0; i < want.length; i++) {
-        var m = null;
-        for (var j = 0; j < DB.materials.length; j++) {
-            if (String(DB.materials[j].id) === String(want[i].id) && DB.materials[j].name === want[i].name) { m = DB.materials[j]; break; }
-        }
-        if (!m) { goTo('calc'); return; }
-        layers.push({ mid: m.id, thick: want[i].thick });
-    }
-    if (typeof applyMode === 'function') applyMode('wvtr');
-    State.layers = layers;
-    State.selCond = { temperature: 38, humidity: 90 };
-    State.laminateName = 'PET / AlOx-PET / PE (home example)';
-    State.calcResult = null; State.calcError = null;
-    DB.saveState(State);
-    goTo('calc');
-    if (typeof doCalcSilent === 'function') doCalcSilent();
-}

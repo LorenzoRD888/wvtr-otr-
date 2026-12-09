@@ -1,7 +1,7 @@
 // ====================================================================
 // BARRIER-FILM.JS — animated cross-section on the home page
 // Water molecules (H–O–H) travel towards a bonded three-layer film; with
-// the barrier on, most stop at it and a few pass; with it off, all pass.
+// most stop at the barrier layer and a few slowly pass.
 // BarrierFilm.mount(section) starts it; it stops when off-screen, when the
 // tab is hidden, with prefers-reduced-motion, and when the home is left.
 // ====================================================================
@@ -15,7 +15,7 @@ var BarrierFilm = (function () {
   function draw(t){
    if(!w||!h)return;
    bv+=(barrierTarget-bv)*.06;if(Math.abs(barrierTarget-bv)<.002)bv=barrierTarget;
-   ctx.clearRect(0,0,w,h);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+   ctx.clearRect(0,0,w,h);
    const mobile=w<500,unit=Math.min(w/560,h/300),cx=w*.50,cy=h*.50;
    // One calm continuous camera movement, keeping the cross-section legible.
    const breath=1+Math.sin(t*.17)*.012;
@@ -93,7 +93,7 @@ var BarrierFilm = (function () {
    }
    molecules.sort((a,b)=>a.z-b.z).forEach(m=>molecule(m.x,m.y,m.z,m.alpha,m.seed));
    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#526c82';ctx.font=`500 ${mobile?11:12}px -apple-system,BlinkMacSystemFont,Arial,sans-serif`;
-   const lw=ctx.measureText('Protected side').width/2+8;ctx.fillText('Moisture side',Math.max(lw,cx-220*scale),cy-117*vertical);ctx.fillText('Protected side',Math.min(w-lw,cx+225*scale),cy-117*vertical);
+   const lw=ctx.measureText('Protected side').width/2+8;ctx.fillText('Moisture side',Math.max(lw+w*.12,cx-200*scale),cy-117*vertical);ctx.fillText('Protected side',Math.min(w-lw-w*.12,cx+205*scale),cy-117*vertical);
    // Delicate leaders align labels to the actual section, independent of molecule motion.
    for(let k=0;k<3;k++){const x=(lengths[k][0]+lengths[k][1])/2;ctx.beginPath();ctx.moveTo(...p(x,99));ctx.lineTo(...p(x,113));ctx.strokeStyle='#afc4d5';ctx.lineWidth=.7;ctx.stroke();}
   }
@@ -101,7 +101,7 @@ var BarrierFilm = (function () {
  }
 
 
- var current = null, barrierOn = true;   // kept across re-renders of the home
+ var current = null;
 
  function mount(section) {
   if (current) current.destroy();
@@ -133,16 +133,6 @@ var BarrierFilm = (function () {
   document.addEventListener('visibilitychange', onVis);
   if (reduced.addEventListener) reduced.addEventListener('change', onMotion);
 
-  // Without / with barrier toggle
-  var btns = section.querySelectorAll('[data-barrier]');
-  function setBarrier(on, instant) {
-   barrierOn = on;
-   renderer.setBarrier(on, instant);
-   for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String((btns[i].getAttribute('data-barrier') === '1') === on));
-   if (reduced.matches) { for (var k = 0; k < 60; k++) renderer.draw(time); }
-  }
-  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { setBarrier(this.getAttribute('data-barrier') === '1'); });
-
   function destroy() {
    dead = true; stop();
    if (ro) ro.disconnect(); if (io) io.disconnect();
@@ -150,9 +140,8 @@ var BarrierFilm = (function () {
    if (reduced.removeEventListener) reduced.removeEventListener('change', onMotion);
    if (current && current.destroy === destroy) current = null;
   }
-  setBarrier(barrierOn, true);
   redraw(); start();
-  current = { destroy: destroy, setBarrier: setBarrier };
+  current = { destroy: destroy };
   return current;
  }
 
