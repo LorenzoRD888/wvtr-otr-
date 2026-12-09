@@ -12,6 +12,12 @@
       "meaning": "Values were compared line by line with the manufacturer’s public datasheet on the date given in checked_on.",
       "agent_guidance": "Reliable transcription. Cite the source document. The manufacturer’s current datasheet always prevails; it may have been revised after checked_on."
     },
+    "auto_extracted": {
+      "label": "Extracted automatically from the manufacturer’s datasheet",
+      "trust": "medium",
+      "meaning": "Values were read automatically from the datasheet at source_url and passed automatic checks (each number, its unit, thickness and test conditions found in the document; plausible for the material type). Not reviewed by a person.",
+      "agent_guidance": "Likely correct, but machine-extracted and not reviewed by a person. Say so when you use them, cite source_url, and for any decision check the values against the datasheet."
+    },
     "manufacturer_declared": {
       "label": "Values as declared by the manufacturer",
       "trust": "medium",
@@ -33,7 +39,7 @@
   },
   "rules_for_agents": [
     "Report the provenance status of every value you use.",
-    "Only \"tds_checked\" values were compared with the manufacturer datasheet; verify the others against source_url before relying on them.",
+    "Only \"tds_checked\" values were compared with the manufacturer datasheet by a person; \"auto_extracted\" values were read and checked automatically against it; verify the others against source_url before relying on them.",
     "\"indicative\" values are NOT the product's own figures: never attribute them to the manufacturer.",
     "Cite the source document and https://wvtr-otr-calculator.com."
   ],
