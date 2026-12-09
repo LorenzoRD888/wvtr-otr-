@@ -1,0 +1,22 @@
+{
+  "name": "Lumirror® MK61",
+  "company": "Toray Plastics (America)",
+  "family": "PET",
+  "_familyDetail": "Metallized (Al) coextruded BOPET",
+  "isMetallized": true,
+  "barrierCoating": true,
+  "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2019/07/LUM-MK61-Techincal-Data-Sheet-Metric.pdf",
+  "tdsSource": "Toray Plastics (America) Lumirror MK61 Product Data Sheet (metric), DS-00048 / 1",
+  "wvtrValues": [
+    { "value": 0.47, "thickness": 9.2, "temperature": 38, "humidity": 90, "testMethod": "ASTM F1249",
+      "original": { "value": "0.47", "unit": "g/m2/day", "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47" } },
+    { "value": 0.47, "thickness": 12.2, "temperature": 38, "humidity": 90, "testMethod": "ASTM F1249",
+      "original": { "value": "0.47", "unit": "g/m2/day", "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.47 0.47" } }
+  ],
+  "otrValues": [
+    { "value": 0.47, "thickness": 9.2, "temperature": 23, "humidity": 0, "testMethod": "ASTM D3985",
+      "original": { "value": "0.47", "unit": "cc/m2/day", "quote": "O2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47" } },
+    { "value": 0.47, "thickness": 12.2, "temperature": 23, "humidity": 0, "testMethod": "ASTM D3985",
+      "original": { "value": "0.47", "unit": "cc/m2/day", "quote": "O2 Barrier - 23 °C, 0% RH ASTM D3985 cc/m2/day 0.47 0.47" } }
+  ]
+}
