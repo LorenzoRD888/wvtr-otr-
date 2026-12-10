@@ -1,0 +1,37 @@
+{
+  "name": "Aclar Accel™ 1700",
+  "company": "Honeywell",
+  "family": "Aclar",
+  "_familyDetail": "PCTFE film (Aclar Accel)",
+  "isMetallized": false,
+  "barrierCoating": false,
+  "tdsLink": "https://advancedmaterials.honeywell.com/content/dam/advancedmaterials/en/documents/document-lists/medical-and-pharm/technical/hon-ess-adm-3176330-aclar-accel-1700-tds-en.pdf",
+  "tdsSource": "Honeywell Aclar Accel™ 1700 technical data sheet, TCS-24-12-EN, 05/24",
+  "wvtrValues": [
+    {
+      "value": 0.155,
+      "thickness": 43,
+      "temperature": 37.8,
+      "humidity": 100,
+      "testMethod": "ASTM F1249",
+      "original": {
+        "value": "0.155",
+        "unit": "g/m2d",
+        "quote": "Water Vapor Transmission Rate (ASTM F1249) @ 100°F (37.8°C) /100% RH g/m2d 0.155"
+      }
+    },
+    {
+      "value": 0.136,
+      "thickness": 43,
+      "temperature": 40,
+      "humidity": 75,
+      "testMethod": "ASTM F1249",
+      "original": {
+        "value": "0.136",
+        "unit": "g/m2d",
+        "quote": "Water Vapor Transmission Rate (ASTM F1249) @ 104°F (40°C) / 75% RH g/m2d 0.136"
+      }
+    }
+  ],
+  "otrValues": []
+}

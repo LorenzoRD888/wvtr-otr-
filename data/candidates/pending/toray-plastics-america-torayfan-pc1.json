@@ -1,0 +1,37 @@
+{
+  "name": "Torayfan® PC1",
+  "company": "Toray Plastics (America)",
+  "family": "PP",
+  "_familyDetail": "One side treated, one side metallized (Al) non-sealable BOPP",
+  "isMetallized": true,
+  "barrierCoating": true,
+  "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2019/07/TFN-PC1-Technical-Data-Sheet-Metric.pdf",
+  "tdsSource": "Toray Plastics (America) Torayfan PC1 Product Data Sheet (metric), DS-00011 / 1",
+  "wvtrValues": [
+    {
+      "value": 0.14,
+      "thickness": 11.25,
+      "temperature": 38,
+      "humidity": 90,
+      "testMethod": "ASTM F1249",
+      "original": {
+        "value": "0.14",
+        "unit": "g/m2/day",
+        "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.14 0.14"
+      }
+    },
+    {
+      "value": 0.14,
+      "thickness": 12.5,
+      "temperature": 38,
+      "humidity": 90,
+      "testMethod": "ASTM F1249",
+      "original": {
+        "value": "0.14",
+        "unit": "g/m2/day",
+        "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.14 0.14"
+      }
+    }
+  ],
+  "otrValues": []
+}

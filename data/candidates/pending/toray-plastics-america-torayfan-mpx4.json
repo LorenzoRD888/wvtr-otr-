@@ -1,0 +1,62 @@
+{
+  "name": "Torayfan® MPX4",
+  "company": "Toray Plastics (America)",
+  "family": "PP",
+  "_familyDetail": "One side heat sealable, one side metallized (Al) white pigmented BOPP",
+  "isMetallized": true,
+  "barrierCoating": true,
+  "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2020/11/TFN-MPX4-Technical-Data-Sheet-Metric.pdf",
+  "tdsSource": "Toray Plastics (America) Torayfan MPX4 Product Data Sheet (metric), DS-00136 / 2",
+  "wvtrValues": [
+    {
+      "value": 0.078,
+      "thickness": 18,
+      "temperature": 38,
+      "humidity": 90,
+      "testMethod": "ASTM F1249",
+      "original": {
+        "value": "0.078",
+        "unit": "g/m2/day",
+        "quote": "MVTR - 38°C, 90% RH ASTM F1249 g/m2/day 0.078 0.078"
+      }
+    },
+    {
+      "value": 0.078,
+      "thickness": 23,
+      "temperature": 38,
+      "humidity": 90,
+      "testMethod": "ASTM F1249",
+      "original": {
+        "value": "0.078",
+        "unit": "g/m2/day",
+        "quote": "MVTR - 38°C, 90% RH ASTM F1249 g/m2/day 0.078 0.078"
+      }
+    }
+  ],
+  "otrValues": [
+    {
+      "value": 9.3,
+      "thickness": 18,
+      "temperature": 23,
+      "humidity": 0,
+      "testMethod": "ASTM D3985",
+      "original": {
+        "value": "9.3",
+        "unit": "cc/m2/day",
+        "quote": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m2/day 9.3 9.3"
+      }
+    },
+    {
+      "value": 9.3,
+      "thickness": 23,
+      "temperature": 23,
+      "humidity": 0,
+      "testMethod": "ASTM D3985",
+      "original": {
+        "value": "9.3",
+        "unit": "cc/m2/day",
+        "quote": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m2/day 9.3 9.3"
+      }
+    }
+  ]
+}

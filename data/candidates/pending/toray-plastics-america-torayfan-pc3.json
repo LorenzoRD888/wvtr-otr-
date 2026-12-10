@@ -1,0 +1,62 @@
+{
+  "name": "Torayfan® PC3",
+  "company": "Toray Plastics (America)",
+  "family": "PP",
+  "_familyDetail": "One side treated, one side metallized (Al) non-sealable BOPP",
+  "isMetallized": true,
+  "barrierCoating": true,
+  "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2019/07/TFN-PC3-Technical-Data-Sheet-Metric.pdf",
+  "tdsSource": "Toray Plastics (America) Torayfan PC3 Product Data Sheet (metric), DS-00012 / 1",
+  "wvtrValues": [
+    {
+      "value": 0.08,
+      "thickness": 12.5,
+      "temperature": 38,
+      "humidity": 90,
+      "testMethod": "ASTM F1249",
+      "original": {
+        "value": "0.08",
+        "unit": "g/m2/day",
+        "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.08 0.08"
+      }
+    },
+    {
+      "value": 0.08,
+      "thickness": 15,
+      "temperature": 38,
+      "humidity": 90,
+      "testMethod": "ASTM F1249",
+      "original": {
+        "value": "0.08",
+        "unit": "g/m2/day",
+        "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.08 0.08"
+      }
+    }
+  ],
+  "otrValues": [
+    {
+      "value": 9,
+      "thickness": 12.5,
+      "temperature": 23,
+      "humidity": 0,
+      "testMethod": "ASTM D3985",
+      "original": {
+        "value": "9",
+        "unit": "cc/m2/day",
+        "quote": "O2TR - 23 °C, 0% RH ASTM D3985 cc/m2/day 9 9.3"
+      }
+    },
+    {
+      "value": 9.3,
+      "thickness": 15,
+      "temperature": 23,
+      "humidity": 0,
+      "testMethod": "ASTM D3985",
+      "original": {
+        "value": "9.3",
+        "unit": "cc/m2/day",
+        "quote": "O2TR - 23 °C, 0% RH ASTM D3985 cc/m2/day 9 9.3"
+      }
+    }
+  ]
+}
