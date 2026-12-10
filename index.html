@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- With JavaScript the app replaces the static introduction: hide it from the
+       first paint so it does not flash. If the app has not started after 8 s,
+       show it again as a fallback. -->
+  <style>html.js-app .static-intro{display:none}</style>
+  <script>document.documentElement.classList.add('js-app');setTimeout(function(){var i=document.querySelector('.static-intro');if(i&&i.isConnected)document.documentElement.classList.remove('js-app');},8000);</script>
   <title>WVTR/OTR Calculator — free barrier calculator for multilayer packaging films</title>
   <meta name="description" content="Free online WVTR and OTR calculator for multilayer packaging films: series-resistance laminate model, Arrhenius temperature prediction, shelf life, ICH Q1A(R2) MVTR, desiccant sizing and PPWR labelling. 260+ curated materials.">
   <meta name="author" content="Lorenzo Venturelli">
