@@ -20,8 +20,8 @@ var Standards = (function () {
   // Measuring principles (how the result is read)
   var PRINCIPLES = {
     ir:   { name: 'Infrared sensor', how: 'Water that passes the film is carried by dry gas to an infrared sensor. The signal is compared with that of a reference film, so the result is calibrated (relative).' },
-    coul: { name: 'Electrolytic (coulometric) sensor', how: 'Water carried by dry gas is absorbed and electrolysed in a P₂O₅ cell; the amount follows from the electrolysis current.' },
-    rh:   { name: 'Humidity sensor', how: 'The time needed for the humidity in a closed chamber behind the film to rise between two values gives the rate.' },
+    coul: { name: 'Electrolytic (coulometric) sensor', how: 'Water carried by dry gas is absorbed and electrolysed in a P₂O₅ cell; the amount follows from the electrolysis current (Faraday’s law), so no reference film is needed.' },
+    rh:   { name: 'Humidity sensor', how: 'The time needed for the humidity in a closed chamber behind the film to rise between two values gives the rate. It is compared with the time for a calibration film, so the result is relative.' },
     cup:  { name: 'Gravimetric cup', how: 'A cup with desiccant (or water) is sealed with the film and weighed over days; the change in mass gives the rate. Absolute, but slow, and affected by the air gap in the cup and by edge sealing.' }
   };
 
@@ -32,25 +32,25 @@ var Standards = (function () {
     { id: 'F1249', name: 'ASTM F1249', p: 'ir', t: 37.8, rhHi: 90, rhLo: 0,
       scope: 'Plastic film and sheeting up to 3 mm, single or multilayer, including coated materials and foils.',
       conds: 'Chosen by the user and reported; 37.8 °C (100 °F) / 90 % RH is the most common.',
-      range: 'Moderate to good barriers. Lower limit depends on the instrument.',
+      range: 'Interlaboratory study range 0.052 – 26 g/m²·day.',
       notes: 'Can serve as a referee method when buyer and seller agree on sampling, standardisation, conditions and acceptance criteria. Calibrated with a reference film.',
-      equiv: 'ISO 15106-2', minOk: 0.01 },
+      equiv: 'ISO 15106-2', min: 0.052, max: 26 },
     { id: 'ISO15106-2', name: 'ISO 15106-2', p: 'ir', t: 38, rhHi: 90, rhLo: 0,
       scope: 'Plastic film and sheeting.', conds: 'Chosen by the user; 38 °C / 90 % RH is common.',
       range: 'Moderate to good barriers; lower limit depends on the instrument.',
       notes: 'Same principle as ASTM F1249.', equiv: 'ASTM F1249', minOk: 0.01 },
     { id: 'F3299', name: 'ASTM F3299', p: 'coul', t: 37.8, rhHi: 90, rhLo: 0,
       scope: 'Flexible barrier materials: single or multilayer polymers and foils, including coated materials.',
-      conds: 'Chosen by the user and reported.', range: 'Designed for high barriers.',
-      notes: 'Electrolytic (coulometric P₂O₅) detection.', equiv: 'ISO 15106-3', minOk: 0.0005 },
+      conds: 'Chosen by the user and reported.', range: 'Lower limit depends on the instrument (verify in the standard).',
+      notes: 'Electrolytic (coulometric P₂O₅) detection; can serve as a referee method when buyer and seller agree on the details, as ASTM F1249.', equiv: 'ISO 15106-3', minOk: 0.0005 },
     { id: 'ISO15106-3', name: 'ISO 15106-3', p: 'coul', t: 38, rhHi: 90, rhLo: 0,
       scope: 'Plastic film and sheeting.', conds: 'Chosen by the user; 38 °C / 90 % RH is common (verify).',
-      range: 'High barriers.', notes: 'Same principle as ASTM F3299.', equiv: 'ASTM F3299', minOk: 0.0005 },
+      range: 'Lower limit depends on the instrument (verify).', notes: 'Same principle as ASTM F3299.', equiv: 'ASTM F3299', minOk: 0.0005 },
     { id: 'E398', name: 'ASTM E398', p: 'rh', t: 37.8, rhHi: 90, rhLo: 0,
-      scope: 'Flexible sheet materials that are hydrophobic, or hydrophobic/hydrophilic combinations under conditions given in the standard.',
+      scope: 'Flexible barrier sheets that are completely hydrophobic, or combinations of hydrophobic and hydrophilic materials with at least one hydrophobic surface.',
       conds: '37.8 °C / 90 % RH is common.',
       range: 'Interlaboratory study range 0.032 – 22.954 g/m²·day.',
-      notes: 'Dynamic humidity measurement.', equiv: 'ISO 15106-1', min: 0.032, max: 22.954 },
+      notes: 'Dynamic humidity measurement against a gravimetrically calibrated film. The low-humidity chamber is not completely dry, so the 0 % used here is an approximation.', equiv: 'ISO 15106-1', min: 0.032, max: 22.954 },
     { id: 'ISO15106-1', name: 'ISO 15106-1', p: 'rh', t: 38, rhHi: 90, rhLo: 0,
       scope: 'Plastic film and sheeting.', conds: 'Chosen by the user (verify).', range: 'Moderate barriers (verify).',
       notes: 'Same principle as ASTM E398.', equiv: 'ASTM E398' },
@@ -90,7 +90,7 @@ var Standards = (function () {
   // Family defaults (apparent Ea for WVTR, kJ/mol) — same as the calculator
   var FAM = [
     ['PE', 'Polyethylene (PE)', 65, 0], ['PP', 'Polypropylene (PP, BOPP)', 65, 0], ['PET', 'Polyester (PET)', 40, 0],
-    ['Coated', 'Metallised or oxide-coated film', 45, 0], ['PVDC', 'PVDC', 70, 0], ['PVC', 'PVC', 50, 0],
+    ['Coated', 'Metallised or oxide-coated film', 50, 0], ['PVDC', 'PVDC', 70, 0], ['PVC', 'PVC', 50, 0],
     ['Aclar', 'PCTFE', 70, 0], ['PLA', 'PLA', 40, 0], ['PA', 'Polyamide (PA) — hygroscopic', 40, 1],
     ['EVOH', 'EVOH — hygroscopic', 45, 1], ['Paper', 'Paper / cellulose — hygroscopic', 45, 1]
   ];
@@ -253,7 +253,7 @@ var Standards = (function () {
     step('Start from the measured value', startBody);
 
     step('Temperature: ' + st.t + ' → ' + s.t + ' °C',
-      '<p>Permeation speeds up with temperature following the Arrhenius law. With E<sub>a</sub> = ' + (r.Ea / 1000).toFixed(0) + ' kJ/mol (' + esc(r.EaSource) + '):</p>' +
+      '<p>At the same relative humidity, a warmer test pushes more water through the film: the film becomes more permeable and the air holds more water vapour. Both effects follow the Arrhenius law with an apparent activation energy. With E<sub>a</sub> = ' + (r.Ea / 1000).toFixed(0) + ' kJ/mol (' + esc(r.EaSource) + '):</p>' +
       '<div class="std-eq">factor = exp[ −E<sub>a</sub>/R · (1/' + (s.t + 273.15).toFixed(2) + ' − 1/' + (st.t + 273.15).toFixed(2) + ') ] = <strong>×' + x.kT.toFixed(3) + '</strong></div>' +
       '<p class="std-small">With E<sub>a</sub> ±' + (r.EaHalf / 1000).toFixed(0) + ' kJ/mol the factor goes from ×' + Math.min(x.kTlo, x.kThi).toFixed(3) + ' to ×' + Math.max(x.kTlo, x.kThi).toFixed(3) + '.</p>');
 
@@ -271,7 +271,7 @@ var Standards = (function () {
     var est = fmt(x.est);
     step('Estimated value',
       '<div class="std-eq">' + fmt(r.vFilm) + ' × ' + x.kT.toFixed(3) + ' × ' + x.kRH.toFixed(3) + ' × ' + x.hygK.toFixed(3) + ' = <strong>' + est + ' g/m²·day</strong></div>' +
-      '<p>This is what the film should transmit at the conditions of ' + esc(s.name) + ', if the instrument read exactly the same way as yours.</p>');
+      '<p>This is what the film should transmit at the conditions of ' + esc(s.name) + ', if the instrument read exactly the same way as yours.' + (r.gap && s.p === 'cup' ? ' It is the value of the film alone: a cup test would read slightly lower because of the air in its cup.' : '') + '</p>');
 
     step('How the instrument reads the water',
       (x.self ? '<p>Same standard and conditions as your test: no method difference.</p>' :
@@ -302,7 +302,7 @@ var Standards = (function () {
       H3 + '1. Conditions: temperature and humidity</h3>' +
       '<p>This part can be calculated, and the calculator does it in three steps:</p>' +
       '<ul style="padding-left:1.2rem; margin:0.5rem 0;">' +
-      '<li><strong>Temperature.</strong> Water moves faster through a warmer film. The change follows the Arrhenius law; the activation energy E<sub>a</sub> says how strong the effect is. If you choose a material with measurements at several temperatures, its own E<sub>a</sub> is used with its confidence interval; otherwise a typical value for the polymer family, ±10 kJ/mol.</li>' +
+      '<li><strong>Temperature.</strong> Water moves faster through a warmer film, and warmer air at the same relative humidity holds more water vapour. The change follows the Arrhenius law; the activation energy E<sub>a</sub> says how strong the effect is. If you choose a material with measurements at several temperatures, its own E<sub>a</sub> is used with its confidence interval; otherwise a typical value for the polymer family, ±10 kJ/mol.</li>' +
       '<li><strong>Humidity difference.</strong> Water moves from the humid side to the dry side. The rate is proportional to the difference in humidity between the two sides: 90 % against 0 % pushes twice as hard as 50 % against 5 %. In a cup with desiccant the dry side is about 0 %; with water it is 100 %.</li>' +
       '<li><strong>Water absorbed by the film.</strong> Polyolefins hardly absorb water, so the step above is enough. Nylon, EVOH, paper and cellulose absorb it and become more permeable when wetter. For them the average humidity inside the film matters: it is about 25 % in a dry cup at 50 % RH and about 75 % in a wet cup. That is why for these materials dry-cup and wet-cup results are very different.</li>' +
       '</ul>' +
@@ -312,7 +312,7 @@ var Standards = (function () {
       H3 + '2. How each instrument reads the water</h3>' +
       '<p>Even at identical conditions, instruments built on different principles do not give identical numbers:</p>' +
       '<ul style="padding-left:1.2rem; margin:0.5rem 0;">' + principles + '</ul>' +
-      '<p>The infrared and humidity-sensor methods are <strong>relative</strong>: they are calibrated with a reference film, so their accuracy depends on that film. The cup method is <strong>absolute</strong> (it weighs the water) but includes the resistance of the air in the cup and leaks at the edge, and it is too slow and coarse for good barriers. The coulometric method is suited to high barriers. Interlaboratory comparisons show that these differences are real but depend on the material and the laboratory; there is no single correction factor. For this reason the calculator does not shift the value for the method, it only widens the range: ±10 % between instruments of the same type, ±25 % between different principles.</p>' +
+      '<p>The infrared and humidity-sensor methods are <strong>relative</strong>: they are calibrated with a reference film, so their accuracy depends on that film. The cup method is <strong>absolute</strong> (it weighs the water) but includes the resistance of the air in the cup and leaks at the edge, and it is too slow and coarse for good barriers. The coulometric method is also <strong>absolute</strong>: it counts the water through the electrolysis current. Interlaboratory comparisons show that these differences are real but depend on the material and the laboratory; there is no single correction factor. For this reason the calculator does not shift the value for the method, it only widens the range: ±10 % between instruments of the same type, ±25 % between different principles.</p>' +
 
       H3 + '3. Specimen and laboratory</h3>' +
       '<p>Creases, pinholes, the area masked at the edge, and the time allowed to reach steady state change the result, especially for high-barrier and coated films. The calculator cannot see these: they are part of the method margin.</p>' +
