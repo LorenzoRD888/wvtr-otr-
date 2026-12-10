@@ -98,7 +98,7 @@ var Standards = (function () {
   // Method part (B): working assumptions, labelled as such in the page
   var METHOD = { same: 0.10, other: 0.25, withRef: 0.05 };
 
-  var st = { v: 5, unit: 1, std: 'F1249', t: 37.8, rhHi: 90, rhLo: 0, fam: 'PET', mat: '', gap: '', refMeas: '', refCert: '', open: '' };
+  var st = { v: 5, unit: 1, std: 'F1249', t: 37.8, rhHi: 90, rhLo: 0, fam: 'PET', mat: '', gap: '', refMeas: '', refCert: '', open: '', explain: 'ISO2528T' };
 
   function esc(s) { return typeof escHtml === 'function' ? escHtml(s) : String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function byId(id) { return document.getElementById(id); }
@@ -143,6 +143,8 @@ var Standards = (function () {
     var out = { rows: [], notes: [], err: null };
     var v = st.v * st.unit;
     if (!(v > 0)) { out.err = 'Enter a measured value above zero.'; return out; }
+    if (!isFinite(st.t) || st.t < -20 || st.t > 100) { out.err = 'Enter a test temperature between −20 and 100 °C.'; return out; }
+    if (!(st.rhHi >= 0 && st.rhHi <= 100 && st.rhLo >= 0 && st.rhLo <= 100)) { out.err = 'Humidity values must be between 0 and 100 % RH.'; return out; }
     var src = stdById(st.std);
     var dRH1 = st.rhHi - st.rhLo, mean1 = (st.rhHi + st.rhLo) / 2;
     if (!(dRH1 > 0)) { out.err = 'The humidity on the wet side must be higher than on the dry side.'; return out; }
@@ -154,21 +156,17 @@ var Standards = (function () {
     else { var f = famOf(st.fam); Ea = f[2] * 1000; EaHalf = 10000; hygro = !!f[3]; EaSource = 'typical value for ' + f[1]; }
 
     // Optional: remove the still-air gap of a cup measurement
-    var vFilm = v;
+    var vFilm = v, gapInfo = null;
     if (src.p === 'cup' && parseFloat(st.gap) > 0) {
       var Jair = airGapRate(st.t, parseFloat(st.gap), dRH1);
-      if (v >= Jair * 0.95) { out.notes.push('The air gap you entered would allow about ' + fmt(Jair) + ' g/m²·day on its own: the correction is not reliable here.'); }
-      else {
-        vFilm = 1 / (1 / v - 1 / Jair);
-        if (vFilm / v > 1.02) out.notes.push('Still-air correction for a ' + st.gap + ' mm gap: ' + fmt(v) + ' → ' + fmt(vFilm) + ' g/m²·day.');
-      }
+      if (v >= Jair * 0.95) { out.notes.push('The air gap you entered would allow about ' + fmt(Jair) + ' g/m²·day on its own: the correction is not reliable here and was not applied.'); }
+      else { vFilm = 1 / (1 / v - 1 / Jair); gapInfo = { Jair: Jair, before: v, after: vFilm }; }
     }
 
     // Optional: reference film measured in the same lab → systematic offset
     var refK = 1, hasRef = false;
     var rm = parseFloat(st.refMeas), rc = parseFloat(st.refCert);
-    if (rm > 0 && rc > 0) { refK = rc / rm; hasRef = true; vFilm *= refK;
-      out.notes.push('Reference film correction ×' + refK.toFixed(3) + ' (certified ' + fmt(rc) + ' / measured ' + fmt(rm) + ').'); }
+    if (rm > 0 && rc > 0) { refK = rc / rm; hasRef = true; vFilm *= refK; }
 
     STD.forEach(function (s) {
       var T2 = s.t + 273.15, dRH2 = s.rhHi - s.rhLo, mean2 = (s.rhHi + s.rhLo) / 2;
@@ -178,7 +176,8 @@ var Standards = (function () {
         if (beta > 0) { hygK = Math.exp(beta * (mean2 - mean1)); uRH = Math.abs(Math.log(hygK)) * 0.3; }
         else uRH = Math.log(1.5);
       }
-      var est = vFilm * kT(Ea) * (dRH2 / dRH1) * hygK;
+      var kRH = dRH2 / dRH1;
+      var est = vFilm * kT(Ea) * kRH * hygK;
       var uT = Math.max(Math.abs(Math.log(kT(Ea + EaHalf) / kT(Ea))), Math.abs(Math.log(kT(Ea - EaHalf) / kT(Ea))));
       var uCond = Math.sqrt(uT * uT + uRH * uRH);
       var isSelf = s.id === src.id;
@@ -192,8 +191,12 @@ var Standards = (function () {
       if (s.minOk && est < s.minOk) flags.push('near or below typical instrument limits');
       var sameCond = Math.abs(s.t - st.t) < 0.05 && s.rhHi === st.rhHi && s.rhLo === st.rhLo;
       out.rows.push({ s: s, est: est, lo: est * Math.exp(-u), hi: est * Math.exp(u),
+        kT: kT(Ea), kTlo: kT(Ea - EaHalf), kThi: kT(Ea + EaHalf), kRH: kRH, hygK: hygK, uRH: uRH,
+        dRH2: dRH2, mean2: mean2, samePrinciple: s.p === src.p,
         cond: (Math.exp(uCond) - 1) * 100, meth: mRel * 100, self: isSelf && sameCond, flags: flags });
     });
+    out.v = v; out.vFilm = vFilm; out.gap = gapInfo; out.refK = hasRef ? refK : null;
+    out.src = src; out.dRH1 = dRH1; out.mean1 = mean1;
     out.EaSource = EaSource; out.Ea = Ea; out.EaHalf = EaHalf; out.hygro = hygro; out.beta = beta;
     return out;
   }
@@ -211,31 +214,140 @@ var Standards = (function () {
       '</div>';
   }
 
-  function tableHTML() {
-    var r = compute();
+  function tableHTML(r) {
     if (r.err) return '<div class="alert alert-warning">' + esc(r.err) + '</div>';
-    var groups = ['ir', 'coul', 'rh', 'cup'];
     var body = '';
-    groups.forEach(function (g) {
+    ['ir', 'coul', 'rh', 'cup'].forEach(function (g) {
       body += '<tr class="std-group"><td colspan="5">' + esc(PRINCIPLES[g].name) + '</td></tr>';
       r.rows.filter(function (x) { return x.s.p === g; }).forEach(function (x) {
         var open = st.open === x.s.id;
         body += '<tr class="' + (x.self ? 'std-self' : '') + '">' +
-          '<td><button type="button" class="std-name" data-std="' + x.s.id + '" aria-expanded="' + open + '">' + esc(x.s.name) + ' <span aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button></td>' +
+          '<td><button type="button" class="std-name" data-std="' + x.s.id + '" aria-expanded="' + open + '" title="Show what this standard is">' + esc(x.s.name) + ' <span aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button></td>' +
           '<td>' + x.s.t + ' °C · ' + x.s.rhHi + ' / ' + x.s.rhLo + ' % RH</td>' +
-          '<td><strong>' + fmt(x.est) + '</strong>' + (x.flags.length ? '<div class="std-flag">' + esc(x.flags.join('; ')) + '</div>' : '') + '</td>' +
-          '<td>' + (x.self ? 'your result' : fmt(x.lo) + ' – ' + fmt(x.hi)) + '</td>' +
-          '<td class="std-u">' + (x.self ? '' : '±' + x.cond.toFixed(0) + ' % · ±' + x.meth.toFixed(0) + ' %*') + '</td></tr>';
+          '<td><strong>' + fmt(x.est) + '</strong>' + (x.flags.length ? '<div class="std-flag">⚠ ' + esc(x.flags.join('; ')) + '</div>' : '') + '</td>' +
+          '<td>' + (x.self ? '<span class="std-you">your result</span>' : fmt(x.lo) + ' – ' + fmt(x.hi)) + '</td>' +
+          '<td class="std-u">' + (x.self ? '' : '±' + x.cond.toFixed(0) + ' % · ±' + x.meth.toFixed(0) + ' %') + '</td></tr>';
         if (open) body += '<tr class="std-open"><td colspan="5">' + stdDetails(x.s) + '</td></tr>';
       });
     });
-    var notes = r.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
-    return '<div class="std-tbl-wrap"><table class="std-tbl"><thead><tr><th>Standard</th><th>Typical conditions<br><small>wet / dry side</small></th><th>Estimated WVTR<br><small>g/m²·day</small></th><th>Likely range</th><th>Conditions · method</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
-      '<ul class="std-notes">' +
-        '<li>Temperature: E<sub>a</sub> = ' + (r.Ea / 1000).toFixed(0) + ' ± ' + (r.EaHalf / 1000).toFixed(0) + ' kJ/mol, ' + esc(r.EaSource) + '.</li>' +
-        '<li>Humidity: driving force proportional to the humidity difference across the film' + (r.hygro ? (r.beta > 0 ? '; hygroscopic material, corrected with its own β = ' + r.beta + ' per % RH (±30 % of the correction)' : '; hygroscopic material without a humidity coefficient: wide range') : '') + '.</li>' +
-        '<li>* Method part: estimated ±' + (METHOD.same * 100) + ' % between instruments with the same principle and ±' + (METHOD.other * 100) + ' % between different principles. These are working assumptions, not values from the standards; a reference film measured in your lab reduces them.</li>' +
-        notes + '</ul>';
+    return '<div class="std-tbl-wrap"><table class="std-tbl"><thead><tr><th>Standard</th><th>Typical conditions<br><small>wet / dry side</small></th><th>Estimated WVTR<br><small>g/m²·day</small></th><th>Likely range</th><th>Uncertainty<br><small>conditions · method</small></th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="std-foot">Click a standard to see what it is. The method part of the uncertainty is a working assumption (±' + (METHOD.same * 100) + ' % same principle, ±' + (METHOD.other * 100) + ' % different principle), not a value from the standards.</p>';
+  }
+
+  // Step-by-step conversion for one target standard, with the user's numbers
+  function explainHTML(r) {
+    if (r.err) return '';
+    var x = null;
+    for (var i = 0; i < r.rows.length; i++) if (r.rows[i].s.id === st.explain) x = r.rows[i];
+    if (!x) x = r.rows[0];
+    var opts = STD.map(function (s) { return '<option value="' + s.id + '"' + (s.id === x.s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('');
+    var s = x.s, src = r.src;
+    var steps = '';
+    var n = 0;
+    function step(title, body) { n++; steps += '<li><div class="std-step-n">' + n + '</div><div><div class="std-step-t">' + title + '</div>' + body + '</div></li>'; }
+
+    var start = fmt(r.v) + ' g/m²·day';
+    var startBody = '<p>Your result: <strong>' + start + '</strong>, measured with ' + esc(src.name) + ' at ' + st.t + ' °C, ' + st.rhHi + ' % RH on the wet side and ' + st.rhLo + ' % on the dry side.</p>';
+    if (r.gap) startBody += '<p>Still-air correction: the ' + st.gap + ' mm of air in the cup could pass about ' + fmt(r.gap.Jair) + ' g/m²·day on its own. Removing its resistance, the film alone transmits <strong>' + fmt(r.gap.after) + '</strong>.</p>';
+    if (r.refK) startBody += '<p>Reference film correction ×' + r.refK.toFixed(3) + ' (certified ÷ measured in your lab).</p>';
+    step('Start from the measured value', startBody);
+
+    step('Temperature: ' + st.t + ' → ' + s.t + ' °C',
+      '<p>Permeation speeds up with temperature following the Arrhenius law. With E<sub>a</sub> = ' + (r.Ea / 1000).toFixed(0) + ' kJ/mol (' + esc(r.EaSource) + '):</p>' +
+      '<div class="std-eq">factor = exp[ −E<sub>a</sub>/R · (1/' + (s.t + 273.15).toFixed(2) + ' − 1/' + (st.t + 273.15).toFixed(2) + ') ] = <strong>×' + x.kT.toFixed(3) + '</strong></div>' +
+      '<p class="std-small">With E<sub>a</sub> ±' + (r.EaHalf / 1000).toFixed(0) + ' kJ/mol the factor goes from ×' + Math.min(x.kTlo, x.kThi).toFixed(3) + ' to ×' + Math.max(x.kTlo, x.kThi).toFixed(3) + '.</p>');
+
+    step('Humidity difference: ' + r.dRH1 + ' → ' + x.dRH2 + ' % RH',
+      '<p>Water passes the film because the humidity is different on its two sides, and the rate is proportional to that difference. In your test it is ' + st.rhHi + ' − ' + st.rhLo + ' = ' + r.dRH1 + ' %; in ' + esc(s.name) + ' it is ' + s.rhHi + ' − ' + s.rhLo + ' = ' + x.dRH2 + ' %.</p>' +
+      '<div class="std-eq">factor = ' + x.dRH2 + ' / ' + r.dRH1 + ' = <strong>×' + x.kRH.toFixed(3) + '</strong></div>');
+
+    var hygBody;
+    if (!r.hygro) hygBody = '<p>This material absorbs little water: its permeability does not depend on how humid it is. <strong>×1.000</strong></p>';
+    else if (Math.abs(x.mean2 - r.mean1) < 1) hygBody = '<p>The film sees the same average humidity in both tests (' + r.mean1 + ' %). <strong>×1.000</strong></p>';
+    else if (r.beta > 0) hygBody = '<p>This material absorbs water and becomes more permeable when wetter. The film’s average humidity goes from ' + r.mean1 + ' % to ' + x.mean2 + ' %; with its humidity coefficient β = ' + r.beta + ' per % RH:</p><div class="std-eq">factor = exp[β · (' + x.mean2 + ' − ' + r.mean1 + ')] = <strong>×' + x.hygK.toFixed(3) + '</strong></div>';
+    else hygBody = '<p>This material absorbs water, so its permeability changes with the average humidity in the film (' + r.mean1 + ' % → ' + x.mean2 + ' %). No humidity coefficient is available, so no correction is applied and the range is widened by ±50 %. Choose the material from the database to use its own data.</p>';
+    step('Water absorbed by the film', hygBody);
+
+    var est = fmt(x.est);
+    step('Estimated value',
+      '<div class="std-eq">' + fmt(r.vFilm) + ' × ' + x.kT.toFixed(3) + ' × ' + x.kRH.toFixed(3) + ' × ' + x.hygK.toFixed(3) + ' = <strong>' + est + ' g/m²·day</strong></div>' +
+      '<p>This is what the film should transmit at the conditions of ' + esc(s.name) + ', if the instrument read exactly the same way as yours.</p>');
+
+    step('How the instrument reads the water',
+      (x.self ? '<p>Same standard and conditions as your test: no method difference.</p>' :
+      '<p>' + esc(src.name) + ' uses a <strong>' + esc(PRINCIPLES[src.p].name.toLowerCase()) + '</strong>; ' + esc(s.name) + ' uses ' + (x.samePrinciple ? 'the same principle' : 'a <strong>' + esc(PRINCIPLES[s.p].name.toLowerCase()) + '</strong>') + '. ' +
+      (x.samePrinciple ? 'Two instruments of the same type still differ through calibration, specimen mounting and the laboratory, so a margin of ±' + x.meth.toFixed(0) + ' % is added.'
+                       : 'Different principles measure the water in different ways (see below), and published comparisons show systematic differences between them. A margin of ±' + x.meth.toFixed(0) + ' % is added. This value is an estimate, not a property of the standards.') + '</p>') +
+      '<div class="std-eq">likely range: <strong>' + fmt(x.lo) + ' – ' + fmt(x.hi) + ' g/m²·day</strong></div>' +
+      (x.flags.length ? '<p class="std-flag">⚠ ' + esc(x.flags.join('; ')) + '.</p>' : ''));
+
+    return '<div class="form-group std-explain-pick"><label for="std-explain">Show the conversion to</label><select class="form-input" id="std-explain">' + opts + '</select></div>' +
+      '<ol class="std-steps">' + steps + '</ol>';
+  }
+
+  function methodologyHTML() {
+    var H3 = '<h3 style="font-family:-apple-system, BlinkMacSystemFont, sans-serif; font-size:1.05rem; color:var(--primary-dark); margin:1.2rem 0 0.5rem 0; font-weight:700;">';
+    var BOX = '<div style="background:var(--primary-light); padding:0.7rem; border-radius:8px; border-left:3px solid var(--primary); margin:0.8rem 0; font-family:sans-serif;">';
+    var CODE = '<div style="background:#f8fafc; padding:0.9rem; border-radius:6px; font-family:monospace; font-size:0.9rem; text-align:center; border:1px dashed var(--border); margin:0.8rem 0;">';
+    var principles = ['ir', 'coul', 'rh', 'cup'].map(function (g) { return '<li><strong>' + esc(PRINCIPLES[g].name) + ':</strong> ' + esc(PRINCIPLES[g].how) + '</li>'; }).join('');
+    return '<div class="card methodology-card" style="margin-top:1rem; border-left:4px solid var(--primary);">' +
+      '<div style="padding:1.2rem 1.5rem;">' +
+      '<h2 style="font-family:Georgia, \'Times New Roman\', serif; font-size:1.2rem; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:0.5rem; margin-bottom:1rem;">Understanding test standard comparison</h2>' +
+      '<div style="font-size:0.92rem; line-height:1.75; color:#334155; font-family:Georgia, \'Times New Roman\', serif;">' +
+
+      H3 + 'Why does the same film give different values?</h3>' +
+      '<p>A WVTR value is not a fixed property of a film. It is the result of a test, and it depends on three things: the <strong>conditions</strong> of the test (temperature and humidity), the <strong>way the instrument reads</strong> the water that passes, and the <strong>specimen and laboratory</strong>. Each standard fixes some of these, so two standards can give two different numbers for the same film, and both can be correct.</p>' +
+      BOX + '<strong>Example:</strong> a PET film measured at 23 °C with 50 % RH on one side (ASTM E96 procedure A) and at 38 °C with 90 % RH (ISO 2528 tropical) gives values that differ by a factor of about 4. The film is the same; the test is harsher.</div>' +
+
+      H3 + '1. Conditions: temperature and humidity</h3>' +
+      '<p>This part can be calculated, and the calculator does it in three steps:</p>' +
+      '<ul style="padding-left:1.2rem; margin:0.5rem 0;">' +
+      '<li><strong>Temperature.</strong> Water moves faster through a warmer film. The change follows the Arrhenius law; the activation energy E<sub>a</sub> says how strong the effect is. If you choose a material with measurements at several temperatures, its own E<sub>a</sub> is used with its confidence interval; otherwise a typical value for the polymer family, ±10 kJ/mol.</li>' +
+      '<li><strong>Humidity difference.</strong> Water moves from the humid side to the dry side. The rate is proportional to the difference in humidity between the two sides: 90 % against 0 % pushes twice as hard as 50 % against 5 %. In a cup with desiccant the dry side is about 0 %; with water it is 100 %.</li>' +
+      '<li><strong>Water absorbed by the film.</strong> Polyolefins hardly absorb water, so the step above is enough. Nylon, EVOH, paper and cellulose absorb it and become more permeable when wetter. For them the average humidity inside the film matters: it is about 25 % in a dry cup at 50 % RH and about 75 % in a wet cup. That is why for these materials dry-cup and wet-cup results are very different.</li>' +
+      '</ul>' +
+      CODE + '<strong>The conversion</strong><br>WVTR₂ = WVTR₁ · exp[−E<sub>a</sub>/R · (1/T₂ − 1/T₁)] · (ΔRH₂ / ΔRH₁) · exp[β · (RH̅₂ − RH̅₁)]</div>' +
+      '<p style="font-size:0.85rem; color:var(--text-light);">T in kelvin; ΔRH: humidity difference across the film; RH̅: average humidity in the film; β: humidity coefficient of the material (0 for non-absorbing films).</p>' +
+
+      H3 + '2. How each instrument reads the water</h3>' +
+      '<p>Even at identical conditions, instruments built on different principles do not give identical numbers:</p>' +
+      '<ul style="padding-left:1.2rem; margin:0.5rem 0;">' + principles + '</ul>' +
+      '<p>The infrared and humidity-sensor methods are <strong>relative</strong>: they are calibrated with a reference film, so their accuracy depends on that film. The cup method is <strong>absolute</strong> (it weighs the water) but includes the resistance of the air in the cup and leaks at the edge, and it is too slow and coarse for good barriers. The coulometric method is suited to high barriers. Interlaboratory comparisons show that these differences are real but depend on the material and the laboratory; there is no single correction factor. For this reason the calculator does not shift the value for the method, it only widens the range: ±10 % between instruments of the same type, ±25 % between different principles.</p>' +
+
+      H3 + '3. Specimen and laboratory</h3>' +
+      '<p>Creases, pinholes, the area masked at the edge, and the time allowed to reach steady state change the result, especially for high-barrier and coated films. The calculator cannot see these: they are part of the method margin.</p>' +
+
+      H3 + 'How to read the result</h3>' +
+      '<ul style="padding-left:1.2rem; margin:0.5rem 0;">' +
+      '<li><strong>Estimated WVTR</strong> is the most likely value under the other standard.</li>' +
+      '<li><strong>Likely range</strong> combines the two uncertainties. The conditions part is calculated from the data; the method part is estimated.</li>' +
+      '<li>A warning (⚠) means the estimated value is outside what that method measures well. The number may still be right, but the test would not confirm it.</li>' +
+      '</ul>' +
+
+      H3 + 'How to reduce the uncertainty</h3>' +
+      '<ul style="padding-left:1.2rem; margin:0.5rem 0;">' +
+      '<li><strong>Choose the material from the database</strong>, if it has measurements at several temperatures: its own E<sub>a</sub> and humidity coefficient replace the typical values.</li>' +
+      '<li><strong>Measure a reference film</strong> with a certified value in your own instrument. The ratio corrects the systematic offset of your laboratory and narrows the method margin.</li>' +
+      '<li><strong>Enter the air gap</strong> for cup tests on permeable films (above about 10 g/m²·day), where the still air in the cup adds a significant resistance.</li>' +
+      '<li>For a contract or a specification, <strong>measure with the standard that is required</strong>. A conversion supports decisions; it does not replace the test.</li>' +
+      '</ul>' +
+
+      H3 + 'Further reading & standards</h3>' +
+      '<ul style="padding-left:1.2rem; margin:0.5rem 0; color:var(--text-light); font-size:0.85rem;">' +
+      '<li>ASTM F1249, ASTM F3299, ASTM E398, ASTM E96/E96M</li>' +
+      '<li>ISO 15106-1, -2, -3; ISO 2528; DIN 53122-1; JIS K7129; JIS Z0208</li>' +
+      '<li>Gennadios A. et al. (1994), correction for the still air in cup tests</li>' +
+      '<li><a style="color:var(--primary)" href="guides/barrier-test-methods.html">WVTR and OTR test methods compared</a></li>' +
+      '</ul>' +
+
+      '<div style="margin-top:1.5rem; padding:0.9rem; background:var(--bg); border-radius:8px; font-size:0.88rem; color:var(--text-light); border-left:4px solid var(--primary); font-family:sans-serif;">' +
+      '<strong>Operational note:</strong> As ASTM E96 itself states, results obtained with one method or set of conditions cannot be used to predict results under another. These estimates help compare datasheets and plan tests; for specifications, claims or regulatory submissions, measure with the required standard.</div>' +
+      '</div></div></div>';
+  }
+
+  function resultsHTML() {
+    var r = compute();
+    return { table: tableHTML(r), explain: explainHTML(r) };
   }
 
   function render() {
@@ -247,29 +359,40 @@ var Standards = (function () {
     var matList = (typeof DB !== 'undefined' ? DB.materials : []).filter(function (m) { return m.wvtrValues && m.wvtrValues.length; })
       .map(function (m) { return '<option value="' + esc(m.name) + '"></option>'; }).join('');
     var src = stdById(st.std);
+    var res = resultsHTML();
+    var hint = 'font-size:0.65rem;color:var(--text-light);display:block;margin-top:0.25rem';
     return '<div class="std-page">' +
-      '<div class="card">' +
-        '<div class="card-title">Compare a WVTR result across test standards</div>' +
-        '<p class="std-lead">Enter a result and the standard it was measured with. The table estimates what the other standards would read at their typical conditions, with a likely range. These are estimates, not equivalences: ASTM E96 itself warns that a result under one method or set of conditions cannot be used to predict another.</p>' +
-        '<div class="std-in">' +
-          '<div class="form-group"><label for="std-v">Measured WVTR</label><div class="std-row"><input class="form-input" id="std-v" type="number" step="any" min="0" value="' + st.v + '"><select class="form-input" id="std-unit"><option value="1"' + (st.unit === 1 ? ' selected' : '') + '>g/m²·day</option><option value="15.5"' + (st.unit === 15.5 ? ' selected' : '') + '>g/100 in²·day</option></select></div></div>' +
+      '<div class="card"><h2>Test Standards Comparison</h2>' +
+        '<p style="font-size:.78rem;color:var(--text-light);margin-bottom:.75rem">Estimate what a WVTR result would read under other test standards, with a likely range. The explanation below shows each step.</p>' +
+        '<div class="grid grid-3">' +
+          '<div class="form-group"><label for="std-v">Measured WVTR</label><div class="std-row"><input class="form-input" id="std-v" type="number" step="any" min="0" value="' + st.v + '"><select class="form-input" id="std-unit" aria-label="Unit"><option value="1"' + (st.unit === 1 ? ' selected' : '') + '>g/m²·day</option><option value="15.5"' + (st.unit === 15.5 ? ' selected' : '') + '>g/100 in²·day</option></select></div></div>' +
           '<div class="form-group"><label for="std-std">Measured with</label><select class="form-input" id="std-std">' + stdOpts + '</select></div>' +
-          '<div class="form-group"><label>Test conditions</label><div class="std-row"><input class="form-input" id="std-t" type="number" step="0.1" value="' + st.t + '" aria-label="Temperature, °C"> °C <input class="form-input" id="std-rhhi" type="number" step="1" value="' + st.rhHi + '" aria-label="Wet side RH"> / <input class="form-input" id="std-rhlo" type="number" step="1" value="' + st.rhLo + '" aria-label="Dry side RH"> % RH</div><small class="std-hint">wet side / dry side</small></div>' +
-          '<div class="form-group"><label for="std-mat">Material from the database (optional)</label><input class="form-input" id="std-mat" list="std-mat-list" placeholder="Start typing a name…" value="' + esc(st.mat) + '"><datalist id="std-mat-list">' + matList + '</datalist>' +
-            '<small class="std-hint">Uses its own Arrhenius fit and humidity coefficient when available.</small></div>' +
-          '<div class="form-group"><label for="std-fam">Otherwise, material type</label><select class="form-input" id="std-fam">' + famOpts + '</select></div>' +
+          '<div class="form-group"><label for="std-t">Test temperature (°C)</label><input class="form-input" id="std-t" type="number" step="0.1" value="' + st.t + '"></div>' +
+          '<div class="form-group"><label>Humidity, wet side / dry side (% RH)</label><div class="std-row"><input class="form-input" id="std-rhhi" type="number" step="1" min="0" max="100" value="' + st.rhHi + '" aria-label="Wet side RH"><span class="std-sep">/</span><input class="form-input" id="std-rhlo" type="number" step="1" min="0" max="100" value="' + st.rhLo + '" aria-label="Dry side RH"></div><span style="' + hint + '">Filled in from the standard; change them if your test used other values. Desiccant ≈ 0 %, water = 100 %.</span></div>' +
+          '<div class="form-group"><label for="std-mat">Material from the database (optional)</label><input class="form-input" id="std-mat" list="std-mat-list" placeholder="Start typing a name…" value="' + esc(st.mat) + '"><datalist id="std-mat-list">' + matList + '</datalist><span style="' + hint + '">Uses its own temperature and humidity data when available.</span></div>' +
+          '<div class="form-group"><label for="std-fam">Otherwise, material type</label><select class="form-input" id="std-fam"' + (st.mat ? ' disabled' : '') + '>' + famOpts + '</select></div>' +
         '</div>' +
-        '<details class="std-adv"' + (st.gap || st.refMeas ? ' open' : '') + '><summary>Reduce the uncertainty (optional)</summary><div class="std-in">' +
-          '<div class="form-group"' + (src.p === 'cup' ? '' : ' style="opacity:.5"') + '><label for="std-gap">Cup methods: air gap film–desiccant (mm)</label><input class="form-input" id="std-gap" type="number" step="0.5" min="0" value="' + esc(st.gap) + '"' + (src.p === 'cup' ? '' : ' disabled') + '><small class="std-hint">Removes the resistance of the still air in the cup. Matters only for very permeable films.</small></div>' +
-          '<div class="form-group"><label>Reference film measured in your lab</label><div class="std-row"><input class="form-input" id="std-refm" type="number" step="any" min="0" placeholder="measured" value="' + esc(st.refMeas) + '"><input class="form-input" id="std-refc" type="number" step="any" min="0" placeholder="certified" value="' + esc(st.refCert) + '"></div><small class="std-hint">Same instrument, same conditions, g/m²·day. Corrects your lab’s systematic offset.</small></div>' +
-        '</div></details>' +
+        '<div class="form-group" style="margin-top:0.5rem;padding:0.6rem;background:var(--primary-light);border-radius:8px">' +
+          '<label style="font-weight:600">Reduce the uncertainty (optional)</label>' +
+          '<div class="grid grid-2">' +
+            '<div><label for="std-refm" style="font-weight:500">Reference film in your lab: measured / certified (g/m²·day)</label><div class="std-row"><input class="form-input" id="std-refm" type="number" step="any" min="0" placeholder="measured" value="' + esc(st.refMeas) + '"><span class="std-sep">/</span><input class="form-input" id="std-refc" type="number" step="any" min="0" placeholder="certified" value="' + esc(st.refCert) + '"></div><span style="' + hint + '">Same instrument and conditions. Corrects the systematic offset of your laboratory.</span></div>' +
+            '<div><label for="std-gap" style="font-weight:500">Cup tests: air gap between film and desiccant or water (mm)</label><input class="form-input" id="std-gap" type="number" step="0.5" min="0" value="' + esc(st.gap) + '"' + (src.p === 'cup' ? '' : ' disabled placeholder="only for cup methods"') + '><span style="' + hint + '">Matters only for permeable films.</span></div>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
-      '<div class="card" id="std-out">' + tableHTML() + '</div>' +
-      '<p class="std-more">How the methods work and why they disagree: <a href="guides/barrier-test-methods.html">WVTR and OTR test methods compared</a>.</p>' +
+      '<div class="card"><h2>Estimated WVTR by standard</h2><div id="std-out">' + res.table + '</div></div>' +
+      '<div class="card"><h2>How the value is converted</h2><p style="font-size:.78rem;color:var(--text-light);margin-bottom:.75rem">The same calculation, step by step, with your numbers.</p><div id="std-explain-out">' + res.explain + '</div></div>' +
+      methodologyHTML() +
     '</div>';
   }
 
-  function refresh() { var o = byId('std-out'); if (o) o.innerHTML = tableHTML(); }
+  function refresh() {
+    var res = resultsHTML();
+    var o = byId('std-out'); if (o) o.innerHTML = res.table;
+    var e = byId('std-explain-out'); if (e) e.innerHTML = res.explain;
+  }
+
+  function rerender() { var c = byId('app-content'); if (c) { c.innerHTML = render(); wire(); } }
 
   function wire() {
     var root = document.querySelector('.std-page'); if (!root) return;
@@ -280,7 +403,7 @@ var Standards = (function () {
       else if (id === 'std-t') st.t = num('std-t');
       else if (id === 'std-rhhi') st.rhHi = num('std-rhhi');
       else if (id === 'std-rhlo') st.rhLo = num('std-rhlo');
-      else if (id === 'std-mat') st.mat = e.target.value;
+      else if (id === 'std-mat') { st.mat = e.target.value; var f = byId('std-fam'); if (f) f.disabled = !!materialInfo(st.mat); }
       else if (id === 'std-gap') st.gap = e.target.value;
       else if (id === 'std-refm') st.refMeas = e.target.value;
       else if (id === 'std-refc') st.refCert = e.target.value;
@@ -292,11 +415,12 @@ var Standards = (function () {
       if (id === 'std-std') {
         st.std = e.target.value; var s = stdById(st.std);
         st.t = s.t; st.rhHi = s.rhHi; st.rhLo = s.rhLo; if (s.p !== 'cup') st.gap = '';
-        var c = byId('app-content'); if (c) { c.innerHTML = render(); wire(); }
-        return;
+        if (st.explain === st.std) st.explain = st.std === 'F1249' ? 'ISO2528T' : 'F1249';
+        rerender(); return;
       }
       if (id === 'std-unit') st.unit = parseFloat(e.target.value);
       else if (id === 'std-fam') st.fam = e.target.value;
+      else if (id === 'std-explain') st.explain = e.target.value;
       else return;
       refresh();
     });
