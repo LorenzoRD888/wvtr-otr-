@@ -185,8 +185,7 @@ Modules.register('sensitivity', { title: 'Sensitivity & Optimizer', render: func
                                   post: function () { postSensitivityRender(); } });
 Modules.register('arrhenius',   { title: 'Arrhenius Predictor', render: function () { return renderArrhenius(); },
                                   post: function () { postArrheniusRender(); } });
-Modules.register('standards',   { title: 'Test Standards', scripts: ['js/standards.js'], requires: 'wvtr',
-                                  why: 'compares a water vapour result across test standards — it works with <strong>WVTR</strong> values.',
+Modules.register('standards',   { title: 'Test Standards', scripts: ['js/standards.js'],
                                   render: function () { return _call('renderStandards'); },
                                   post: function () { if (window.Standards) Standards.wire(); } });
 Modules.register('compare',     { title: 'Compare Laminates', render: function () { return renderCompare(); },

@@ -1,0 +1,72 @@
+<!-- title: Convert WVTR and OTR between test standards (ASTM F1249, E96, ISO 15106, D3985) | desc: How to compare a WVTR or OTR value measured with one standard against another: temperature, humidity and oxygen corrections, how each instrument reads, and the uncertainty that remains. Free calculator. | order: 4 -->
+<h1>Converting WVTR and OTR between test standards</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 10 December 2026 · 6 min read</p>
+<p class="lead">Two datasheets give the water vapour transmission rate of similar films, one measured with ASTM F1249 at 38 °C / 90 % RH, the other with a cup method at 23 °C / 50 % RH. Which film is better? The numbers cannot be compared directly, but most of the difference can be calculated.</p>
+
+<div class="cta-row">
+<a class="cta" href="../#/standards">Open the Test Standards tool →</a>
+<a class="cta ghost" href="barrier-test-methods.html">How the methods work</a>
+</div>
+
+<h2>Three reasons two standards disagree</h2>
+<ul>
+<li><strong>Test conditions.</strong> Temperature, humidity and, for oxygen, the oxygen content of the test gas. This part can be calculated.</li>
+<li><strong>How the instrument reads.</strong> An infrared sensor, an electrolytic cell, a humidity sensor and a balance do not see the same thing in the same way. This part can only be estimated.</li>
+<li><strong>Specimen and laboratory.</strong> Edge sealing, creases, pinholes and time to steady state. This part is not predictable from the datasheet.</li>
+</ul>
+<p>ASTM E96 itself warns that results obtained under one method or set of conditions cannot be used to predict results under another. A conversion is an estimate with a range, useful to compare datasheets and plan tests, not a replacement for the test.</p>
+
+<h2>Water vapour: the conversion</h2>
+<p>For water vapour, three factors change between standards:</p>
+<ol>
+<li><strong>Temperature</strong>, with the Arrhenius law. At constant relative humidity the apparent activation energy includes the rise of the vapour pressure with temperature, so WVTR grows quickly with temperature.</li>
+<li><strong>Humidity difference across the film.</strong> Water moves from the humid to the dry side, and the rate is proportional to the difference: 90 % against 0 % pushes about twice as hard as 50 % against 0 %.</li>
+<li><strong>Water absorbed by the film.</strong> Only for materials such as polyamide, EVOH, paper and cellulose. They become more permeable when wetter, so the average humidity in the film matters: about 25 % in a dry cup at 50 % RH, about 75 % in a wet cup. This is why dry-cup and wet-cup results for these materials are very different.</li>
+</ol>
+<p class="note">WVTR₂ = WVTR₁ · exp[−E<sub>a</sub>/R · (1/T₂ − 1/T₁)] · (ΔRH₂ / ΔRH₁) · exp[β · (RH̅₂ − RH̅₁)]</p>
+
+<h2>Worked example</h2>
+<p>A PET film reads 8 g/m²·day with ASTM E96 procedure A (23 °C, 50 % RH outside, desiccant inside). What would ISO 2528 tropical (38 °C, 90 % RH) give?</p>
+<table>
+<tr><th>Step</th><th>Factor</th></tr>
+<tr><td>Temperature 23 → 38 °C, E<sub>a</sub> ≈ 40 kJ/mol (typical for PET)</td><td>× 2.19</td></tr>
+<tr><td>Humidity difference 50 → 90 %</td><td>× 1.80</td></tr>
+<tr><td>Water absorbed (PET absorbs little)</td><td>× 1.00</td></tr>
+<tr class="hl"><td>Estimate</td><td>≈ 31.5 g/m²·day</td></tr>
+</table>
+<p>Both instruments are cups, so a margin of about ±10 % is added for the method, and the activation energy carries its own uncertainty. The likely range is about 25–39 g/m²·day: a fourfold difference that comes entirely from the test, not from the film.</p>
+
+<h2>Oxygen: what changes</h2>
+<ul>
+<li><strong>Temperature</strong> acts as for water vapour, with the activation energy for oxygen.</li>
+<li><strong>Oxygen content of the test gas.</strong> The rate is proportional to the oxygen partial pressure. A test with air (about 21 % oxygen) reads about one fifth of a test with pure oxygen; values per atmosphere already remove this.</li>
+<li><strong>Humidity</strong> does not drive oxygen through the film, but it changes the film. EVOH and polyamide become much more permeable to oxygen when wet, while polyolefins and PET hardly change. An OTR value for EVOH without its humidity cannot be converted reliably.</li>
+</ul>
+
+<h2>How the instruments read</h2>
+<table>
+<tr><th>Principle</th><th>Standards</th><th>Note</th></tr>
+<tr><td>Infrared sensor</td><td>ASTM F1249, ISO 15106-2</td><td>Calibrated with a reference film (relative)</td></tr>
+<tr><td>Electrolytic (coulometric) sensor</td><td>ASTM F3299, ISO 15106-3</td><td>Based on Faraday’s law (absolute)</td></tr>
+<tr><td>Humidity sensor</td><td>ASTM E398, ISO 15106-1</td><td>Compared with a calibrated film (relative)</td></tr>
+<tr><td>Gravimetric cup</td><td>ASTM E96, ISO 2528, DIN 53122-1, JIS Z0208</td><td>Weighs the water (absolute); slow, affected by the air gap</td></tr>
+<tr><td>Coulometric oxygen sensor</td><td>ASTM D3985, ASTM F1927, ISO 15105-2</td><td>Carrier gas; F1927 at controlled humidity</td></tr>
+<tr><td>Other oxygen sensors</td><td>ASTM F2622</td><td>Precision established for each sensor design</td></tr>
+<tr><td>Differential pressure</td><td>ISO 15105-1, ASTM D1434</td><td>Measures the gas directly</td></tr>
+</table>
+<p>There is no single correction factor between principles: the differences depend on the material and the laboratory. The calculator therefore does not move the value for the method; it widens the range, by about ±10 % between instruments of the same type and ±25 % between different principles. These margins are working assumptions, stated as such.</p>
+
+<h2>How to reduce the uncertainty</h2>
+<ul>
+<li>Use the material’s own data at several temperatures, so its own activation energy replaces the typical value.</li>
+<li>Always report humidity with OTR and both humidities with WVTR.</li>
+<li>Measure a reference film with a certified value in your own instrument: the ratio corrects the systematic offset of the laboratory.</li>
+<li>For cup tests on permeable films, correct for the still air between the film and the desiccant or water.</li>
+<li>For a specification or a claim, measure with the required standard.</li>
+</ul>
+
+<div class="cta-row">
+<a class="cta" href="../#/standards">Compare your value across standards →</a>
+<a class="cta ghost" href="arrhenius-barrier-temperature.html">Temperature and Arrhenius</a>
+</div>
+<p class="refs">Standards: ASTM F1249, ASTM F3299, ASTM E398, ASTM E96/E96M, ISO 15106-1/-2/-3, ISO 2528, DIN 53122-1, JIS Z0208, ASTM D3985, ASTM F1927, ASTM F2622, ASTM F3136, ASTM D1434, ISO 15105-1/-2.</p>

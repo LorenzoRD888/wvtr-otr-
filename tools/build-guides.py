@@ -69,12 +69,17 @@ def meta(src):
     return d, src[m.end():].strip()
 
 def with_ads(body):
+    # Positions are taken on the original text and filled from the end, so
+    # one insertion does not shift the other (it used to split words).
     h2 = [m.start() for m in re.finditer(r'<h2[ >]', body)]
+    cta = body.rfind('<div class="cta-row"')
+    if cta < 0: cta = body.rfind('<a class="cta"')
+    pos = set()
+    if cta > 0 and (not h2 or cta > h2[0]): pos.add(cta)
+    if len(h2) >= 2: pos.add(h2[1])
     out = body
-    cta = out.find('<div class="cta-row"')
-    if cta < 0: cta = out.find('<a class="cta"')
-    if cta > 0: out = out[:cta] + AD + out[cta:]
-    if len(h2) >= 2: out = out[:h2[1]] + AD + out[h2[1]:]
+    for i in sorted(pos, reverse=True):
+        out = out[:i] + AD + out[i:]
     return out
 
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
