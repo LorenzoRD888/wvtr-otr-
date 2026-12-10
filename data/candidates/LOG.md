@@ -22,3 +22,7 @@
 | 2026-12-10 | ⏳ retry | Torayfan® PC3 (Toray Plastics (America)) | datasheet could not be downloaded (HTTP 404) |
 | 2026-12-10 | ✅ added #360 | Torayfan® PLS (Toray Plastics (America)) | 2 values checked |
 | 2026-12-10 | ✅ added #361 | Torayfan® PWX3 (Toray Plastics (America)) | 4 values checked |
+| 2026-12-10 | ⏳ retry | Aclar Accel™ 1700 (Honeywell) | datasheet could not be downloaded (fetch failed) |
+| 2026-12-10 | ⏳ retry | Aclar Accel™ 5400 (Honeywell) | datasheet could not be downloaded (fetch failed) |
+| 2026-12-10 | ⏳ retry | Aclar® Rx20e (Honeywell) | datasheet could not be downloaded (fetch failed) |
+| 2026-12-10 | ⏳ retry | Torayfan® PC3 (Toray Plastics (America)) | datasheet could not be downloaded (HTTP 404) |
