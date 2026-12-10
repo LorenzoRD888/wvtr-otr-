@@ -897,3 +897,8 @@ a.nav-tab{text-decoration:none}
 
 /* Same font on all top tabs (buttons defaulted to Arial) */
 .nav-tab,.nav-subtab{font-family:inherit}
+
+/* Water ripples on the home background (js/water-bg.js) */
+.home-bg-glow{overflow:hidden}
+.background-water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:blur(1.2px);opacity:.85}
+@media (prefers-reduced-motion:reduce){.background-water{display:none}}
