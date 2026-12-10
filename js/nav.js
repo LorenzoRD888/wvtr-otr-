@@ -95,6 +95,8 @@ function renderNav() {
     }
   }
 
+  // Static guides open as normal pages, styled like the other tabs
+  topHtml += '<a class="nav-tab" href="guides/">Guides</a>';
   document.getElementById('nav-tabs').innerHTML = topHtml;
 
   // ── Sub nav ───────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // ====================================================================
-// 🎯 TOUR.JS v2 — Guided onboarding tour for BarrierLab
+// 🎯 TOUR.JS v2 — Guided onboarding tour for WVTR/OTR Calculator
 // Focus: Calculator workflow (dettagliato), altri strumenti (accennati)
 // Aggiungere in index.html DOPO tutti gli altri script:
 //   <script src="js/tour.js"></script>

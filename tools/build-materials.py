@@ -153,7 +153,7 @@ def head(title, desc, path, index=True, jsonld=None):
 <meta name="author" content="Lorenzo Venturelli">
 {robots}<link rel="canonical" href="{SITE}/{path}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="BarrierLab">
+<meta property="og:site_name" content="WVTR/OTR Calculator">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}/{path}">
@@ -168,7 +168,7 @@ main table{{display:block;overflow-x:auto}}
 {ads}{ld}</head>
 <body>
 <header class="g-header"><div class="in">
-  <a class="g-brand" href="../">BarrierLab<small>WVTR / OTR Calculator</small></a>
+  <a class="g-brand" href="../">WVTR/OTR Calculator<small>Barrier · shelf life · PPWR</small></a>
   <nav><a href="./">Materials</a><a href="../guides/">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
 </div></header>
 <main>
@@ -178,7 +178,7 @@ main table{{display:block;overflow-x:auto}}
 FOOT = '''</main>
 <footer>
   <a href="../">Calculator</a><a href="./">Materials</a><a href="../guides/">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
-  <div>© 2026 BarrierLab · Lorenzo Venturelli · Values are taken from public datasheets and literature; validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
+  <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Values are taken from public datasheets and literature; validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
 </body>
 </html>
@@ -219,7 +219,7 @@ def main():
         fam_name = FAMILY_INFO.get(fam, (fam, ''))[0]
         company = m.get('company') or 'unknown manufacturer'
         hl = headline(m)
-        title = f'{m["name"]} ({company}) — WVTR & OTR data | BarrierLab'
+        title = f'{m["name"]} ({company}) — WVTR & OTR data | WVTR/OTR Calculator'
         desc = (f'{m["name"]} by {company}: {hl}. Source datasheet, test methods and a free multilayer barrier calculator.'
                 if hl else f'{m["name"]} by {company}: barrier and material data with source.')
         badges = ''
@@ -297,7 +297,7 @@ def main():
             f'<tr><td><a href="{p["slug"]}.html">{e(p["m"]["name"])}</a></td><td>{e(p["m"].get("company") or "")}</td>'
             f'<td>{num(p["m"]["wvtrValues"][0]["value"]) if p["m"]["wvtrValues"] else "—"}</td>'
             f'<td>{num(p["m"]["otrValues"][0]["value"]) if p["m"]["otrValues"] else "—"}</td></tr>' for p in lst)
-        out = head(f'{name}: WVTR & OTR of {len(lst)} materials | BarrierLab', desc, f'materials/{fam_slug(fam)}.html', n_idx > 0)
+        out = head(f'{name}: WVTR & OTR of {len(lst)} materials | WVTR/OTR Calculator', desc, f'materials/{fam_slug(fam)}.html', n_idx > 0)
         out += (f'<div class="crumbs"><a href="../">Home</a> › <a href="./">Materials</a> › {e(fam)}</div>\n'
                 f'<h1>{e(name)}</h1>\n<p class="lead">{e(intro)}</p>\n'
                 '<p class="src">First listed value shown; open a material for all conditions (thickness, temperature, RH). '
@@ -310,7 +310,7 @@ def main():
     # ── index ─────────────────────────────────────────────────────
     cards = ''.join(f'<a class="card" href="{fam_slug(f)}.html"><h2>{e(FAMILY_INFO.get(f, (f,))[0])}</h2>'
                     f'<p>{len(by_fam[f])} materials. {e(FAMILY_INFO.get(f, ("", ""))[1])}</p></a>\n' for f in fams)
-    out = head('Barrier film database: WVTR & OTR of packaging materials | BarrierLab',
+    out = head('Barrier film database: WVTR & OTR of packaging materials | WVTR/OTR Calculator',
                f'Free database of {len(pages)} packaging and barrier materials (PET, PP, PE, EVOH, PA, PVDC…) with WVTR, OTR, test '
                'conditions and source datasheets, linked to a multilayer barrier calculator.', 'materials/')
     out += ('<div class="crumbs"><a href="../">Home</a> › Materials</div>\n<h1>Barrier materials database</h1>\n'

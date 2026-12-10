@@ -1,5 +1,5 @@
 {
-  "name": "BarrierLab API v1 (static, read-only)",
+  "name": "WVTR/OTR Calculator API v1 (static, read-only)",
   "site": "https://wvtr-otr-calculator.com",
   "endpoints": {
     "materials": "https://wvtr-otr-calculator.com/api/v1/materials.json"

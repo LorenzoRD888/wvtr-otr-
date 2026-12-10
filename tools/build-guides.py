@@ -16,12 +16,12 @@ HEAD = '''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — BarrierLab</title>
+<title>{title} — WVTR/OTR Calculator</title>
 <meta name="description" content="{desc}">
 <meta name="author" content="Lorenzo Venturelli">
 <link rel="canonical" href="https://wvtr-otr-calculator.com/guides/{slug}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="BarrierLab">
+<meta property="og:site_name" content="WVTR/OTR Calculator">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://wvtr-otr-calculator.com/guides/{slug}">
@@ -32,13 +32,13 @@ HEAD = '''<!DOCTYPE html>
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"{schema}","headline":"{title}","description":"{desc}",
  "author":{{"@type":"Person","name":"Lorenzo Venturelli","url":"https://wvtr-otr-calculator.com/about.html"}},
- "publisher":{{"@type":"Organization","name":"BarrierLab","url":"https://wvtr-otr-calculator.com/"}},
+ "publisher":{{"@type":"Organization","name":"WVTR/OTR Calculator","url":"https://wvtr-otr-calculator.com/"}},
  "datePublished":"{date}","dateModified":"{date}","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/{slug}"}}
 </script>
 </head>
 <body>
 <header class="g-header"><div class="in">
-  <a class="g-brand" href="../">BarrierLab<small>WVTR / OTR Calculator</small></a>
+  <a class="g-brand" href="../">WVTR/OTR Calculator<small>Barrier · shelf life · PPWR</small></a>
   <nav><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
 </div></header>
 <main>
@@ -49,7 +49,7 @@ FOOT = '''
 </main>
 <footer>
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
-  <div>© 2026 BarrierLab · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
+  <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
 </body>
 </html>
@@ -98,7 +98,7 @@ idx = HEAD.format(title='Guides: barrier packaging calculations',
                   desc='Practical guides for packaging engineers: multilayer WVTR/OTR calculation, units, test methods, temperature and humidity effects, coated films, blisters, shelf life and PPWR labelling.',
                   slug='', client=AD_CLIENT, schema='CollectionPage', date=DATE,
                   crumbs='<a href="../">Home</a> › Guides')
-idx += ('<h1>Guides</h1>\n<p class="lead">Short, practical explanations of the calculations behind BarrierLab, '
+idx += ('<h1>Guides</h1>\n<p class="lead">Short, practical explanations of the calculations behind the WVTR/OTR Calculator, '
         'with worked examples and their limits. Written by an industrial chemist working in polymer films.</p>\n'
         '<div class="cards">\n' + ''.join(card(p) for p in pages) + '</div>\n' + AD)
 idx += FOOT.format(related='')

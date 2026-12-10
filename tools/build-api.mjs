@@ -18,12 +18,12 @@ for (const m of materials) counts[m.provenance.status] = (counts[m.provenance.st
 const status = {};
 for (const [k, v] of Object.entries(BL.Provenance.STATUS)) if (!['community', 'user'].includes(k)) status[k] = v;
 fs.writeFileSync('api/v1/materials.json', JSON.stringify({
-  api: 'BarrierLab materials v1', data_version: BL.dataVersion, data_updated: BL.dataUpdated,
+  api: 'WVTR/OTR Calculator materials v1', data_version: BL.dataVersion, data_updated: BL.dataUpdated,
   generated: new Date().toISOString().slice(0, 10), license_note: 'Values transcribed from public manufacturer documents; see provenance of each entry. Cite https://wvtr-otr-calculator.com.',
   count: materials.length, status_counts: counts, materials
 }, null, 1));
 fs.writeFileSync('api/v1/index.json', JSON.stringify({
-  name: 'BarrierLab API v1 (static, read-only)',
+  name: 'WVTR/OTR Calculator API v1 (static, read-only)',
   site: 'https://wvtr-otr-calculator.com',
   endpoints: { materials: 'https://wvtr-otr-calculator.com/api/v1/materials.json' },
   calculations: 'Use the MCP server (mcp/ in the repository) for laminate calculations, Arrhenius fits and automatic checks against the source datasheets.',

@@ -1607,7 +1607,7 @@ if (!isNaN(eaNum2) && eaNum2 > 0 && !(q10Num2 > 0)) {
       pdf.setFontSize(8);
       pdf.setFont('helvetica', 'bold');
       pdf.setTextColor(...C.white);
-      pdf.text('Report generated on ' + genDate + '  |  BarrierLab  |  wvtr-otr-calculator.com', ML + CW/2, y + 5.5, { align: 'center' });
+      pdf.text('Report generated on ' + genDate + '  |  WVTR/OTR Calculator  |  wvtr-otr-calculator.com', ML + CW/2, y + 5.5, { align: 'center' });
       pdf.setFontSize(7);
       pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(186, 210, 255);

@@ -1,7 +1,7 @@
 {
   "name": "barrierlab-mcp",
   "version": "0.1.0",
-  "description": "MCP server for BarrierLab: WVTR/OTR laminate calculations on curated datasheet data, with provenance and source verification for every value.",
+  "description": "MCP server for the WVTR/OTR Calculator (wvtr-otr-calculator.com): WVTR/OTR laminate calculations on curated datasheet data, with provenance and source verification for every value.",
   "type": "module",
   "bin": {
     "barrierlab-mcp": "server.mjs"

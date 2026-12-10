@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // =====================================================================
-// BarrierLab (wvtr-community) — Firestore security rules
+// WVTR/OTR Calculator (wvtr-community) — Firestore security rules
 //
 // Deploy:  firebase deploy --only firestore:rules
 //   or paste into Firebase console → Firestore → Rules → Publish.

@@ -1,9 +1,9 @@
-# BarrierLab MCP server
+# WVTR/OTR Calculator MCP server
 
-Lets AI assistants (Claude, ChatGPT desktop, Cursor, …) use the BarrierLab
+Lets AI assistants (Claude, ChatGPT desktop, Cursor, …) use the WVTR/OTR Calculator
 WVTR/OTR engine and materials database **with the provenance of every value**,
 so the assistant can say how reliable a number is and check it against the
-manufacturer's datasheet instead of trusting BarrierLab blindly.
+manufacturer's datasheet instead of trusting this site blindly.
 
 ## Tools
 

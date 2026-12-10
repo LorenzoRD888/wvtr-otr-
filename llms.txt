@@ -1,4 +1,4 @@
-# BarrierLab — WVTR/OTR Calculator
+# WVTR/OTR Calculator
 
 > Free browser-based calculator for the water vapour (WVTR) and oxygen (OTR) transmission rate of multilayer packaging films, with temperature prediction (Arrhenius), shelf-life estimation, pharmaceutical MVTR checks, desiccant sizing, photovoltaic moisture ingress and PPWR labelling. No installation or registration. Created by Lorenzo Venturelli, industrial chemist (Italy). https://wvtr-otr-calculator.com
 
@@ -15,7 +15,7 @@ Results are engineering estimates based on datasheet values; critical designs sh
 - [EVOH oxygen barrier and humidity](https://wvtr-otr-calculator.com/guides/evoh-humidity-barrier.html): Why the oxygen barrier of EVOH depends on humidity and ethylene content, where to place EVOH in a laminate, and what retort shock is.
 - [Metallised and AlOx/SiOx-coated films: how their barrier works](https://wvtr-otr-calculator.com/guides/metallised-and-oxide-coated-films.html): Why metallised and oxide-coated films reach high barrier with a few tens of nanometres, what optical density means, and why flexing and lamination can destroy the barrier.
 - [Pharmaceutical blister barrier: PVC, PVdC, Aclar and Alu-Alu](https://wvtr-otr-calculator.com/guides/pharmaceutical-blister-mvtr.html): How blister materials compare for moisture protection, how ICH climatic zones change the requirement, and how to estimate moisture ingress per cavity.
-- [Barrier packaging glossary](https://wvtr-otr-calculator.com/guides/barrier-glossary.html): Short definitions of the terms used in barrier packaging and in BarrierLab: WVTR, OTR, permeance, permeability, activation energy, water activity, GAB isotherm, BIF, optical density and more.
+- [Barrier packaging glossary](https://wvtr-otr-calculator.com/guides/barrier-glossary.html): Short definitions of the terms used in barrier packaging and in this calculator: WVTR, OTR, permeance, permeability, activation energy, water activity, GAB isotherm, BIF, optical density and more.
 
 ## Tools (deep links)
 

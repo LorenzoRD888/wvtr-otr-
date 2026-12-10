@@ -771,7 +771,8 @@ function renderMaterials() {
 
     return '<div style="padding:0.25rem 0">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">' +
-            '<div style="font-size:1rem;font-weight:600">Materials <span class="badge badge-blue">' + DB.materials.length + '</span></div>' +
+            '<div style="font-size:1rem;font-weight:600">Materials <span class="badge badge-blue">' + DB.materials.length + '</span>' +
+                ' <a href="materials/" style="font-size:0.78rem;font-weight:600;margin-left:0.5rem;color:var(--primary);text-decoration:none">Material pages \u2192</a></div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
                 '<button class="btn btn-sm btn-primary" onclick="showMatModal()">+ Add material</button>' +
                 '<button class="btn btn-sm btn-outline" onclick="showTrashPanel()" style="' + (_matTrash.length > 0 ? 'border-color:var(--danger);color:var(--danger)' : '') + '">' +

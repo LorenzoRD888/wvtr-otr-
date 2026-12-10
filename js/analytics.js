@@ -84,7 +84,7 @@
     if (!tab || tab === lastTab) return;
     lastTab = tab;
     gtag('event', 'page_view', {
-      page_title: (e.detail.title || tab) + ' — BarrierLab',
+      page_title: (e.detail.title || tab) + ' — WVTR/OTR Calculator',
       page_location: location.origin + location.pathname + (tab === 'home' ? '' : '#/' + tab),
       page_path: tab === 'home' ? '/' : '/#/' + tab
     });

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// BarrierLab MCP server (stdio).
+// WVTR/OTR Calculator MCP server (stdio).
 // Gives AI agents the same WVTR/OTR engine and curated datasheet database
 // as https://wvtr-otr-calculator.com — with the provenance of every value,
 // so an agent can tell the user how reliable each number is and check it
@@ -9,14 +9,14 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { loadBarrierLab, searchMaterials, getMaterial, calculateLaminate, arrheniusFit, verifyAgainstSource } from './lib.mjs';
 
-const INSTRUCTIONS = `BarrierLab: WVTR/OTR data and calculations for packaging films.
+const INSTRUCTIONS = `WVTR/OTR Calculator: WVTR/OTR data and calculations for packaging films.
 Every material carries a provenance record. Before using a value:
 - "tds_checked": compared with the manufacturer's public datasheet on checked_on — cite the source.
 - "auto_extracted": read automatically from the manufacturer's datasheet and passed automatic checks, not reviewed by a person — say so and check before decisions.
 - "manufacturer_declared": transcribed but NOT double-checked — for decisions, run verify_against_source and tell the user whether the values matched.
 - "unconfirmed": tell the user the values are unconfirmed.
 - "indicative": NOT the product's own figures (typical class values) — never attribute them to the manufacturer.
-Do not present BarrierLab values as more certain than their status. Always cite (cite_as / source_url).
+Do not present these values as more certain than their status. Always cite (cite_as / source_url).
 Results are engineering estimates; recommend measuring the final laminate for critical designs.`;
 
 const BL = await loadBarrierLab();
@@ -26,7 +26,7 @@ const json = obj => ({ content: [{ type: 'text', text: JSON.stringify(obj, null,
 
 server.registerTool('search_materials', {
   title: 'Search materials',
-  description: 'Search the BarrierLab database of packaging films and resins by name, manufacturer or family. Returns ids and the provenance status of each entry.',
+  description: 'Search the WVTR/OTR Calculator database of packaging films and resins by name, manufacturer or family. Returns ids and the provenance status of each entry.',
   inputSchema: {
     query: z.string().describe('Words to match in name, manufacturer, family (e.g. "EVOH Kuraray", "BOPP metallised")'),
     family: z.string().optional().describe('Polymer family filter, e.g. PET, PP, PE, EVOH, PA, PVDC'),
@@ -73,7 +73,7 @@ server.registerTool('arrhenius_fit', {
 
 server.registerTool('verify_against_source', {
   title: 'Check values against the manufacturer datasheet',
-  description: 'Downloads the source document of a material (datasheet PDF or page) and checks, value by value, whether each number appears in it, with the surrounding text. Use it so you do not have to trust the BarrierLab transcription.',
+  description: 'Downloads the source document of a material (datasheet PDF or page) and checks, value by value, whether each number appears in it, with the surrounding text. Use it so you do not have to trust the WVTR/OTR Calculator transcription.',
   inputSchema: { id: z.union([z.string(), z.number()]) },
   annotations: { readOnlyHint: true, openWorldHint: true }
 }, async ({ id }) => json(await verifyAgainstSource(BL, { id })));

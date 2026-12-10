@@ -26,7 +26,7 @@ test('get_material lists values with conditions and a citation', () => {
   const m = getMaterial(BL, { id: 1 });
   assert.ok(m.values.length > 0);
   assert.ok(m.values.every(v => v.unit && v.thickness_um > 0));
-  assert.match(m.cite_as, /BarrierLab/);
+  assert.match(m.cite_as, /WVTR\/OTR Calculator/);
   assert.ok(m.provenance.source_url.startsWith('https://'));
 });
 

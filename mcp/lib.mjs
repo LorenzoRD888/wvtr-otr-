@@ -1,4 +1,4 @@
-// Core logic of the BarrierLab MCP server, kept separate from the MCP
+// Core logic of the WVTR/OTR Calculator MCP server, kept separate from the MCP
 // transport so it can be unit-tested.
 //
 // Loads the SAME calculation engine (js/engine.js) and provenance rules
@@ -73,7 +73,7 @@ export function findMaterial(BL, ref) {
 }
 
 function citation(BL, m, p) {
-  return `${m.name} (${m.company || 'unknown manufacturer'}) — BarrierLab database${BL.dataUpdated ? ', data ' + BL.dataUpdated : ''}; ` +
+  return `${m.name} (${m.company || 'unknown manufacturer'}) — WVTR/OTR Calculator database${BL.dataUpdated ? ', data ' + BL.dataUpdated : ''}; ` +
          `status: ${p.status}` + (p.source_document ? `; source: ${p.source_document}` : '') +
          (p.source_url ? ` <${p.source_url}>` : '') + `; ${SITE}/#/materials`;
 }
@@ -285,7 +285,7 @@ function findInText(text, v, thickness) {
 
 export async function documentText(url, fetchImpl = fetch) {
   // FIX: time limit — a site that never answers used to block the check forever
-  const res = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BarrierLab/0.2; +https://wvtr-otr-calculator.com/sources.html)', 'Accept': 'application/pdf,text/html;q=0.9,*/*;q=0.8', 'Accept-Language': 'en' },
+  const res = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WVTR-OTR-Calculator/0.2; +https://wvtr-otr-calculator.com/sources.html)', 'Accept': 'application/pdf,text/html;q=0.9,*/*;q=0.8', 'Accept-Language': 'en' },
                                      redirect: 'follow', signal: AbortSignal.timeout(25000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const type = res.headers.get('content-type') || '';
