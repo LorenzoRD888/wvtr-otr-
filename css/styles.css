@@ -902,3 +902,50 @@ a.nav-tab{text-decoration:none}
 .home-bg-glow{overflow:hidden}
 .background-water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:blur(1.2px);opacity:.85}
 @media (prefers-reduced-motion:reduce){.background-water{display:none}}
+
+/* Weekly report with Drop (js/mascot.js) */
+.mw{position:relative;display:grid;grid-template-columns:130px 1fr;gap:1.4rem;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:2rem}
+.mw-figure{text-align:center}
+.drop{width:112px;height:112px;margin:0 auto;cursor:default}
+.drop-svg{width:100%;height:100%;display:block;overflow:visible}
+.mw-name{font-size:.78rem;font-weight:700;color:#0f172a;margin-top:.2rem}
+.mw-kicker{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:.45rem}
+.mw-bubble{position:relative;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:.8rem 1rem;font-size:.88rem;line-height:1.55;color:#1e293b}
+.mw-bubble:before{content:"";position:absolute;left:-8px;top:22px;width:14px;height:14px;background:#eff6ff;border-left:1px solid #bfdbfe;border-bottom:1px solid #bfdbfe;transform:rotate(45deg)}
+.mw-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 .6rem}
+.mw-chips:empty{display:none}
+.mw-chip{font-size:.75rem;font-weight:600;color:#1d4ed8;background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;padding:.2rem .65rem;text-decoration:none}
+.mw-chip:before{content:"NEW ";color:#16a34a;font-size:.62rem;font-weight:800}
+.mw-chip:hover{border-color:#93c5fd}
+.mw-foot{display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;color:#94a3b8;margin-top:.5rem}
+.mw-foot a{color:#2563eb;font-weight:600;text-decoration:none}
+@media(max-width:640px){.mw{grid-template-columns:1fr}.mw-figure{display:flex;align-items:center;gap:.6rem}.drop{width:64px;height:64px;margin:0}.mw-bubble:before{display:none}.mw-foot{flex-direction:column;gap:.3rem}}
+
+/* Drop's moves */
+.drop-body,.drop-eye,.drop-lids,.drop-zzz text,.drop-shadow{transform-box:fill-box;transform-origin:center}
+.drop-lids path{stroke:#0f172a;stroke-width:2.6;stroke-linecap:round;fill:none}
+.drop-lids,.drop-zzz,.drop-mouth-sleep{opacity:0}
+.drop.alive .drop-body{transform-origin:50% 100%;animation:dropBob 3.2s ease-in-out infinite}
+.drop.alive .drop-shadow{animation:dropShadow 3.2s ease-in-out infinite}
+@keyframes dropBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(.985,1.015)}}
+@keyframes dropShadow{0%,100%{transform:scaleX(1);opacity:.08}50%{transform:scaleX(.85);opacity:.05}}
+.drop.blink .drop-eye{animation:dropBlink .22s ease-in-out}
+@keyframes dropBlink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+.drop.wink .drop-eye-r{animation:dropWink .65s ease-in-out}
+.drop.wink .drop-mouth{animation:dropSmile .65s ease-in-out}
+@keyframes dropWink{0%,100%{transform:scaleY(1)}20%,70%{transform:scaleY(.08)}}
+@keyframes dropSmile{0%,100%{transform:none}20%,70%{transform:translateY(-1px) scaleX(1.15)}}
+.drop.sleep .drop-eyes,.drop.sleep .drop-mouth{opacity:0;transition:opacity .4s}
+.drop.sleep .drop-lids,.drop.sleep .drop-mouth-sleep{opacity:1;transition:opacity .4s}
+.drop.sleep .drop-body{animation:dropBreath 3.6s ease-in-out infinite}
+.drop.sleep .drop-lens{transform:rotate(18deg) translate(-2px,6px);transform-box:view-box;transform-origin:86px 68px;transition:transform .8s}
+.drop-lens{transition:transform .5s}
+@keyframes dropBreath{0%,100%{transform:translateY(2px) scale(1.02,.98)}50%{transform:translateY(1px) scale(1,1)}}
+.drop.sleep .drop-zzz{opacity:1}
+.drop.sleep .drop-zzz text{animation:dropZ 2.4s ease-in infinite;opacity:0}
+.drop.sleep .drop-zzz text:nth-child(2){animation-delay:.6s}
+.drop.sleep .drop-zzz text:nth-child(3){animation-delay:1.2s}
+@keyframes dropZ{0%{opacity:0;transform:translate(-4px,6px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(4px,-8px) scale(1.1)}}
+.drop.wake .drop-body{animation:dropWake .7s ease-out}
+@keyframes dropWake{0%{transform:translateY(2px) scale(1.02,.98)}40%{transform:translateY(-6px) scale(.96,1.05)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.drop *{animation:none!important;transition:none!important}}

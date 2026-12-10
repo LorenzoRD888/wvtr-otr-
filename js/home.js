@@ -180,6 +180,9 @@ function renderHome() {
         '</div>' +
     '</div>' +
 
+    // WEEKLY REPORT — Drop, the face of the weekly film-discovery agent
+    (typeof Mascot !== 'undefined' ? Mascot.widget() : '') +
+
     // Community widgets (Most used / New / Recently updated) removed from the
     // home: with little activity they looked empty. Functions kept below.
 
@@ -294,6 +297,7 @@ function renderHome() {
 function initHomeAnimations() {
     if (State.tab !== 'home') return;
     if (typeof BarrierFilm !== 'undefined') BarrierFilm.mount(document.querySelector('.barrier-demo'));
+    if (typeof Mascot !== 'undefined') Mascot.fill();
     initDemoCharts();
     initCountUp();
 }
