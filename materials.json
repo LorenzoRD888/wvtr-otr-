@@ -14547,6 +14547,521 @@
         }
       ]
     }
+  },
+  {
+    "id": 356,
+    "name": "Torayfan® MH5C",
+    "family": "PP",
+    "company": "Toray Plastics (America)",
+    "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2025/10/TFN-MH5C-Technical-Data-Sheet-Metric-1.pdf",
+    "tdsSource": "Toray Plastics (America) Torayfan MH5C Product Data Sheet (metric), DS-00098 / 3, 08/2025",
+    "supplierEmail": null,
+    "isMetallized": true,
+    "application": "general",
+    "foodContact": null,
+    "foodContactRegulations": [],
+    "density": null,
+    "gwp": null,
+    "haze": null,
+    "hazeUnit": "%",
+    "hazeMethod": null,
+    "meltingTemp": null,
+    "meltingTempMethod": null,
+    "shrinkageMD": null,
+    "shrinkageTD": null,
+    "shrinkageConditions": null,
+    "shrinkageMethod": null,
+    "hygroscopicBetaWVTR": null,
+    "hygroscopicRefRHWVTR": null,
+    "hygroscopicBetaOTR": null,
+    "hygroscopicRefRHOTR": null,
+    "testMethodOTR": "ASTM D3985",
+    "testMethodWVTR": "ASTM F1249",
+    "otrValues": [
+      {
+        "value": 9.3,
+        "thickness": 17.5,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      },
+      {
+        "value": 9.3,
+        "thickness": 22.5,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      }
+    ],
+    "wvtrValues": [
+      {
+        "value": 0.078,
+        "thickness": 17.5,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      },
+      {
+        "value": 0.078,
+        "thickness": 22.5,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      }
+    ],
+    "co2Values": [],
+    "validConditions": [],
+    "reliabilityVotes": {
+      "up": 0,
+      "down": 0
+    },
+    "_familyDetail": "One side heat sealable, one side metallized (Al) BOPP",
+    "autoExtracted": {
+      "date": "2026-12-10",
+      "method": "weekly discovery + independent re-read of the datasheet (tools/ingest-candidates.mjs)",
+      "evidence": [
+        {
+          "property": "wvtr",
+          "value": 0.078,
+          "printed": "0.078 g/m2/day",
+          "context": "MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.078 0.078"
+        },
+        {
+          "property": "wvtr",
+          "value": 0.078,
+          "printed": "0.078 g/m2/day",
+          "context": "MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.078 0.078"
+        },
+        {
+          "property": "otr",
+          "value": 9.3,
+          "printed": "9.3 cc/m2/day",
+          "context": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 9.3 9.3"
+        },
+        {
+          "property": "otr",
+          "value": 9.3,
+          "printed": "9.3 cc/m2/day",
+          "context": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 9.3 9.3"
+        }
+      ]
+    }
+  },
+  {
+    "id": 357,
+    "name": "Torayfan® MPX3",
+    "family": "PP",
+    "company": "Toray Plastics (America)",
+    "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2021/06/TFN-MPX3-Technical-Data-SheetMetric.pdf",
+    "tdsSource": "Toray Plastics (America) Torayfan MPX3 Product Data Sheet (metric), DS-00243 / 2",
+    "supplierEmail": null,
+    "isMetallized": true,
+    "application": "general",
+    "foodContact": null,
+    "foodContactRegulations": [],
+    "density": null,
+    "gwp": null,
+    "haze": null,
+    "hazeUnit": "%",
+    "hazeMethod": null,
+    "meltingTemp": null,
+    "meltingTempMethod": null,
+    "shrinkageMD": null,
+    "shrinkageTD": null,
+    "shrinkageConditions": null,
+    "shrinkageMethod": null,
+    "hygroscopicBetaWVTR": null,
+    "hygroscopicRefRHWVTR": null,
+    "hygroscopicBetaOTR": null,
+    "hygroscopicRefRHOTR": null,
+    "testMethodOTR": "ASTM D3985",
+    "testMethodWVTR": "ASTM F1249",
+    "otrValues": [
+      {
+        "value": 15.5,
+        "thickness": 18,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      }
+    ],
+    "wvtrValues": [
+      {
+        "value": 0.2,
+        "thickness": 18,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      }
+    ],
+    "co2Values": [],
+    "validConditions": [],
+    "reliabilityVotes": {
+      "up": 0,
+      "down": 0
+    },
+    "_familyDetail": "One side heat sealable, one side metallized (Al) white pigmented BOPP",
+    "autoExtracted": {
+      "date": "2026-12-10",
+      "method": "weekly discovery + independent re-read of the datasheet (tools/ingest-candidates.mjs)",
+      "evidence": [
+        {
+          "property": "wvtr",
+          "value": 0.2,
+          "printed": "0.2 g/m2/day",
+          "context": "MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.2"
+        },
+        {
+          "property": "otr",
+          "value": 15.5,
+          "printed": "15.5 cc/m2/day",
+          "context": "O 2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 15.5"
+        }
+      ]
+    }
+  },
+  {
+    "id": 358,
+    "name": "Torayfan® MPX4",
+    "family": "PP",
+    "company": "Toray Plastics (America)",
+    "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2020/11/TFN-MPX4-Technical-Data-Sheet-Metric.pdf",
+    "tdsSource": "Toray Plastics (America) Torayfan MPX4 Product Data Sheet (metric), DS-00136 / 2",
+    "supplierEmail": null,
+    "isMetallized": true,
+    "application": "general",
+    "foodContact": null,
+    "foodContactRegulations": [],
+    "density": null,
+    "gwp": null,
+    "haze": null,
+    "hazeUnit": "%",
+    "hazeMethod": null,
+    "meltingTemp": null,
+    "meltingTempMethod": null,
+    "shrinkageMD": null,
+    "shrinkageTD": null,
+    "shrinkageConditions": null,
+    "shrinkageMethod": null,
+    "hygroscopicBetaWVTR": null,
+    "hygroscopicRefRHWVTR": null,
+    "hygroscopicBetaOTR": null,
+    "hygroscopicRefRHOTR": null,
+    "testMethodOTR": "ASTM D3985",
+    "testMethodWVTR": "ASTM F1249",
+    "otrValues": [
+      {
+        "value": 9.3,
+        "thickness": 18,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      },
+      {
+        "value": 9.3,
+        "thickness": 23,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      }
+    ],
+    "wvtrValues": [
+      {
+        "value": 0.078,
+        "thickness": 18,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      },
+      {
+        "value": 0.078,
+        "thickness": 23,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      }
+    ],
+    "co2Values": [],
+    "validConditions": [],
+    "reliabilityVotes": {
+      "up": 0,
+      "down": 0
+    },
+    "_familyDetail": "One side heat sealable, one side metallized (Al) white pigmented BOPP",
+    "autoExtracted": {
+      "date": "2026-12-10",
+      "method": "weekly discovery + independent re-read of the datasheet (tools/ingest-candidates.mjs)",
+      "evidence": [
+        {
+          "property": "wvtr",
+          "value": 0.078,
+          "printed": "0.078 g/m2/day",
+          "context": "MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.078 0.078"
+        },
+        {
+          "property": "wvtr",
+          "value": 0.078,
+          "printed": "0.078 g/m2/day",
+          "context": "MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.078 0.078"
+        },
+        {
+          "property": "otr",
+          "value": 9.3,
+          "printed": "9.3 cc/m2/day",
+          "context": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 9.3 9.3"
+        },
+        {
+          "property": "otr",
+          "value": 9.3,
+          "printed": "9.3 cc/m2/day",
+          "context": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 9.3 9.3"
+        }
+      ]
+    }
+  },
+  {
+    "id": 359,
+    "name": "Torayfan® PC1",
+    "family": "PP",
+    "company": "Toray Plastics (America)",
+    "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2019/07/TFN-PC1-Technical-Data-Sheet-Metric.pdf",
+    "tdsSource": "Toray Plastics (America) Torayfan PC1 Product Data Sheet (metric), DS-00011 / 1",
+    "supplierEmail": null,
+    "isMetallized": true,
+    "application": "general",
+    "foodContact": null,
+    "foodContactRegulations": [],
+    "density": null,
+    "gwp": null,
+    "haze": null,
+    "hazeUnit": "%",
+    "hazeMethod": null,
+    "meltingTemp": null,
+    "meltingTempMethod": null,
+    "shrinkageMD": null,
+    "shrinkageTD": null,
+    "shrinkageConditions": null,
+    "shrinkageMethod": null,
+    "hygroscopicBetaWVTR": null,
+    "hygroscopicRefRHWVTR": null,
+    "hygroscopicBetaOTR": null,
+    "hygroscopicRefRHOTR": null,
+    "testMethodOTR": "",
+    "testMethodWVTR": "ASTM F1249",
+    "otrValues": [],
+    "wvtrValues": [
+      {
+        "value": 0.14,
+        "thickness": 11.25,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      },
+      {
+        "value": 0.14,
+        "thickness": 12.5,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      }
+    ],
+    "co2Values": [],
+    "validConditions": [],
+    "reliabilityVotes": {
+      "up": 0,
+      "down": 0
+    },
+    "_familyDetail": "One side treated, one side metallized (Al) non-sealable BOPP",
+    "autoExtracted": {
+      "date": "2026-12-10",
+      "method": "weekly discovery + independent re-read of the datasheet (tools/ingest-candidates.mjs)",
+      "evidence": [
+        {
+          "property": "wvtr",
+          "value": 0.14,
+          "printed": "0.14 g/m2/day",
+          "context": "MVTR - 38 °C, 90% RH ASTM F1249 g/m 2 /day 0.14 0.14"
+        },
+        {
+          "property": "wvtr",
+          "value": 0.14,
+          "printed": "0.14 g/m2/day",
+          "context": "MVTR - 38 °C, 90% RH ASTM F1249 g/m 2 /day 0.14 0.14"
+        }
+      ]
+    }
+  },
+  {
+    "id": 360,
+    "name": "Torayfan® PLS",
+    "family": "PP",
+    "company": "Toray Plastics (America)",
+    "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2025/10/TFN-PLS-Technical-Data-Sheet-Metric.pdf",
+    "tdsSource": "Toray Plastics (America) Torayfan PLS Product Data Sheet (metric), DS-00094 / 4, 08/2025",
+    "supplierEmail": null,
+    "isMetallized": true,
+    "application": "general",
+    "foodContact": null,
+    "foodContactRegulations": [],
+    "density": null,
+    "gwp": null,
+    "haze": null,
+    "hazeUnit": "%",
+    "hazeMethod": null,
+    "meltingTemp": null,
+    "meltingTempMethod": null,
+    "shrinkageMD": null,
+    "shrinkageTD": null,
+    "shrinkageConditions": null,
+    "shrinkageMethod": null,
+    "hygroscopicBetaWVTR": null,
+    "hygroscopicRefRHWVTR": null,
+    "hygroscopicBetaOTR": null,
+    "hygroscopicRefRHOTR": null,
+    "testMethodOTR": "ASTM D3985",
+    "testMethodWVTR": "ASTM F1249",
+    "otrValues": [
+      {
+        "value": 9.3,
+        "thickness": 15,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      }
+    ],
+    "wvtrValues": [
+      {
+        "value": 0.078,
+        "thickness": 15,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      }
+    ],
+    "co2Values": [],
+    "validConditions": [],
+    "reliabilityVotes": {
+      "up": 0,
+      "down": 0
+    },
+    "_familyDetail": "One side heat sealable, one side metallized (Al) BOPP",
+    "autoExtracted": {
+      "date": "2026-12-10",
+      "method": "weekly discovery + independent re-read of the datasheet (tools/ingest-candidates.mjs)",
+      "evidence": [
+        {
+          "property": "wvtr",
+          "value": 0.078,
+          "printed": "0.078 g/m2/day",
+          "context": "MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.078"
+        },
+        {
+          "property": "otr",
+          "value": 9.3,
+          "printed": "9.3 cc/m2/day",
+          "context": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 9.3"
+        }
+      ]
+    }
+  },
+  {
+    "id": 361,
+    "name": "Torayfan® PWX3",
+    "family": "PP",
+    "company": "Toray Plastics (America)",
+    "tdsLink": "https://www.toraytpa.com/wp-content/uploads/2019/06/TFN-PWX3-Techincal-Data-Sheet-Metric.pdf",
+    "tdsSource": "Toray Plastics (America) Torayfan PWX3 Product Data Sheet (metric), DS-00019 / 3",
+    "supplierEmail": null,
+    "isMetallized": true,
+    "application": "general",
+    "foodContact": null,
+    "foodContactRegulations": [],
+    "density": null,
+    "gwp": null,
+    "haze": null,
+    "hazeUnit": "%",
+    "hazeMethod": null,
+    "meltingTemp": null,
+    "meltingTempMethod": null,
+    "shrinkageMD": null,
+    "shrinkageTD": null,
+    "shrinkageConditions": null,
+    "shrinkageMethod": null,
+    "hygroscopicBetaWVTR": null,
+    "hygroscopicRefRHWVTR": null,
+    "hygroscopicBetaOTR": null,
+    "hygroscopicRefRHOTR": null,
+    "testMethodOTR": "ASTM D3985",
+    "testMethodWVTR": "ASTM F1249",
+    "otrValues": [
+      {
+        "value": 15.5,
+        "thickness": 15,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      },
+      {
+        "value": 15.5,
+        "thickness": 18,
+        "temperature": 23,
+        "humidity": 0,
+        "testMethod": "ASTM D3985"
+      }
+    ],
+    "wvtrValues": [
+      {
+        "value": 0.155,
+        "thickness": 15,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      },
+      {
+        "value": 0.155,
+        "thickness": 18,
+        "temperature": 38,
+        "humidity": 90,
+        "testMethod": "ASTM F1249"
+      }
+    ],
+    "co2Values": [],
+    "validConditions": [],
+    "reliabilityVotes": {
+      "up": 0,
+      "down": 0
+    },
+    "_familyDetail": "One side heat sealable, one side metallized (Al) BOPP",
+    "autoExtracted": {
+      "date": "2026-12-10",
+      "method": "weekly discovery + independent re-read of the datasheet (tools/ingest-candidates.mjs)",
+      "evidence": [
+        {
+          "property": "wvtr",
+          "value": 0.155,
+          "printed": "0.155 g/m2/day",
+          "context": "MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.155 0.155"
+        },
+        {
+          "property": "wvtr",
+          "value": 0.155,
+          "printed": "0.155 g/m2/day",
+          "context": "MVTR - 38°C, 90% RH ASTM F1249 g/m 2 /day 0.155 0.155"
+        },
+        {
+          "property": "otr",
+          "value": 15.5,
+          "printed": "15.5 cc/m2/day",
+          "context": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 15.5 15.5"
+        },
+        {
+          "property": "otr",
+          "value": 15.5,
+          "printed": "15.5 cc/m2/day",
+          "context": "O2 Barrier - 23°C, 0% RH ASTM D3985 cc/m 2 /day 15.5 15.5"
+        }
+      ]
+    }
   }
   ]
 }

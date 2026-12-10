@@ -2135,5 +2135,53 @@ window.SOURCE_CHECKS = {
   "total": 4,
   "converted": 0,
   "url": "https://www.toraytpa.com/wp-content/uploads/2019/07/LUM-MK61-Techincal-Data-Sheet-Metric.pdf"
+ },
+ "356": {
+  "date": "2026-12-10",
+  "result": "all_values_found",
+  "found": 4,
+  "total": 4,
+  "converted": 0,
+  "url": "https://www.toraytpa.com/wp-content/uploads/2025/10/TFN-MH5C-Technical-Data-Sheet-Metric-1.pdf"
+ },
+ "357": {
+  "date": "2026-12-10",
+  "result": "all_values_found",
+  "found": 2,
+  "total": 2,
+  "converted": 0,
+  "url": "https://www.toraytpa.com/wp-content/uploads/2021/06/TFN-MPX3-Technical-Data-SheetMetric.pdf"
+ },
+ "358": {
+  "date": "2026-12-10",
+  "result": "all_values_found",
+  "found": 4,
+  "total": 4,
+  "converted": 0,
+  "url": "https://www.toraytpa.com/wp-content/uploads/2020/11/TFN-MPX4-Technical-Data-Sheet-Metric.pdf"
+ },
+ "359": {
+  "date": "2026-12-10",
+  "result": "all_values_found",
+  "found": 2,
+  "total": 2,
+  "converted": 0,
+  "url": "https://www.toraytpa.com/wp-content/uploads/2019/07/TFN-PC1-Technical-Data-Sheet-Metric.pdf"
+ },
+ "360": {
+  "date": "2026-12-10",
+  "result": "all_values_found",
+  "found": 2,
+  "total": 2,
+  "converted": 0,
+  "url": "https://www.toraytpa.com/wp-content/uploads/2025/10/TFN-PLS-Technical-Data-Sheet-Metric.pdf"
+ },
+ "361": {
+  "date": "2026-12-10",
+  "result": "all_values_found",
+  "found": 4,
+  "total": 4,
+  "converted": 0,
+  "url": "https://www.toraytpa.com/wp-content/uploads/2019/06/TFN-PWX3-Techincal-Data-Sheet-Metric.pdf"
  }
 };

@@ -33,5 +33,26 @@
       }
     }
   ],
-  "otrValues": []
+  "otrValues": [],
+  "_result": {
+    "date": "2026-12-10",
+    "ok": true,
+    "reasons": [],
+    "evidence": [
+      {
+        "property": "wvtr",
+        "value": 0.14,
+        "printed": "0.14 g/m2/day",
+        "context": "MVTR - 38 °C, 90% RH ASTM F1249 g/m 2 /day 0.14 0.14",
+        "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.14 0.14"
+      },
+      {
+        "property": "wvtr",
+        "value": 0.14,
+        "printed": "0.14 g/m2/day",
+        "context": "MVTR - 38 °C, 90% RH ASTM F1249 g/m 2 /day 0.14 0.14",
+        "quote": "MVTR - 38 °C, 90% RH ASTM F1249 g/m2/day 0.14 0.14"
+      }
+    ]
+  }
 }
