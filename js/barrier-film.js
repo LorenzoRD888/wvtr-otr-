@@ -102,6 +102,10 @@ var BarrierFilm = (function () {
 
 
  var current = null;
+ // Animation clock shared by every mount: when the home is drawn again (after
+ // navigation or when community data arrive) the film continues where it was
+ // instead of starting over.
+ var clock = 3;
 
  function mount(section) {
   if (current) current.destroy();
@@ -110,19 +114,21 @@ var BarrierFilm = (function () {
   if (!canvas || !canvas.getContext) return null;
   var renderer = makeFilmRenderer(canvas, 1);
   var reduced = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false, addEventListener: function () {} };
-  var visible = true, raf = 0, last = 0, time = 3, dead = false;
+  var visible = true, raf = 0, last = 0, dead = false;
 
   function frame(now) {
    raf = 0;
    if (dead) return;
    if (!canvas.isConnected) { destroy(); return; }
    if (reduced.matches || !visible || document.hidden) return;
-   if (now - last >= 33) { time += Math.min((now - last) / 1000, .06); last = now; renderer.draw(time); }
+   // Every display frame, advanced by the real elapsed time: a fixed 30 fps
+   // step on a 60/120 Hz screen gave uneven frame spacing (judder).
+   clock += Math.min(Math.max(now - last, 0) / 1000, .05); last = now; renderer.draw(clock);
    raf = requestAnimationFrame(frame);
   }
   function start() { if (!raf && !dead && !reduced.matches && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
-  function redraw() { var r = canvas.getBoundingClientRect(); if (r.width && r.height) { renderer.resize(r.width, r.height, window.devicePixelRatio || 1); renderer.draw(time); } }
+  function redraw() { var r = canvas.getBoundingClientRect(); if (r.width && r.height) { renderer.resize(r.width, r.height, window.devicePixelRatio || 1); renderer.draw(clock); } }
   function onVis() { document.hidden ? stop() : start(); }
   function onMotion() { reduced.matches ? (stop(), redraw()) : start(); }
 
