@@ -1,9 +1,9 @@
 // ====================================================================
-// mascot.js — "Drop", the weekly report on the home page
+// mascot.js — "Mia", the weekly report on the home page
 //
-// Drop is the face of the weekly film-discovery agent. The card reads the
+// Mia is the face of the weekly film-discovery agent. The card reads the
 // agent's own log (data/candidates/LOG.md) and reports the latest run:
-// films added, values checked, datasheets still waiting. Drop bobs gently,
+// films added, values checked, datasheets still waiting. Mia bobs gently,
 // blinks, winks now and then, and sometimes dozes off until the next run.
 // No animation with prefers-reduced-motion.
 // ====================================================================
@@ -15,7 +15,7 @@ var Mascot = (function () {
   var timers = [];
 
   var SVG =
-    '<svg class="drop-svg" viewBox="0 0 120 120" role="img" aria-label="Drop, the water droplet that looks for new barrier films">' +
+    '<svg class="drop-svg" viewBox="0 0 120 120" role="img" aria-label="Mia, the water droplet that looks for new barrier films">' +
       '<defs><linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
       '<ellipse class="drop-shadow" cx="58" cy="111" rx="28" ry="4.5" fill="#0f172a" opacity=".08"/>' +
       '<g class="drop-body">' +
@@ -91,7 +91,7 @@ var Mascot = (function () {
   // ── markup ───────────────────────────────────────────────────────
   function widget() {
     return '<section class="mw" id="mascot-card" aria-label="Weekly report: new films in the database">' +
-      '<div class="mw-figure"><div class="drop">' + SVG + '</div><div class="mw-name">Drop</div></div>' +
+      '<div class="mw-figure"><div class="drop">' + SVG + '</div><div class="mw-name">Mia</div></div>' +
       '<div class="mw-body">' +
         '<div class="mw-kicker">Weekly report</div>' +
         '<div class="mw-bubble" id="mascot-text">Checking what I found this week…</div>' +

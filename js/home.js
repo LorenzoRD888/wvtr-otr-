@@ -180,7 +180,7 @@ function renderHome() {
         '</div>' +
     '</div>' +
 
-    // WEEKLY REPORT — Drop, the face of the weekly film-discovery agent
+    // WEEKLY REPORT — Mia, the face of the weekly film-discovery agent
     (typeof Mascot !== 'undefined' ? Mascot.widget() : '') +
 
     // Community widgets (Most used / New / Recently updated) removed from the

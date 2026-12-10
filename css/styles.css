@@ -903,7 +903,7 @@ a.nav-tab{text-decoration:none}
 .background-water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:blur(1.2px);opacity:.85}
 @media (prefers-reduced-motion:reduce){.background-water{display:none}}
 
-/* Weekly report with Drop (js/mascot.js) */
+/* Weekly report with Mia (js/mascot.js) */
 .mw{position:relative;display:grid;grid-template-columns:130px 1fr;gap:1.4rem;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:2rem}
 .mw-figure{text-align:center}
 .drop{width:112px;height:112px;margin:0 auto;cursor:default}
@@ -921,7 +921,7 @@ a.nav-tab{text-decoration:none}
 .mw-foot a{color:#2563eb;font-weight:600;text-decoration:none}
 @media(max-width:640px){.mw{grid-template-columns:1fr}.mw-figure{display:flex;align-items:center;gap:.6rem}.drop{width:64px;height:64px;margin:0}.mw-bubble:before{display:none}.mw-foot{flex-direction:column;gap:.3rem}}
 
-/* Drop's moves */
+/* Mia's moves */
 .drop-body,.drop-eye,.drop-lids,.drop-zzz text,.drop-shadow{transform-box:fill-box;transform-origin:center}
 .drop-lids path{stroke:#0f172a;stroke-width:2.6;stroke-linecap:round;fill:none}
 .drop-lids,.drop-zzz,.drop-mouth-sleep{opacity:0}
