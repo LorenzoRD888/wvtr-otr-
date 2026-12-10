@@ -352,17 +352,53 @@ async function voteReliability(matId, voteType) {
 
     applyLocal(prevVote, nextVote);   // optimistic UI
 
-    var needsSync = mat.firebaseDocId && window.castVote && mat.isCommunity === true;
-    if(!needsSync) return;
+    var isCommunity = mat.firebaseDocId && mat.isCommunity === true;
+    var key = isCommunity ? null : ratingKey(mat);
+    if(isCommunity ? !window.castVote : !(key && window.castRating)) {
+        if(!isCommunity && key) console.warn('Vote kept in this browser only: online votes not available');
+        return;
+    }
     try {
         // The server keeps one vote per user; it may know a different previous
         // vote than this browser (e.g. after clearing storage).
-        await window.castVote(mat.firebaseDocId, nextVote);
+        if(isCommunity) {
+            await window.castVote(mat.firebaseDocId, nextVote);
+        } else {
+            var r = await window.castRating(key, nextVote);
+            if(r && r.counts) {   // server counts are the truth
+                mat.reliabilityVotes = { up: r.counts.up, down: r.counts.down };
+                recordUserVote(matIdStr, r.vote);
+                DB.save();
+                if(State.tab === 'materials') { matApplyFilters(); } else { renderContent(); }
+            }
+        }
     } catch(e) {
         console.warn('Vote not saved:', e);
         applyLocal(nextVote, prevVote);   // roll back
         alert('Your vote could not be saved (' + (e.code || e.message) + ').');
     }
+}
+
+// Firestore key for a built-in material: its name, normalised. Built-in
+// materials (materials.json) are not documents in Firestore, so their votes
+// live in the separate "ratings" collection.
+function ratingKey(mat) {
+    if(!mat || !mat.name || mat.isCommunity) return null;
+    if(mat.isOfficial !== true && !Provenance.findVerified(mat.name)) return null;
+    var k = mat.name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100);
+    return k ? 'm-' + k : null;
+}
+
+// Load the online counts of the built-in materials (called after Firebase start).
+async function syncBuiltinRatings() {
+    if(!window.loadRatings) return;
+    var all = await window.loadRatings();
+    if(!all) return;
+    DB.materials.forEach(function(m) {
+        var k = ratingKey(m);
+        if(k && all[k]) m.reliabilityVotes = { up: all[k].up, down: all[k].down };
+    });
 }
 
 function hasUserVoted(matId) {

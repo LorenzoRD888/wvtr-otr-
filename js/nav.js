@@ -14,7 +14,8 @@ var NAV_GROUPS = [
     tabs: [
       { id: 'calc',        label: 'Laminate Calculator'    },
       { id: 'sensitivity', label: 'Sensitivity & Optimizer'},
-      { id: 'arrhenius',   label: 'Arrhenius Predictor'   }
+      { id: 'arrhenius',   label: 'Arrhenius Predictor'   },
+      { id: 'standards',   label: 'Test Standards'        }
     ]
   },
   {

@@ -239,6 +239,38 @@
     return newType;
   };
 
+  // ── Ratings of the built-in materials (materials.json is not in
+  //    Firestore): counters in ratings/{key}, one vote per user in
+  //    ratings/{key}/votes/{uid}. Same batch logic as castVote.
+  window.loadRatings = async function() {
+    try {
+      const snap = await getDocs(collection(db, 'ratings'));
+      const out = {};
+      snap.forEach(d => { const x = d.data(); out[d.id] = { up: x.up || 0, down: x.down || 0 }; });
+      return out;
+    } catch(e) { console.warn('Ratings not loaded:', e); return null; }
+  };
+  window.castRating = async function(key, newType) {
+    const uid = needAuth();
+    const ratRef  = doc(db, 'ratings', key);
+    const voteRef = doc(db, 'ratings', key, 'votes', uid);
+    const prevSnap = await getDoc(voteRef);
+    const prev = prevSnap.exists() ? prevSnap.data().type : null;
+    if (prev === newType) newType = null;
+    if (!prev && !newType) return null;
+    const ratSnap = await getDoc(ratRef);
+    const cur = ratSnap.exists() ? ratSnap.data() : {};
+    const next = { up: cur.up || 0, down: cur.down || 0 };
+    if (prev)    next[prev]    -= 1;
+    if (newType) next[newType] += 1;
+    const batch = writeBatch(db);
+    batch.set(ratRef, next);
+    if (newType) batch.set(voteRef, { type: newType });
+    else         batch.delete(voteRef);
+    await batch.commit();
+    return { vote: newType, counts: next };
+  };
+
   window.recordCommunityUsage = async function(docId, month) {
     if (!_uid) return;
     await updateDoc(doc(db, 'materials', docId), { usageCount: increment(1), lastUsageMonth: month });

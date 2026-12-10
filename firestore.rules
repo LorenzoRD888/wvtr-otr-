@@ -110,6 +110,50 @@ service cloud.firestore {
       }
     }
 
+    // -----------------------------------------------------------------
+    // Reliability votes on the built-in materials (materials.json).
+    // ratings/{key} holds the counters; votes/{uid} the voter's vote.
+    // -----------------------------------------------------------------
+    function rBefore(key) {
+      return exists(/databases/$(database)/documents/ratings/$(key)/votes/$(me()))
+             ? get(/databases/$(database)/documents/ratings/$(key)/votes/$(me())).data.type : 'none';
+    }
+    function rAfter(key) {
+      return existsAfter(/databases/$(database)/documents/ratings/$(key)/votes/$(me()))
+             ? getAfter(/databases/$(database)/documents/ratings/$(key)/votes/$(me())).data.type : 'none';
+    }
+    function ratingBefore(key) {
+      return exists(/databases/$(database)/documents/ratings/$(key))
+             ? get(/databases/$(database)/documents/ratings/$(key)).data : {'up': 0, 'down': 0};
+    }
+    function validRating(key) {
+      let b = rBefore(key);
+      let a = rAfter(key);
+      let vb = ratingBefore(key);
+      let va = request.resource.data;
+      return b != a
+          && va.keys().hasOnly(['up', 'down'])
+          && va.up is int && va.down is int
+          && va.up   == vb.get('up', 0)   + delta(b, a, 'up')
+          && va.down == vb.get('down', 0) + delta(b, a, 'down');
+    }
+
+    match /ratings/{key} {
+      allow read: if true;
+      allow create, update: if signedIn() && key.size() <= 120 && validRating(key);
+      allow delete: if isAdmin();
+
+      match /votes/{voterId} {
+        allow read: if signedIn() && voterId == me();
+        allow create, update: if signedIn() && voterId == me()
+          && request.resource.data.keys().hasOnly(['type'])
+          && request.resource.data.type in ['up', 'down']
+          && getAfter(/databases/$(database)/documents/ratings/$(key)).data != ratingBefore(key);
+        allow delete: if signedIn() && voterId == me()
+          && getAfter(/databases/$(database)/documents/ratings/$(key)).data != ratingBefore(key);
+      }
+    }
+
     // New measurement conditions proposed for a community material
     match /pending_conditions/{id} {
       allow create: if signedIn()

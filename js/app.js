@@ -185,6 +185,10 @@ Modules.register('sensitivity', { title: 'Sensitivity & Optimizer', render: func
                                   post: function () { postSensitivityRender(); } });
 Modules.register('arrhenius',   { title: 'Arrhenius Predictor', render: function () { return renderArrhenius(); },
                                   post: function () { postArrheniusRender(); } });
+Modules.register('standards',   { title: 'Test Standards', scripts: ['js/standards.js'], requires: 'wvtr',
+                                  why: 'compares a water vapour result across test standards — it works with <strong>WVTR</strong> values.',
+                                  render: function () { return _call('renderStandards'); },
+                                  post: function () { if (window.Standards) Standards.wire(); } });
 Modules.register('compare',     { title: 'Compare Laminates', render: function () { return renderCompare(); },
                                   post: function () { postCompareRender(); } });
 Modules.register('materials',   { title: 'Materials Database', render: function () { return renderMaterials(); },
@@ -619,6 +623,7 @@ async function initApp() {
         // ── Phase 2: Firebase ───────────────────────────────────────
         await withTimeout(window.fbReady || Promise.resolve(), 5000, null);
         await syncCommunityMaterials();
+        if (typeof syncBuiltinRatings === 'function') await withTimeout(syncBuiltinRatings(), 6000, null);
         DB.deduplicateMaterials();
         if(typeof consolidateMaterials === 'function') consolidateMaterials();
         _cleanOrphanLayerRefs();
