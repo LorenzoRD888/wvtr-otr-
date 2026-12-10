@@ -99,6 +99,8 @@ for p in pages:
                        schema='TechArticle', date=DATE,
                        crumbs='<a href="../">Home</a> › <a href="./">Guides</a>')
     page += with_ads(p['body']) + FOOT.format(related=rel)
+    if 'g-anim' in p['body']:
+        page = page.replace('</body>', '<script src="anim.js" defer></script>\n</body>', 1)
     open('guides/' + p['slug'], 'w', encoding='utf-8').write(page)
 
 idx = HEAD.format(hdr=HDR, title='Guides: barrier packaging calculations',

@@ -41,3 +41,11 @@ table.req tr:nth-child(3) td{background:#eff6ff;font-weight:600}
 .cta-row{display:flex;gap:.75rem;flex-wrap:wrap;margin:1.5rem 0 .5rem}
 .cta.ghost{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe}
 .note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:.75rem 1rem;font-size:.92rem}
+
+/* Explanatory animations (anim.js) */
+figure.g-anim{margin:1.6rem 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff}
+figure.g-anim canvas{display:block;width:100%;height:300px}
+figure.g-anim[data-anim="series"] canvas{height:330px}
+figure.g-anim figcaption{border-top:1px solid var(--border);background:var(--bg);padding:.6rem .9rem;font-size:.85rem;color:var(--muted);line-height:1.5}
+.g-anim-step{display:block;color:var(--text);font-weight:600;min-height:1.3em}
+@media (max-width:560px){figure.g-anim canvas{height:380px}figure.g-anim[data-anim="series"] canvas{height:330px}}
