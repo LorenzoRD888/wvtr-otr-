@@ -285,7 +285,7 @@ function findInText(text, v, thickness) {
 
 export async function documentText(url, fetchImpl = fetch) {
   // FIX: time limit — a site that never answers used to block the check forever
-  const res = await fetchImpl(url, { headers: { 'User-Agent': 'BarrierLab-MCP/0.1 (+https://wvtr-otr-calculator.com/sources.html)' },
+  const res = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BarrierLab/0.2; +https://wvtr-otr-calculator.com/sources.html)', 'Accept': 'application/pdf,text/html;q=0.9,*/*;q=0.8', 'Accept-Language': 'en' },
                                      redirect: 'follow', signal: AbortSignal.timeout(25000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const type = res.headers.get('content-type') || '';
