@@ -119,8 +119,10 @@
       window._fbResolve(true);
     }
   });
+  let _authErr = '';
   signInAnonymously(auth).catch(function (e) {
-    console.warn('Anonymous sign-in failed — community writes disabled:', e.code || e);
+    _authErr = (e && (e.code || e.message)) || String(e);
+    console.warn('Anonymous sign-in failed — community writes disabled:', _authErr);
     window._fbResolve(false);
   });
 
@@ -135,7 +137,7 @@
   };
 
   function needAuth() {
-    if (!_uid) throw new Error('Not connected to the community database (sign-in unavailable).');
+    if (!_uid) throw new Error('Not connected to the community database (sign-in unavailable' + (_authErr ? ': ' + _authErr : '') + ').');
     return _uid;
   }
 
