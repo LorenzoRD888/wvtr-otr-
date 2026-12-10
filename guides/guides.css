@@ -34,3 +34,10 @@ footer a{color:var(--primary);text-decoration:none;margin:0 .6rem}
 .ad-slot{margin:2rem 0;padding:.6rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);min-height:120px}
 .ad-slot>span{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:.3rem}
 dl dt{margin-top:.9rem}dl dd{margin:.15rem 0 0 0;color:#1e293b}
+table.req{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+table.req th,table.req td{border-bottom:1px solid #e2e8f0;padding:.55rem .5rem;text-align:left;vertical-align:top}
+table.req th{color:#475569;font-weight:600;background:#f8fafc}
+table.req tr:nth-child(3) td{background:#eff6ff;font-weight:600}
+.cta-row{display:flex;gap:.75rem;flex-wrap:wrap;margin:1.5rem 0 .5rem}
+.cta.ghost{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe}
+.note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:.75rem 1rem;font-size:.92rem}

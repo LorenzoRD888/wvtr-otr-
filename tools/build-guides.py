@@ -69,7 +69,8 @@ def meta(src):
 def with_ads(body):
     h2 = [m.start() for m in re.finditer(r'<h2[ >]', body)]
     out = body
-    cta = out.find('<a class="cta"')
+    cta = out.find('<div class="cta-row"')
+    if cta < 0: cta = out.find('<a class="cta"')
     if cta > 0: out = out[:cta] + AD + out[cta:]
     if len(h2) >= 2: out = out[:h2[1]] + AD + out[h2[1]:]
     return out
