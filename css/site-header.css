@@ -1,0 +1,37 @@
+/* Top bar of the static pages (guides, material pages, about…):
+   same look and same tabs as the app header (index.html + css/styles.css).
+   Values in px so the result does not depend on each page's root font size. */
+.app-hdr{background:linear-gradient(135deg,#0f172a,#2563eb,#38bdf8);color:#fff;position:relative;z-index:20;box-shadow:0 10px 25px rgba(0,0,0,.1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.app-hdr *{box-sizing:border-box}
+.app-hdr .hdr-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16.2px 27px}
+.app-hdr .brand{display:flex;align-items:center;gap:13.5px;color:#fff;text-decoration:none}
+.app-hdr .brand-logo{width:28px;height:28px;background:rgba(255,255,255,.12);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.app-hdr .brand-logo svg{width:15px;height:15px;color:#fff}
+.app-hdr .brand-name{display:block;font-size:17.1px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.app-hdr .brand-sub{display:block;font-size:11.16px;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.app-hdr .mode-switch{display:flex;align-items:center;gap:18px}
+.app-hdr .mode-switch-label{font-size:12.6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.app-hdr .mode-toggle{display:flex;align-items:center;gap:2.7px;padding:5.4px;background:rgba(37,99,235,.1);border:2px solid rgba(59,130,246,.6);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.app-hdr .mode-toggle button{display:flex;align-items:center;gap:6.3px;padding:7.2px 15.3px;border:0;border-radius:6px;background:transparent;color:rgba(255,255,255,.7);font-family:inherit;font-size:14.04px;font-weight:700;line-height:1.6;letter-spacing:.03em;white-space:nowrap;cursor:pointer;transition:.15s}
+.app-hdr .mode-toggle button:hover{color:#fff;background:rgba(255,255,255,.1)}
+.app-hdr .mode-toggle button[aria-pressed="true"]{background:rgba(37,99,235,.95);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.6)}
+.app-hdr .mode-toggle svg{width:14px;height:14px;flex:0 0 auto}
+.app-hdr .nav-tabs{display:flex;gap:1.8px;padding:0 18px 9px 36px;overflow-x:hidden;scrollbar-width:none}
+.app-hdr .nav-tabs::-webkit-scrollbar{display:none}
+.app-hdr .nav-tab{flex:1 1 0%;min-width:0;display:flex;align-items:center;justify-content:center;padding:9px 7.2px;border-radius:8px;color:rgba(255,255,255,.7);font-size:15.3px;font-weight:600;line-height:1.6;white-space:nowrap;text-decoration:none;transition:.2s}
+.app-hdr .nav-tab:hover{background:rgba(255,255,255,.15);color:#fff}
+.app-hdr .nav-tab.active{background:rgba(255,255,255,.95);color:#1d4ed8;font-weight:700}
+.app-hdr .nav-tab.home{flex:0 0 80px;width:80px;margin-left:5.4px}
+.app-hdr :focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:768px){
+  .app-hdr .hdr-top{padding:9.6px 12px;gap:5.6px}
+  .app-hdr .brand{gap:12px}
+  .app-hdr .brand-name{font-size:15.2px}
+  .app-hdr .brand-sub{font-size:9.92px}
+  .app-hdr .mode-switch-label{display:none}
+  .app-hdr .mode-toggle{padding:4.8px;gap:2.4px}
+  .app-hdr .mode-toggle button{padding:7.2px 11.2px;font-size:12px;gap:5.6px}
+  .app-hdr .nav-tabs{padding:6.4px 8px;gap:3.2px;overflow-x:auto}
+  .app-hdr .nav-tab{flex:0 0 auto;padding:7.2px 13.6px;font-size:12.48px;min-height:36px}
+  .app-hdr .nav-tab.home{flex:0 0 80px;margin-left:0;padding:8px 6.4px}
+}

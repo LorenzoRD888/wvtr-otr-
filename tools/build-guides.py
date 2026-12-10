@@ -11,6 +11,11 @@ AD_CLIENT = 'ca-pub-8643763701588437'
 AD_SLOT   = '7492385316'          # display unit; replace with an in-article unit if you create one
 DATE      = '2026-12-08'
 
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_header import header
+HDR = header('../', 'guides')
+
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,10 +42,7 @@ HEAD = '''<!DOCTYPE html>
 </script>
 </head>
 <body>
-<header class="g-header"><div class="in">
-  <a class="g-brand" href="../">WVTR/OTR Calculator<small>Barrier · shelf life · PPWR</small></a>
-  <nav><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
-</div></header>
+{hdr}
 <main>
 <div class="crumbs">{crumbs}</div>
 '''
@@ -88,13 +90,13 @@ def card(p): return f'<a class="card" href="{p["slug"]}"><h2>{p["title"]}</h2><p
 for p in pages:
     related = [q for q in pages if q is not p][:3]
     rel = '<h2>Related guides</h2>\n<div class="cards">\n' + ''.join(card(q) for q in related) + '</div>'
-    page = HEAD.format(title=p['title'], desc=html.escape(p['desc'], quote=True), slug=p['slug'], client=AD_CLIENT,
+    page = HEAD.format(hdr=HDR, title=p['title'], desc=html.escape(p['desc'], quote=True), slug=p['slug'], client=AD_CLIENT,
                        schema='TechArticle', date=DATE,
                        crumbs='<a href="../">Home</a> › <a href="./">Guides</a>')
     page += with_ads(p['body']) + FOOT.format(related=rel)
     open('guides/' + p['slug'], 'w', encoding='utf-8').write(page)
 
-idx = HEAD.format(title='Guides: barrier packaging calculations',
+idx = HEAD.format(hdr=HDR, title='Guides: barrier packaging calculations',
                   desc='Practical guides for packaging engineers: multilayer WVTR/OTR calculation, units, test methods, temperature and humidity effects, coated films, blisters, shelf life and PPWR labelling.',
                   slug='', client=AD_CLIENT, schema='CollectionPage', date=DATE,
                   crumbs='<a href="../">Home</a> › Guides')

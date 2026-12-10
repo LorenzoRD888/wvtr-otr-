@@ -889,3 +889,6 @@ a.nav-tab{text-decoration:none}
 .std-more{font-size:.85rem;margin:.5rem 0}
 @media (max-width:640px){.std-tbl th:nth-child(5),.std-tbl td.std-u{display:none}}
 .std-row input[type=number]#std-t,.std-row #std-rhhi,.std-row #std-rhlo{width:3.8rem;flex:0 0 3.8rem;padding-left:.5rem;padding-right:.3rem}
+
+/* Same font on all top tabs (buttons defaulted to Arial) */
+.nav-tab,.nav-subtab{font-family:inherit}

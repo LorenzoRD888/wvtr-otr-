@@ -138,6 +138,12 @@ AD = ('<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</sp
       '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>\n') if ADS else ''
 
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from site_header import header
+HDR = header('../', 'database')
+
+
 def head(title, desc, path, index=True, jsonld=None):
     ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={AD_CLIENT}" '
            'crossorigin="anonymous"></script>\n') if ADS and index else ''
@@ -167,10 +173,7 @@ main table{{display:block;overflow-x:auto}}
 <script src="../js/analytics.js"></script>
 {ads}{ld}</head>
 <body>
-<header class="g-header"><div class="in">
-  <a class="g-brand" href="../">WVTR/OTR Calculator<small>Barrier · shelf life · PPWR</small></a>
-  <nav><a href="./">Materials</a><a href="../guides/">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
-</div></header>
+{HDR}
 <main>
 '''
 

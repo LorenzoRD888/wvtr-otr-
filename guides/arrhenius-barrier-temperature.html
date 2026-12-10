@@ -24,10 +24,24 @@
 </script>
 </head>
 <body>
-<header class="g-header"><div class="in">
-  <a class="g-brand" href="../">WVTR/OTR Calculator<small>Barrier · shelf life · PPWR</small></a>
-  <nav><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../#/calc">Calculator</a><a href="../about.html">About</a></nav>
-</div></header>
+<link rel="stylesheet" href="../css/site-header.css">
+<header class="app-hdr">
+  <div class="hdr-top">
+    <a class="brand" href="../" aria-label="WVTR/OTR Calculator home">
+      <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></span>
+      <span><span class="brand-name">WVTR/OTR Calculator</span><span class="brand-sub">Barrier · shelf life · PPWR</span></span>
+    </a>
+    <div class="mode-switch">
+      <span class="mode-switch-label" id="hdr-mode-label">Permeability type</span>
+      <div class="mode-toggle" role="group" aria-labelledby="hdr-mode-label">
+        <button type="button" data-mode="wvtr" aria-pressed="true" title="Water Vapour Transmission Rate (g/m²·day)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>WVTR</button>
+        <button type="button" data-mode="otr" aria-pressed="false" title="Oxygen Transmission Rate (cc/m²·day)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/></svg>OTR</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
+</header>
+<script src="../js/site-header.js" defer></script>
 <main>
 <div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
 <h1>Predicting barrier performance at other temperatures</h1>
