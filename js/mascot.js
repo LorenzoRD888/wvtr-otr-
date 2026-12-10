@@ -110,7 +110,7 @@ var Mascot = (function () {
       card.querySelector('.mw-kicker').textContent = 'Weekly report · ' + longDate(d);
       document.getElementById('mascot-text').innerHTML = bubble(r);
       document.getElementById('mascot-chips').innerHTML = r.added.map(function (n) {
-        return '<a class="mw-chip" href="#/materials" onclick="if(typeof goTo===\'function\'){goTo(\'materials\');return false;}">' + esc(n) + '</a>';
+        return '<a class="mw-chip" href="#/materials?q=' + encodeURIComponent(n) + '" data-name="' + esc(n) + '" onclick="if(typeof openMaterialByName===\'function\'){openMaterialByName(this.getAttribute(\'data-name\'));return false;}" title="Open ' + esc(n) + ' in the database">' + esc(n) + '</a>';
       }).join('');
     }).catch(function () {
       var t = document.getElementById('mascot-text');

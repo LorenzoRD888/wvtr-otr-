@@ -191,7 +191,11 @@ Modules.register('standards',   { title: 'Test Standards', scripts: ['js/standar
 Modules.register('compare',     { title: 'Compare Laminates', render: function () { return renderCompare(); },
                                   post: function () { postCompareRender(); } });
 Modules.register('materials',   { title: 'Materials Database', render: function () { return renderMaterials(); },
-                                  post: function () { matApplyFilters(); } });
+                                  post: function () {
+                                      var q = Router.parse().params.q || (typeof _openMatPending !== 'undefined' ? _openMatPending : null);
+                                      if (q && typeof _openMaterialNow === 'function') { _openMatPending = null; Router.clearParams(); _openMaterialNow(q); }
+                                      else matApplyFilters();
+                                  } });
 Modules.register('laminates',   { title: 'Laminates Database', render: function () { return renderLaminates(); } });
 
 Modules.register('shelflife',   { title: 'Shelf Life', scripts: ['js/shelflife.js'],

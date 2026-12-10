@@ -646,7 +646,7 @@ function matCardHTML(m, q) {
             }).join('') + '</div></div>';
     }
 
-    return '<div class="material-item' + (verified ? ' verified-item' : '') + '" onclick="this.classList.toggle(\'expanded\')">' +
+    return '<div class="material-item' + (verified ? ' verified-item' : '') + '" data-mat-name="' + _escAttr(m.name || '') + '" onclick="this.classList.toggle(\'expanded\')">' +
         '<div class="mat-header">' +
             '<div style="flex:1;min-width:0;overflow:hidden">' +
                 '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
@@ -1560,3 +1560,30 @@ function loadPresetLaminates() {
 // ====================================================================
 // APP INIT
 // ====================================================================
+
+
+// ====================================================================
+// Open one material by name: Materials tab, filtered to it, card expanded.
+// Used by the weekly report on the home page and by #/materials?q=<name>.
+// ====================================================================
+var _openMatPending = null;
+function openMaterialByName(name) {
+    if (!name) return;
+    State.searchQuery = name;
+    // Coming from another tab: the Materials post-render step opens it.
+    if (State.tab !== 'materials') { _openMatPending = name; goTo('materials'); return; }
+    _openMaterialNow(name);
+}
+function _openMaterialNow(name) {
+    var input = document.getElementById('ft-search');
+    if (input) input.value = name;
+    matApplyFilters();
+    var items = document.querySelectorAll('#mat-list .material-item');
+    var hit = null;
+    for (var i = 0; i < items.length; i++) if (items[i].getAttribute('data-mat-name') === name) { hit = items[i]; break; }
+    hit = hit || items[0];
+    if (hit) {
+        hit.classList.add('expanded');
+        setTimeout(function () { window.scrollTo({ top: hit.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' }); }, 60);
+    }
+}
