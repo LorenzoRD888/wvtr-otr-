@@ -16,7 +16,11 @@ films that pass, with the status "auto_extracted".
 
 ## 2. Find up to 10 new grades
 
-Work down `targets.md`. For each grade:
+Work down `targets.md` **from the top**: spend most of the run on the
+first target that still has grades to find, and move on only when it is
+exhausted. At most **3 grades from the same manufacturer** per run, so the
+database grows across companies. Before writing a candidate, open the
+`tdsLink` once more to make sure the address works (no 404). For each grade:
 
 - The datasheet must be on the **manufacturer's own website** (the domain
   must be in `data/manufacturers.json` for that company, or contain a
