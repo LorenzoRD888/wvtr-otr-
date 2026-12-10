@@ -72,7 +72,7 @@ var Mascot = (function () {
   function nextRun() {                       // the search runs on Thursday night (Italian time)
     var d = new Date(); d.setHours(12, 0, 0, 0);
     var add = (4 - d.getDay() + 7) % 7; if (add === 0 && new Date().getHours() >= 3) add = 7;
-    d.setDate(d.getDate() + add); return longDate(d) + ', at night';
+    d.setDate(d.getDate() + add); return longDate(d);
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
