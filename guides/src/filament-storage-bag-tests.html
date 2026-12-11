@@ -1,0 +1,140 @@
+<!-- title: Is your filament bag really dry? Simple tests you can do at home | desc: Three home experiments to check whether a 3D-printing filament storage bag keeps moisture out, with a calculator for the silica-gel weighing test, then the theory behind film barrier, foil versus metallised bags and leaking zips. | order: 12 -->
+<h1>Is your filament bag really dry? Simple tests you can do at home</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 11 December 2026 · 9 min read</p>
+<p class="lead">PLA, PETG, nylon and TPU pick up water from the air, and wet filament prints badly: stringing, popping, rough surfaces, weaker parts. Storage bags promise to keep it dry, but almost no seller says how well. You don't need a lab to find out: a kitchen scale, some silica gel and a couple of weeks are enough to compare bags and to see whether the bag or its zip is the weak point.</p>
+
+<h2>What you need</h2>
+<ul>
+<li><strong>A kitchen scale</strong> that reads 0.1 g (0.01 g is better). Always use the same scale.</li>
+<li><strong>Silica gel</strong>, dried as described on its pack, enough for 30–50 g per bag you test.</li>
+<li><strong>A small open cup</strong> per bag (a plastic shot glass or a jar lid).</li>
+<li><strong>A cheap digital hygrometer</strong> for the room and, if you have them, one per bag.</li>
+<li><strong>The bags</strong>, empty, a ruler and a notebook.</li>
+</ul>
+
+<h2>Test 1 — The hygrometer test (easiest)</h2>
+<p>Put a small hygrometer and a fixed amount of dry silica gel (say 10 g) in each bag, close it the way you normally do, and leave the bags side by side. Read the humidity inside every day. The bag in which the humidity stays low longest is the better bag.</p>
+<ul>
+<li>Before starting, leave all hygrometers together for a day: cheap ones can disagree by several % RH, especially at low humidity. Note each one's offset.</li>
+<li>Use the same amount of gel in every bag, otherwise you compare the gel, not the bag.</li>
+</ul>
+<p>This test is quick and visual, but it only ranks bags. To get a number you can compare with a film datasheet, weigh the water instead.</p>
+
+<h2>Test 2 — The silica-gel weighing test (best)</h2>
+<p>Silica gel traps the water that gets into the bag, so the weight it gains is the water that came through. Professional laboratories use the same idea for pharmaceutical bottles and blisters (USP &lt;671&gt;, ASTM D7709).</p>
+<ol>
+<li>Dry the gel, let it cool in a closed jar, then weigh 30–50 g into the cup. Write down the weight.</li>
+<li>Put the cup in the empty bag, push out the air and close it exactly as you do with filament (zip, vacuum, clip…).</li>
+<li>Note the date and the room temperature and humidity.</li>
+<li>Every 2–3 days, open the bag, weigh the cup quickly (within a minute), and close it again.</li>
+<li>Continue for 2–3 weeks, or stop earlier if the gel has gained about 10 % of its weight: beyond that it starts absorbing less and the result is too low.</li>
+<li>Measure the bag: for a flat bag the exposed area is 2 × length × width.</li>
+</ol>
+<div class="note"><strong>Two controls make the result trustworthy.</strong> A cup of the same gel in a closed glass jar should gain almost nothing: if it gains, your scale drifts or the gel was not cool when weighed. A cup left open in the room should gain a lot in a day: if not, the gel was not dry.</div>
+<p>Test the bag <em>empty</em>. A spool inside absorbs part of the water too, so the gel would gain less and the bag would look better than it is.</p>
+
+<h2>Test 3 — Is it the bag or the zip?</h2>
+<p>Many bags have a good film and a leaky closure. Repeat Test 2 with two identical bags: one closed normally, one with the closure taken out of the game. You can seal it with a hot iron and a strip of baking paper, or fold the zip over twice and tape it along its whole length. If the second bag gains much less water, the zip, valve or seal is the problem, not the film.</p>
+<ul>
+<li><strong>Vacuum bags:</strong> if the bag is soft again the next morning, air (and humidity) is getting in. Find where by pressing the slightly inflated, empty bag under water and looking for bubbles, especially at the valve and the corners.</li>
+<li><strong>Folds and creases:</strong> metallised films can crack where they are folded many times. Hold the bag up to a bright light: pinholes show as bright points.</li>
+</ul>
+
+<h2>Calculator — Silica-gel test result</h2>
+<div class="calc" id="bagcalc">
+<div class="calc-grid">
+<label>Gel at start (g)<input type="number" id="bc-m0" value="40" step="0.01" min="0"></label>
+<label>Gel now (g)<input type="number" id="bc-m1" value="41.2" step="0.01" min="0"></label>
+<label>Days<input type="number" id="bc-d" value="14" step="0.1" min="0"></label>
+<label>Bag length (cm)<input type="number" id="bc-l" value="30" step="0.1" min="0"></label>
+<label>Bag width (cm)<input type="number" id="bc-w" value="20" step="0.1" min="0"></label>
+<label>Room temperature (°C)<input type="number" id="bc-t" value="22" step="0.5"></label>
+<label>Room humidity (% RH)<input type="number" id="bc-rh" value="50" step="1" min="0" max="100"></label>
+<label>Film WVTR from a datasheet, at 38 °C / 90 % RH (g/m²·day, optional)<input type="number" id="bc-f" value="0.5" step="0.01" min="0"></label>
+</div>
+<div id="bc-out" class="calc-out" aria-live="polite"></div>
+</div>
+<p>The result is the <strong>apparent transmission of the whole bag</strong> at your room conditions. It is not a film WVTR: datasheets measure the film alone at 38 °C and 90 % RH, which is far harsher than a living room. The calculator therefore converts the datasheet value to your room conditions before comparing. That conversion only corrects for the humidity difference and ignores that films let less water through when it is cooler, so the film estimate is on the high side: if your bag still lets through several times more, the closure is very likely leaking.</p>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Comparing bags:</strong> the bag with the lower g/m²·day keeps filament dry longer, as long as you tested them at the same time, in the same room, with the same gel.</li>
+<li><strong>Bag close to the film estimate:</strong> the closure is good and the film sets the limit. A better film (real aluminium foil) is the only way to improve.</li>
+<li><strong>Bag many times above the film estimate:</strong> the zip, valve or seals leak. Use Test 3 to confirm, then improve the closure (double zip, fold-and-clip, heat seal) before buying a "better" bag.</li>
+<li><strong>How long will my spool stay dry?</strong> Divide the water your filament can take before it prints badly by the grams per day you measured. Replace or dry the desiccant well before that.</li>
+</ul>
+
+<a class="cta" href="../#/calc">Estimate a bag film from its layers →</a>
+
+<h2>The theory behind it</h2>
+<h3>Film WVTR and bag transmission are different numbers</h3>
+<p>Water vapour transmission rate (WVTR) is the mass of water that passes through one square metre of film in one day, measured on a flat, undamaged sample in a standard test (for example ASTM F1249 at 38 °C and 90 % RH). A bag adds things the test never sees: the zip, the valve, the side seals, folds and pinholes. Your silica-gel test measures all of them together, which is why it is the right test for a bag and the wrong one for comparing films.</p>
+
+<h3>"Mylar", "foil" and "aluminised" are not the same</h3>
+<ul>
+<li><strong>Metallised film</strong> (PET or BOPP with a vacuum-deposited aluminium layer a few tens of nanometres thick) looks like foil but is not. In our <a href="../materials/">materials database</a>, metallised PET and BOPP films are mostly between about 0.1 and 1 g/m²·day at 38 °C/90 % RH, with a few up to 2.5. The coating cracks when folded, and the barrier drops. See <a href="metallised-and-oxide-coated-films.html">metallised and oxide-coated films</a>.</li>
+<li><strong>Aluminium foil laminates</strong> contain a real metal foil, thousands of times thicker. Intact foil lets practically no water through; what remains comes from pinholes, flex cracks and the edges of the sealing layer.</li>
+<li><strong>"Mylar"</strong> is a brand of PET film. Plain PET is a modest moisture barrier; what matters is whether it is metallised or laminated to foil.</li>
+</ul>
+
+<h3>Why a WVTR claim needs its conditions</h3>
+<p>A WVTR value means nothing without temperature, humidity, test method and the full layer structure. The same film can differ several-fold between 23 °C/85 % RH and 38 °C/90 % RH. See <a href="barrier-test-methods.html">barrier test methods</a> and <a href="wvtr-otr-units-conversion.html">WVTR and OTR units</a>.</p>
+
+<h3>Driving force: why a warm, humid room is worse</h3>
+<p>Water moves through the film in proportion to the difference in water-vapour pressure between outside and inside. With dry gel inside, that is roughly the saturation pressure at room temperature times the room humidity:</p>
+<div class="formula">transmission<sub>room</sub> ≈ WVTR<sub>38/90</sub> × p<sub>sat</sub>(T<sub>room</sub>) · RH<sub>room</sub> / (p<sub>sat</sub>(38 °C) · 0.90)</div>
+<p>At 22 °C and 50 % RH the factor is about 0.22, at 28 °C and 70 % RH about 0.44: a humid summer doubles the water reaching your filament. The permeability of the film itself also rises with temperature (<a href="arrhenius-barrier-temperature.html">Arrhenius law</a>), which this simple factor ignores.</p>
+<div class="example"><strong>Example.</strong> A 20 × 30 cm bag (0.12 m²) gains 1.2 g in 14 days at 22 °C/50 % RH: 0.086 g/day, or 0.71 g/m²·day. Its metallised film is rated 0.5 g/m²·day at 38 °C/90 % RH, about 0.11 g/m²·day at room conditions. The bag lets through about 6 times more than its film: the zip is the first suspect.</div>
+
+<h3>Layers add up like resistances</h3>
+<p>For a laminate, each layer resists water in series, so the total is</p>
+<div class="formula">1 / WVTR<sub>total</sub> = 1 / WVTR<sub>1</sub> + 1 / WVTR<sub>2</sub> + …</div>
+<p>(each layer's WVTR at its own thickness and the same conditions). If a seller tells you the layer structure, you can estimate the film with the <a href="wvtr-multilayer-calculation.html">multilayer calculation</a>. It will not account for a leaking zip, which is why the silica-gel test is still worth doing.</p>
+
+<p class="refs">Further reading: USP &lt;671&gt; Containers — Performance Testing; ASTM D7709 (water vapour transmission of pharmaceutical bottles and blisters); ASTM F1249 and ASTM E96 (film and cup methods).</p>
+
+<style>
+.calc{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;margin:1.2rem 0}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem}
+.calc label{display:flex;flex-direction:column;gap:.25rem;font-size:.88rem;color:var(--muted)}
+.calc input{font:inherit;font-size:1rem;color:var(--text);padding:.45rem .55rem;border:1px solid var(--border);border-radius:8px;background:#fff;width:100%;box-sizing:border-box}
+.calc-out{margin-top:1rem;font-size:.98rem}
+.calc-out table{width:100%;border-collapse:collapse}
+.calc-out td{padding:.35rem .2rem;border-bottom:1px solid var(--border)}
+.calc-out td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.calc-out .verdict{margin-top:.7rem;padding:.6rem .8rem;border-radius:8px;background:#fff;border:1px solid var(--border)}
+</style>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var psat = function (t) { return 0.61094 * Math.exp(17.625 * t / (t + 243.04)); }; // kPa, Magnus
+  var f = function (x, d) { return isFinite(x) ? x.toLocaleString('en', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–'; };
+  function run() {
+    var m0 = +$('bc-m0').value, m1 = +$('bc-m1').value, d = +$('bc-d').value,
+        l = +$('bc-l').value, w = +$('bc-w').value, t = +$('bc-t').value,
+        rh = +$('bc-rh').value, film = +$('bc-f').value, out = $('bc-out');
+    var gain = m1 - m0, area = 2 * l * w / 1e4;
+    if (!(m0 > 0) || !(d > 0) || !(area > 0)) { out.innerHTML = '<p>Enter the gel weights, the days and the bag size.</p>'; return; }
+    if (gain < 0) { out.innerHTML = '<p>The gel weighs less than at the start: it was not dry or not cool when first weighed.</p>'; return; }
+    var perDay = gain / d, perM2 = perDay / area, pct = 100 * gain / m0;
+    var rows = [['Water gained', f(gain, 2) + ' g (' + f(pct, 1) + ' % of the gel)'],
+                ['Per day', f(perDay, 3) + ' g/day'],
+                ['Exposed area', f(area, 3) + ' m²'],
+                ['Bag transmission at ' + f(t, 0) + ' °C / ' + f(rh, 0) + ' % RH', f(perM2, 2) + ' g/m²·day']];
+    var verdict = '';
+    if (film > 0 && rh > 0) {
+      var factor = psat(t) * rh / 100 / (psat(38) * 0.9), filmRoom = film * factor, ratio = perM2 / filmRoom;
+      rows.push(['Film alone, converted to your room (upper estimate)', f(filmRoom, 3) + ' g/m²·day']);
+      rows.push(['Bag ÷ film', f(ratio, 1) + ' ×']);
+      verdict = ratio <= 2 ? 'The bag performs close to its film: the closure looks fine.'
+              : ratio <= 5 ? 'The bag lets through noticeably more than its film: check the zip, valve and seals (Test 3).'
+              : 'The bag lets through many times more than its film: the closure or a damaged area is very likely leaking (Test 3).';
+    }
+    if (pct > 10) verdict += (verdict ? ' ' : '') + 'The gel has gained more than 10 % of its weight, so it now absorbs less: repeat with fresh gel for a reliable number.';
+    out.innerHTML = '<table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>' +
+      (verdict ? '<div class="verdict">' + verdict + '</div>' : '');
+  }
+  $('bagcalc').addEventListener('input', run);
+  run();
+})();
+</script>
