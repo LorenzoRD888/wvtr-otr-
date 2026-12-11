@@ -26,3 +26,6 @@
 | 2026-12-10 | ⏳ retry | Aclar Accel™ 5400 (Honeywell) | datasheet could not be downloaded (fetch failed) |
 | 2026-12-10 | ⏳ retry | Aclar® Rx20e (Honeywell) | datasheet could not be downloaded (fetch failed) |
 | 2026-12-10 | ⏳ retry | Torayfan® PC3 (Toray Plastics (America)) | datasheet could not be downloaded (HTTP 404) |
+| 2026-12-11 | ❌ rejected | Aclar Accel™ 1700 (Honeywell) | datasheet could not be downloaded (HTTP 403) |
+| 2026-12-11 | ❌ rejected | Aclar Accel™ 5400 (Honeywell) | datasheet could not be downloaded (The operation was aborted due to timeout) |
+| 2026-12-11 | ❌ rejected | Torayfan® PC3 (Toray Plastics (America)) | datasheet could not be downloaded (HTTP 404) |

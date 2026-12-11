@@ -34,5 +34,12 @@
     }
   ],
   "otrValues": [],
-  "_attempts": 2
+  "_result": {
+    "date": "2026-12-11",
+    "ok": false,
+    "reasons": [
+      "datasheet could not be downloaded (HTTP 403)"
+    ],
+    "evidence": []
+  }
 }
