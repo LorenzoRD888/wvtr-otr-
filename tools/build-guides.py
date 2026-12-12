@@ -14,6 +14,8 @@ DATE      = '2026-12-08'
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_header import header
+from guide_art import art
+import hashlib
 HDR = header('../', 'guides')
 
 HEAD = '''<!DOCTYPE html>
@@ -31,7 +33,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://wvtr-otr-calculator.com/guides/{slug}">
 <link rel="icon" href="../favicon.ico">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v={ver}">
 <script src="../js/analytics.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" crossorigin="anonymous"></script>
 <script type="application/ld+json">
@@ -105,8 +107,9 @@ def slug_id(t):
 
 def card(p):
     return (f'<a class="card g-card" href="{p["slug"]}" data-cat="{html.escape(cat(p))}">'
+            f'<div class="g-art">{art(p["slug"])}</div><div class="g-card-body">'
             f'<span class="g-tag">{html.escape(cat(p))}</span><h2>{p["title"]}</h2><p>{p["desc"]}</p>'
-            f'<span class="g-more">{minutes(p)} min read <b>→</b></span></a>\n')
+            f'<span class="g-more">{minutes(p)} min read <b>→</b></span></div></a>\n')
 
 def split_body(body):
     """Pull h1, meta and lead out of the source so they go in the hero."""
@@ -129,39 +132,39 @@ def split_body(body):
     out['body'] = body.strip(); out['toc'] = toc
     return out
 
+VER = hashlib.md5(open('guides/guides.css','rb').read() + open('guides/guides.js','rb').read()).hexdigest()[:8]
 for p in pages:
     parts = split_body(p['body'])
     related = [q for q in pages if q is not p and cat(q) == cat(p)] + [q for q in pages if q is not p and cat(q) != cat(p)]
     rel = ('<section class="g-wrap g-related"><h2>Related guides</h2>\n<div class="cards">\n' +
            ''.join(card(q) for q in related[:3]) + '</div></section>')
     page = HEAD.format(hdr=HDR, title=p['title'], desc=html.escape(p['desc'], quote=True), slug=p['slug'], client=AD_CLIENT,
-                       schema='TechArticle', date=DATE)
+                       schema='TechArticle', date=DATE, ver=VER)
     toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in parts['toc'])
     cta = (f'<div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p>'
            f'<a class="cta" href="{parts["cta"][0]}">{parts["cta"][1]}</a></div>') if parts['cta'] else ''
-    page += (f'<header class="g-hero"><div class="g-wrap">'
-             f'<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {html.escape(cat(p))}</div>'
+    page += (f'<header class="g-hero"><div class="g-wrap g-hero-grid"><div>'
+             f'<a class="g-back" href="./">← All guides</a>'
              f'<span class="g-tag">{html.escape(cat(p))}</span><h1>{parts["h1"] or p["title"]}</h1>'
-             f'<p class="lead">{parts["lead"]}</p><p class="meta">{parts["meta"]}</p></div></header>\n'
+             f'<p class="lead">{parts["lead"]}</p><p class="meta">{parts["meta"]}</p></div>'
+             f'<div class="g-hero-art">{art(p["slug"])}</div></div></header>\n'
              f'<div class="g-wrap g-layout"><article class="g-article">\n{with_ads(parts["body"])}\n</article>\n'
              f'<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol>{toc}</ol></nav>{cta}</div></aside></div>\n')
     page += FOOT.format(related=rel)
     if 'g-anim' in p['body']:
         page = page.replace('</body>', '<script src="anim.js" defer></script>\n</body>', 1)
-    page = page.replace('</body>', '<script src="guides.js" defer></script>\n</body>', 1)
+    page = page.replace('</body>', '<script src="guides.js?v=' + VER + '" defer></script>\n</body>', 1)
     open('guides/' + p['slug'], 'w', encoding='utf-8').write(page)
 
 idx = HEAD.format(hdr=HDR, title='Guides: barrier packaging calculations',
                   desc='Practical guides for packaging engineers: multilayer WVTR/OTR calculation, units, test methods, temperature and humidity effects, coated films, blisters, shelf life and PPWR labelling.',
-                  slug='', client=AD_CLIENT, schema='CollectionPage', date=DATE)
+                  slug='', client=AD_CLIENT, schema='CollectionPage', date=DATE, ver=VER)
 cats = [c for c in CAT_ORDER if any(cat(p) == c for p in pages)]
 chips = '<button class="g-chip active" data-cat="">All guides</button>' + ''.join(f'<button class="g-chip" data-cat="{html.escape(c)}">{html.escape(c)}</button>' for c in cats)
-idx += ('<header class="g-hero g-hero-index"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › Guides</div>'
-        '<h1>Guides</h1><p class="lead">Short, practical explanations of the calculations behind the WVTR/OTR Calculator, '
-        'with worked examples and their limits. Written by an industrial chemist working in polymer films.</p>'
+idx += ('<header class="g-hero g-hero-index"><div class="g-wrap g-index-bar"><h1>Guides</h1>'
         f'<div class="g-chips" role="group" aria-label="Filter by topic">{chips}</div></div></header>\n'
         '<div class="g-wrap"><div class="cards g-grid">\n' + ''.join(card(p) for p in pages) + '</div>\n' + AD + '</div>\n')
 idx += FOOT.format(related='')
-idx = idx.replace('</body>', '<script src="guides.js" defer></script>\n</body>', 1)
+idx = idx.replace('</body>', '<script src="guides.js?v=' + VER + '" defer></script>\n</body>', 1)
 open('guides/index.html', 'w', encoding='utf-8').write(idx)
 print('built', len(pages), 'guides')

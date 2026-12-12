@@ -114,3 +114,26 @@ figure.g-anim figcaption{border-top:1px solid var(--border);background:var(--bg)
   .g-side{order:1}
   .g-body .cards{grid-template-columns:1fr}
 }
+
+/* ── Illustrated cards and compact index bar ── */
+.g-body .g-grid{grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:1.5rem}
+.g-card{padding:0;overflow:hidden;gap:0}
+.g-art{border-bottom:1px solid #eef2f7;line-height:0}
+.g-art svg{display:block;width:100%;height:auto;aspect-ratio:320/170;transition:transform .35s ease}
+.g-card:hover .g-art svg{transform:scale(1.04)}
+.g-card-body{padding:1.15rem 1.35rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.g-card h2{font-size:1.15rem}
+.g-card p{font-size:.95rem;line-height:1.6}
+.g-hero-index{padding:1.4rem 0 1.2rem}
+.g-index-bar{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.g-index-bar h1{font-size:1.6rem;margin:0}
+.g-index-bar .g-chips{margin:0}
+.g-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2rem;align-items:center}
+.g-hero-art{border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.08);line-height:0;border:1px solid #e2e8f0}
+.g-hero-art svg{display:block;width:100%;height:auto}
+.g-back{display:inline-block;font-size:.82rem;font-weight:600;color:#2563eb;text-decoration:none;margin-right:.75rem}
+.g-back:hover{text-decoration:underline}
+@media (max-width:900px){.g-hero-grid{grid-template-columns:1fr}.g-hero-art{display:none}}
+@media (max-width:640px){.g-body .g-grid{grid-template-columns:1fr}.g-index-bar h1{font-size:1.35rem}}
+.g-body .g-wrap{max-width:2400px}
+.g-body .g-layout,.g-body .g-hero-grid,.g-body .g-related{max-width:1560px}
