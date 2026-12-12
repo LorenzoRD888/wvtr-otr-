@@ -197,6 +197,12 @@ Modules.register('materials',   { title: 'Materials Database', render: function 
                                       else matApplyFilters();
                                   } });
 Modules.register('laminates',   { title: 'Laminates Database', render: function () { return renderLaminates(); } });
+Modules.register('bags',        { title: 'Storage Bags Database', scripts: ['js/print3d.js'],
+                                  render: function () { return _call('renderBagsDB'); }, post: function () { _call('wireBagsDB'); } });
+Modules.register('filaments',   { title: '3D Filaments Database', scripts: ['js/print3d.js'],
+                                  render: function () { return _call('renderFilamentsDB'); }, post: function () { _call('wireFilamentsDB'); } });
+Modules.register('print3d',     { title: 'Filament Storage', scripts: ['js/print3d.js'],
+                                  render: function () { return _call('renderPrint3D'); }, post: function () { _call('wirePrint3D'); } });
 
 Modules.register('shelflife',   { title: 'Shelf Life', scripts: ['js/shelflife.js'],
                                   render: function () { return _call('renderShelfLife'); } });

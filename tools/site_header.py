@@ -10,6 +10,7 @@ TABS = [  # (id, label, app route)
     ('food', 'Food', '#/shelflife'),
     ('biomedical', 'Biomedical', '#/pharma-mvtr'),
     ('photovoltaic', 'Photovoltaic', '#/pv-lifetime'),
+    ('print3d', '3D Printing', '#/print3d'),
     ('database', 'Database', '#/materials'),
 ]
 

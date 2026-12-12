@@ -44,11 +44,20 @@ var NAV_GROUPS = [
     ]
   },
   {
+    id: 'print3d',
+    label: ' 3D Printing ',
+    tabs: [
+      { id: 'print3d', label: 'Filament Storage' }
+    ]
+  },
+  {
     id: 'community',
     label: ' Database',
     tabs: [
       { id: 'materials', label: 'Materials'},
-      { id: 'laminates', label: 'Laminates'}
+      { id: 'laminates', label: 'Laminates'},
+      { id: 'bags',      label: 'Storage Bags'},
+      { id: 'filaments', label: '3D Filaments'}
     ]
   },
 ];
