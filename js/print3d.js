@@ -681,7 +681,7 @@
       '<ul><li>Container presets other than the heat-sealed foil bag are estimates: a damaged zip or a worn gasket can let in ten times more. The weighing test above replaces them with your own number.</li>' +
       '<li>The filament itself buffers some humidity; this is ignored, so the result is slightly on the safe side.</li>' +
       '<li>Calcium chloride absorbers are not modelled: they turn into a corrosive liquid when full and must never be used in an AMS or near electronics.</li></ul>' +
-      '<div class="mc-refs">Sources: SCS 817I moisture barrier bag data sheet (ASTM F1249, 40 °C / 90 % RH); typical silica gel and molecular sieve sorption isotherms at 25 °C; Prusa Knowledge Base, “Drying filament”; filament data sheets in Database › 3D Filaments.</div>');
+      '<div class="mc-refs">Sources: SCS 817I moisture barrier bag data sheet (ASTM F1249, 40 °C / 90 % RH); typical silica gel and molecular sieve sorption isotherms at 25 °C; Prusa Knowledge Base, “Drying filament”; filament data sheets in Database › 3D Filaments. Guides: <a href="guides/desiccant-for-filament-storage.html">how much desiccant a box needs</a>, <a href="guides/filament-storage-bags-wvtr.html">storage bags compared</a>, <a href="guides/3d-printing-filament-moisture.html">why filament absorbs water</a>.</div>');
   }
   function refreshStorage() {
     stopAnims();
