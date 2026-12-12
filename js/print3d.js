@@ -218,6 +218,9 @@
     function f(now) { if (a.stop || !document.body.contains(cv)) return; if (!document.hidden) draw((now - t0) / 1000); requestAnimationFrame(f); }
     if (reduced) draw(6); else requestAnimationFrame(f);
   }
+  function methodology(title, body) {
+    return '<div class="card methodology-card"><div class="mc-inner"><h2>' + title + '</h2><div class="mc-body">' + body + '</div></div></div>';
+  }
   function pageHead(title, sub) {
     return '<div class="card"><h2>' + title + '</h2><p style="font-size:.78rem;color:var(--text-light);margin:0">' + sub + '</p></div>';
   }
@@ -264,7 +267,8 @@
   };
   var st = { fil: 'Bambu Lab|PA6-CF', mass: 1, cont: 'vac', w: 35, h: 40, wv: 3, tt: 38, trh: 90, leak: 0.05, vol: 4, rate: 0.1, air: 0.3,
     rt: 23, rrh: 50, open: 4, des: 50, dtype: 'silica', cap: 11, used: 0, target: 20, goal: 6, wet: false,
-    test: { m0: 50, m1: 52, days: 14 } };
+    test: { m0: 50, m1: 52, days: 14 }, mode: 'guided', step: 1, maxStep: 1, done: false, fam: null, contPicked: false };
+  try { var _m = localStorage.getItem('p3mode'); if (_m === 'expert' || _m === 'guided') st.mode = _m; } catch (e) {}
   function psat(T) { return 0.61094 * Math.exp(17.625 * T / (T + 243.04)); } // kPa
   function absHum(T, rh) { return 1000 * psat(T) * rh / 100 * 18.015 / (R_GAS * (T + 273.15)); } // g/m³
   function interp(tab, x, inv) {
@@ -449,10 +453,103 @@
       '</div>' +
       '<button class="btn btn-sm btn-primary" id="t-use" style="margin-top:10px"' + (gain > 0 ? '' : ' disabled') + '>Use this measurement in the calculation</button>';
   }
-  function storageHTML() {
-    return '<div class="p3d-page">' +
-      '<div class="card"><h2>Filament Storage — how long does your container stay dry?</h2>' +
-        '<p style="font-size:.78rem;color:var(--text-light);margin-bottom:.75rem">Choose your container and desiccant. The calculation estimates how long the air inside stays below your target humidity, when to regenerate the desiccant, and how much desiccant you need for the time you want.</p>' +
+  // ── Guided flow (for people who want the answer without the jargon) ──
+  var FAMS = [
+    { k: 'pla', t: 'PLA', s: 'The most common filament', fil: 'Bambu Lab|PLA Basic', target: 30 },
+    { k: 'petg', t: 'PETG', s: 'Tough, slightly more sensitive', fil: 'Bambu Lab|PETG Basic', target: 30 },
+    { k: 'abs', t: 'ABS / ASA', s: 'Engineering parts, outdoor', fil: 'Bambu Lab|ABS', target: 30 },
+    { k: 'tpu', t: 'TPU (flexible)', s: 'Soaks up water quickly', fil: 'Bambu Lab|TPU 95A', target: 20 },
+    { k: 'pa', t: 'Nylon / PA', s: 'The most sensitive to moisture', fil: 'Bambu Lab|PA6-CF', target: 20 },
+    { k: 'pc', t: 'PC', s: 'Heat resistant, needs dry storage', fil: 'Bambu Lab|PC', target: 20 }
+  ];
+  var ICO = {
+    spool: '<circle cx="20" cy="20" r="14" fill="#bfdbfe"/><circle cx="20" cy="20" r="9" fill="none" stroke="#60a5fa" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#1e3a8a"/>',
+    vac: '<path d="M8 8h24v26H8z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><circle cx="20" cy="22" r="7" fill="#bfdbfe"/><rect x="17" y="5" width="6" height="6" rx="2" fill="#475569"/>',
+    foilzip: '<path d="M8 10h24v24H8z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/><path d="M8 14h24" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>',
+    foilseal: '<path d="M8 8h24v26H8z" fill="#f8fafc" stroke="#64748b" stroke-width="3.5"/><path d="M8 11h24" stroke="#64748b" stroke-width="3"/>',
+    box: '<rect x="6" y="12" width="28" height="20" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><rect x="5" y="9" width="30" height="5" rx="2" fill="#64748b"/>',
+    drybox: '<rect x="4" y="10" width="32" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><circle cx="14" cy="21" r="5" fill="#93c5fd"/><circle cx="26" cy="21" r="5" fill="#93c5fd"/><path d="M20 10V4" stroke="#2563eb" stroke-width="2"/>',
+    scale: '<rect x="6" y="24" width="28" height="8" rx="2" fill="#94a3b8"/><rect x="10" y="12" width="20" height="12" rx="2" fill="#bae6fd"/><text x="20" y="21" text-anchor="middle" font-size="7" font-family="sans-serif" fill="#0f172a">52 g</text>',
+    silica: '<rect x="10" y="8" width="20" height="26" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/><circle cx="16" cy="18" r="2.5" fill="#38bdf8"/><circle cx="23" cy="16" r="2.5" fill="#38bdf8"/><circle cx="19" cy="25" r="2.5" fill="#38bdf8"/><circle cx="25" cy="26" r="2.5" fill="#f59e0b"/>',
+    sieve: '<rect x="10" y="8" width="20" height="26" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/><circle cx="16" cy="17" r="3" fill="#cbd5e1"/><circle cx="24" cy="17" r="3" fill="#cbd5e1"/><circle cx="16" cy="26" r="3" fill="#cbd5e1"/><circle cx="24" cy="26" r="3" fill="#cbd5e1"/>',
+    dry: '<path d="M20 6c0 0-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17z" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>',
+    normal: '<path d="M20 6c0 0-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17z" fill="#7dd3fc"/>',
+    humid: '<path d="M14 8c0 0-6 8-6 12a6 6 0 0 0 12 0c0-4-6-12-6-12zM27 14c0 0-6 8-6 12a6 6 0 0 0 12 0c0-4-6-12-6-12z" fill="#0ea5e9"/>',
+    cellar: '<path d="M6 34V16L20 6l14 10v18z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><path d="M14 8c0 0-4 6-4 9a4 4 0 0 0 8 0c0-3-4-9-4-9z" transform="translate(6 12)" fill="#0284c7"/>'
+  };
+  function icon(n) { return '<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">' + (ICO[n] || '') + '</svg>'; }
+  function tile(g, v, title, sub, ic, on) {
+    return '<button type="button" class="p3-tile' + (on ? ' on' : '') + '" data-g="' + g + '" data-v="' + esc(v) + '">' + (ic ? icon(ic) : '') +
+      '<span class="p3-tile-t">' + title + '</span>' + (sub ? '<span class="p3-tile-s">' + sub + '</span>' : '') + '</button>';
+  }
+  function chip(g, v, label, on) { return '<button type="button" class="p3-chip' + (on ? ' on' : '') + '" data-g="' + g + '" data-v="' + esc(v) + '">' + label + '</button>'; }
+  var ROOMS = [{ v: 40, t: 'Dry', s: 'Heated flat in winter', ic: 'dry' }, { v: 50, t: 'Normal', s: 'Most rooms', ic: 'normal' },
+    { v: 65, t: 'Humid', s: 'Summer, near the sea', ic: 'humid' }, { v: 75, t: 'Very humid', s: 'Basement, garage', ic: 'cellar' }];
+  var STEPS = ['Filament', 'Container', 'Desiccant', 'Room'];
+  function famOf() { for (var i = 0; i < FAMS.length; i++) if (FAMS[i].k === st.fam) return FAMS[i]; return null; }
+  function stepBar() {
+    return '<ol class="p3-steps">' + STEPS.map(function (s, i) {
+      var n = i + 1, cls = n < st.step ? 'done' : n === st.step ? 'now' : '';
+      return '<li class="' + cls + '"><button type="button" data-step="' + n + '"' + (n > st.maxStep ? ' disabled' : '') + '><b>' + (n < st.step ? '✓' : n) + '</b>' + s + '</button></li>';
+    }).join('') + '</ol>';
+  }
+  function guidedStep() {
+    var f, html = '';
+    if (st.step === 1) {
+      html = '<h3 class="p3-q">What are you storing?</h3><p class="p3-qs">Different plastics take up different amounts of water. Pick the closest one.</p>' +
+        '<div class="p3-tiles">' + FAMS.map(function (x) { return tile('fam', x.k, x.t, x.s, 'spool', st.fam === x.k); }).join('') + '</div>' +
+        '<div class="p3-row"><span>How many spools?</span>' + [1, 2, 3, 4].map(function (n) { return chip('mass', n, n + (n === 1 ? ' spool' : ' spools'), st.mass === n); }).join('') + '</div>' +
+        '<details class="p3-more"><summary>Pick the exact product</summary><select class="form-input" id="g-fil">' + filOptions(st.fil, true) + '</select></details>';
+    } else if (st.step === 2) {
+      html = '<h3 class="p3-q">Where do you keep it?</h3><p class="p3-qs">Water vapour gets through every plastic slowly, and faster through zips, valves and lids.</p><div class="p3-tiles">' +
+        tile('cont', 'vac', 'Vacuum bag', 'Clear plastic bag with a valve', 'vac', st.cont === 'vac') +
+        tile('cont', 'foilzip', 'Foil bag with zip', 'Silver bag, reclosable', 'foilzip', st.cont === 'foilzip') +
+        tile('cont', 'foilseal', 'Sealed foil bag', 'Like a new spool from the factory', 'foilseal', st.cont === 'foilseal') +
+        tile('cont', 'box', 'Airtight box', 'Food box with a gasket, ~4 L', 'box', st.cont === 'box') +
+        tile('cont', 'drybox', 'Dry box', 'Box for 2–4 spools that feeds the printer', 'drybox', st.cont === 'drybox') +
+        tile('cont', 'measured', 'I measured mine', 'Use the weighing test below', 'scale', st.cont === 'measured') + '</div>';
+    } else if (st.step === 3) {
+      html = '<h3 class="p3-q">What keeps it dry inside?</h3><p class="p3-qs">The desiccant soaks up the water that gets in. When it is full, the filament starts to get wet.</p><div class="p3-tiles p3-tiles-2">' +
+        tile('dtype', 'silica', 'Silica gel', 'The usual beads or sachets, blue or orange', 'silica', st.dtype === 'silica') +
+        tile('dtype', 'sieve', 'Molecular sieve', 'Grey beads, holds more at very low humidity', 'sieve', st.dtype === 'sieve') + '</div>' +
+        '<div class="p3-row"><span>How much?</span>' + [10, 25, 50, 100, 200].map(function (n) { return chip('des', n, n + ' g', st.des === n); }).join('') + '</div>' +
+        '<div class="p3-row"><span>Is it fresh?</span>' + chip('used', 0, 'Fresh or just dried', st.used === 0) + chip('used', 50, 'Used for a while', st.used === 50) + '</div>';
+    } else if (st.step === 4) {
+      html = '<h3 class="p3-q">What is the room like?</h3><p class="p3-qs">A humid room pushes water in faster. If you have a hygrometer, use its reading.</p><div class="p3-tiles p3-tiles-4">' +
+        ROOMS.map(function (r) { return tile('rrh', r.v, r.t + ' <small>' + r.v + ' %</small>', r.s, r.ic, st.rrh === r.v); }).join('') + '</div>' +
+        '<div class="p3-row"><span>How often do you open it?</span>' + chip('open', 1, 'Rarely', st.open === 1) + chip('open', 4, 'Every week', st.open === 4) + chip('open', 30, 'Every day', st.open === 30) + '</div>';
+    }
+    var ready = st.step === 1 ? !!st.fam : st.step === 2 ? !!st.contPicked : true;
+    return '<div class="card p3-guide">' + stepBar() + '<div class="p3-step">' + html + '</div>' +
+      '<div class="p3-nav">' + (st.step > 1 ? '<button type="button" class="btn btn-outline" data-nav="back">← Back</button>' : '<span></span>') +
+      '<button type="button" class="btn btn-primary" data-nav="next"' + (ready ? '' : ' disabled') + '>' + (st.step === 4 ? 'Show my result →' : 'Next →') + '</button></div></div>';
+  }
+  function story() {
+    var r = calc(), f = famOf(), fname = r.f ? r.f.product : 'your filament';
+    var cont = { vac: 'vacuum bag', foilzip: 'foil bag with zip', foilseal: 'sealed foil bag', box: 'airtight box', drybox: 'dry box', measured: 'container you measured', custom: 'bag' }[st.cont] || 'container', dname = st.dtype === 'sieve' ? 'molecular sieve' : 'silica gel';
+    var need = isFinite(r.need) ? Math.ceil(r.need / 5) * 5 : NaN, regen = dateIn(r.tTarget * 0.8);
+    var main = r.tTarget < 1 ? 'is already too humid: the desiccant cannot keep up'
+      : 'stays dry (below ' + st.target + ' % humidity) for about <strong>' + fmtDays(r.tTarget) + '</strong>';
+    var parts = [];
+    var big = r.g.wall >= r.g.leak && r.g.wall >= r.g.openings ? 'through the walls' : r.g.leak >= r.g.openings ? 'through the zip, valve or lid' : 'when you open it';
+    parts.push('About <strong>' + g3(r.rate) + ' g of water</strong> gets in every day, mostly ' + big + '.');
+    if (r.tTarget >= 1 && regen) parts.push('Dry or replace the ' + dname + ' around <strong>' + regen + '</strong>. A cheap hygrometer inside tells you when it is time.');
+    if (r.tTarget > 730) parts.push('This container is not the problem: it keeps water out for years.');
+    else if (isFinite(need) && need > st.des) parts.push('To stay dry for ' + st.goal + ' months you would need about <strong>' + need + ' g</strong>' + (st.cont === 'vac' || st.cont === 'drybox' ? ', or a sealed foil bag.' : '.'));
+    return '<div class="card p3-story">' +
+      '<div class="p3-story-top"><span class="p3-badge">Your result</span><button type="button" class="btn btn-sm btn-outline" data-nav="restart">Change answers</button></div>' +
+      '<p class="p3-story-main">Your <strong>' + esc(fname) + '</strong> in a <strong>' + esc(cont) + '</strong> with ' + st.des + ' g of ' + dname + ' ' + main + '.</p>' +
+      '<ul class="p3-story-list">' + parts.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+      (f && f.target === 20 ? '<p class="p3-story-note">' + esc(f.t) + ' needs drier air than PLA, so the target here is 20 % instead of 30 %.</p>' : '') +
+    '</div>';
+  }
+  function modeSwitch() {
+    return '<div class="p3-mode" role="group" aria-label="How to enter the data">' +
+      '<button type="button" data-mode="guided" class="' + (st.mode === 'guided' ? 'on' : '') + '">Guided, step by step</button>' +
+      '<button type="button" data-mode="expert" class="' + (st.mode === 'expert' ? 'on' : '') + '">All settings</button></div>';
+  }
+  function expertCard() {
+    return '<div class="card">' +
         '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin:.4rem 0 .3rem">Filament</div>' +
         '<div class="grid grid-3">' +
           '<div class="form-group"><label for="p3-fil">Filament</label><select class="form-input" id="p3-fil">' + filOptions(st.fil, true) + '</select></div>' +
@@ -476,22 +573,45 @@
         '</div>' +
         (DESICCANTS[st.dtype].note ? '<div style="font-size:0.74rem;color:var(--text-light)">' + DESICCANTS[st.dtype].note + '</div>' : '') +
         '<div style="font-size:0.74rem;color:#92400e;margin-top:6px">Calcium chloride absorbers are not included: they turn into a corrosive liquid when full and must never go in an AMS or near electronics.</div>' +
-      '</div>' +
-      '<div class="grid grid-2">' +
+      '</div>';
+  }
+  function storageHTML() {
+    var showRes = st.mode === 'expert' || st.done;
+    return '<div class="p3d-page">' +
+      '<div class="card p3-head"><div><h2>Filament Storage \u2014 how long does your filament stay dry?</h2>' +
+        '<p style="font-size:.78rem;color:var(--text-light);margin:0">Answer four quick questions, or open all the settings if you already know your numbers.</p></div>' + modeSwitch() + '</div>' +
+      (st.mode === 'expert' ? expertCard() : st.done ? story() : guidedStep()) +
+      (showRes ? '<div class="grid grid-2">' +
         '<div class="card"><h2>Inside the container</h2><canvas id="p3-bagcv" role="img" aria-label="Animation: water vapour enters the container, the desiccant takes it up until it is full, then the filament gets wet"></canvas></div>' +
         '<div class="card"><h2>Result</h2><div id="p3-out"></div></div>' +
       '</div>' +
       '<div class="card"><h2>Humidity inside over time</h2><canvas id="p3-timecv" role="img" aria-label="Chart of the relative humidity inside the container over time against the target"></canvas>' +
-        '<p style="font-size:0.72rem;color:var(--text-light);margin:0.4rem 0 0">The humidity rises as the desiccant loads up: steadily with silica gel, while molecular sieve holds it very low until it is nearly full and then lets it climb fast. The green band is your target; when the blue line leaves it, regenerate or replace the desiccant. A hygrometer inside the container shows the same curve.</p></div>' +
+        '<p style="font-size:0.72rem;color:var(--text-light);margin:0.4rem 0 0">The humidity rises as the desiccant loads up: steadily with silica gel, while molecular sieve holds it very low until it is nearly full and then lets it climb fast. The green band is your target; when the blue line leaves it, regenerate or replace the desiccant. A hygrometer inside the container shows the same curve.</p></div>' : '') +
       '<div class="card"><h2>Measure your own container</h2>' +
         '<p style="font-size:.78rem;color:var(--text-light);margin-bottom:.75rem">Most bags and boxes do not publish a water vapour rate. Put a known weight of fresh desiccant in the closed container, without filament, and weigh it again after one or two weeks on a 0.1 g kitchen scale. The gain is the water that got in, through walls, zip, valve and gasket together.</p>' +
         '<div id="t-root">' + testHTML() + '</div></div>' +
-      '<div class="card methodology-card" style="margin-top:1rem;border-left:4px solid var(--primary)">' +
-        '<h2>How the calculation works</h2>' +
-        '<p style="font-size:.82rem;line-height:1.6">Water entering per day = wall permeation + leaks + openings. Wall permeation = WVTR(test) × (Δp<sub>room</sub>/Δp<sub>test</sub>) × exp[−E<sub>a</sub>/R · (1/T<sub>room</sub> − 1/T<sub>test</sub>)] × area. Each opening exchanges the free air with room air. The desiccant takes up this water; its loading sets the humidity inside through its sorption isotherm (silica gel holds about 11 % of its weight at 20 % RH, molecular sieve about 20 %). The container stays below the target as long as the loading is below the capacity at that humidity.</p>' +
-        '<p style="font-size:.82rem;line-height:1.6"><strong>Limits.</strong> Container presets other than the heat-sealed foil bag are estimates: a damaged zip or a worn gasket can let in ten times more. The home test replaces them with your own number. The filament itself also buffers some humidity, which is ignored here (slightly safe side). A dry box keeps a dry spool dry; it does not dry a wet one.</p>' +
-      '</div>' +
+      storageMethod() +
     '</div>';
+  }
+  function storageMethod() {
+    return methodology('How this calculation works',
+      '<p>A closed bag or box is never completely sealed. Water vapour from the room slowly passes through the plastic walls, and faster through zips, valves and lid gaskets. Inside, the desiccant catches that water and keeps the air dry. As long as the desiccant still has room, the filament stays dry. When it is full, the humidity inside climbs towards the humidity of the room and the filament starts to take up water again.</p>' +
+      '<div class="callout blue"><strong>In one sentence:</strong> the time your filament stays dry is the water the desiccant can still hold, divided by the water that gets in each day.</div>' +
+      '<h3>How much water gets in</h3>' +
+      '<p>Three routes add up: permeation through the wall, leaks at closures, and the room air that enters every time you open the container.</p>' +
+      '<div class="formula-block">Water per day = WVTR<sub>test</sub> × (Δp<sub>room</sub> / Δp<sub>test</sub>) × exp[−E<sub>a</sub>/R · (1/T<sub>room</sub> − 1/T<sub>test</sub>)] × Area + Leaks + Openings</div>' +
+      '<p>Bag data sheets give the water vapour transmission rate (WVTR) at a hot, humid test condition, usually 38 °C and 90 % RH. At room conditions the difference in water vapour pressure is four to five times smaller and diffusion is about half as fast, so the same bag lets in roughly a tenth of its data-sheet value. Each opening replaces the dry air inside with room air, which at 23 °C and 50 % RH carries about 10 g of water per cubic metre.</p>' +
+      '<h3>How much water the desiccant can hold</h3>' +
+      '<p>A desiccant does not have one fixed capacity: how much it holds depends on how dry it must keep the air. Silica gel holds about 11 % of its weight at 20 % RH and about 16 % at 30 % RH. Molecular sieve holds about 20 % even at 10 % RH, which is why it is the better choice for nylon, TPU and PC.</p>' +
+      '<div class="formula-block">Days below target = Desiccant mass × Capacity(target RH) / Water per day</div>' +
+      '<h3>Which humidity to aim for</h3>' +
+      '<p>PLA, PETG, ABS and ASA print well from air below about 30 % RH. Nylon, TPU, PC and PVA take up more water and need about 20 % RH or less. The guided mode sets the target from the material you choose.</p>' +
+      '<div class="callout warning"><strong>A dry box keeps a dry spool dry; it does not dry a wet one.</strong> A spool that has been left open gives its water to the desiccant, which then fills up much sooner. Dry the spool first.</div>' +
+      '<h3>Limits</h3>' +
+      '<ul><li>Container presets other than the heat-sealed foil bag are estimates: a damaged zip or a worn gasket can let in ten times more. The weighing test above replaces them with your own number.</li>' +
+      '<li>The filament itself buffers some humidity; this is ignored, so the result is slightly on the safe side.</li>' +
+      '<li>Calcium chloride absorbers are not modelled: they turn into a corrosive liquid when full and must never be used in an AMS or near electronics.</li></ul>' +
+      '<div class="mc-refs">Sources: SCS 817I moisture barrier bag data sheet (ASTM F1249, 40 °C / 90 % RH); typical silica gel and molecular sieve sorption isotherms at 25 °C; Prusa Knowledge Base, “Drying filament”; filament data sheets in Database › 3D Filaments.</div>');
   }
   function refreshStorage() {
     stopAnims();
@@ -544,14 +664,31 @@
       root.addEventListener('change', function (e) {
         var id = e.target.id, v = e.target.value;
         if (id === 'p3-fil') { st.fil = v; refreshStorage(); }
+        else if (id === 'g-fil') { st.fil = v; if (!st.fam) st.fam = 'pla'; }
         else if (id === 'p3-cont') { setContainer(v); rerenderStorage(); }
         else if (id === 'p3-dtype') { st.dtype = v; rerenderStorage(); }
         else if (id === 'p3-target') { st.target = +v; refreshStorage(); }
         else if (id === 'p3-wet') { st.wet = v === '1'; refreshStorage(); }
       });
       root.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-g],[data-nav],[data-step],[data-mode]') : null;
+        if (b && root.contains(b)) {
+          var y = window.scrollY, g = b.getAttribute('data-g'), v = b.getAttribute('data-v'), nav = b.getAttribute('data-nav');
+          if (g === 'fam') { st.fam = v; var f = famOf(); st.fil = f.fil; st.target = f.target; }
+          else if (g === 'cont') { setContainer(v); st.contPicked = true; }
+          else if (g === 'dtype') st.dtype = v;
+          else if (g) st[g] = +v;
+          if (nav === 'next') { if (st.step >= 4) st.done = true; else { st.step++; st.maxStep = Math.max(st.maxStep, st.step); } }
+          else if (nav === 'back') st.step = Math.max(1, st.step - 1);
+          else if (nav === 'restart') { st.done = false; st.step = 1; }
+          var sp = b.getAttribute('data-step'); if (sp) { st.step = +sp; st.done = false; }
+          var md = b.getAttribute('data-mode'); if (md) { st.mode = md; try { localStorage.setItem('p3mode', md); } catch (x) {} }
+          rerenderStorage(); window.scrollTo(0, y);
+          if (nav === 'next' && st.done) { var sc = root.querySelector('.p3-story'); if (sc && sc.scrollIntoView) sc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          return;
+        }
         if (e.target.id !== 't-use') return;
-        var m = st.test; st.rate = Math.max(0, (m.m1 - m.m0) / Math.max(m.days, 0.1)); st.cont = 'measured'; st.air = CONTAINERS.measured.air;
+        var m = st.test; st.rate = Math.max(0, (m.m1 - m.m0) / Math.max(m.days, 0.1)); st.cont = 'measured'; st.contPicked = true; st.air = CONTAINERS.measured.air;
         rerenderStorage(); var c = root.querySelector('.card'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth' });
       });
       var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (byId('p3-bagcv')) refreshStorage(); }, 200); });
@@ -611,14 +748,14 @@
         ['Material', 'Drying temperature', 'Time', 'Water absorption (data sheets)', 'Filaments'].map(function (h) { return '<th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);color:var(--text-light);font-weight:600">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
         fams.map(function (r) { var td = '<td style="padding:6px 8px;border-bottom:1px solid var(--border-light,#f1f5f9)">'; return '<tr>' + td + '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + (FAM_COL[r.fam] || '#94a3b8') + ';margin-right:6px"></span><strong>' + esc(r.fam) + '</strong></td>' + td + rng(r.tMin, r.tMax, ' °C') + '</td>' + td + (r.hMin < 999 ? rng(r.hMin, r.hMax, ' h') : '—') + '</td>' + td + (r.wMax > 0 ? rng(r.wMin, r.wMax, ' %') : '—') + '</td>' + td + r.n + '</td></tr>'; }).join('') +
       '</tbody></table></div></div>' +
-      '<div class="card methodology-card" style="margin-top:1rem;border-left:4px solid var(--primary)"><h2>Good drying practice</h2>' +
-        '<ul style="font-size:.82rem;line-height:1.65;padding-left:1.1rem;margin:0">' +
-          '<li>Stay below the glass transition temperature: PLA softens around 55–60 °C, so drying it hotter fuses the turns of the spool.</li>' +
-          '<li>Time matters as much as temperature: water has to diffuse out of the whole 1.75 mm strand and out of the inner turns of the spool.</li>' +
-          '<li>Weigh the spool before and after: the loss in grams tells you how wet it was. A 1 kg PA6 spool that loses 15 g had about 1.5 % water.</li>' +
-          '<li>Nylons, TPU and PVA should be printed from a dry box; PLA and PETG tolerate a few days in normal room air.</li>' +
-          '<li>After drying, store the spool sealed with fresh desiccant. The <a href="#/print3d">Filament Storage</a> tool estimates how long it stays dry.</li>' +
-        '</ul></div>' +
+      methodology('Good drying practice',
+        '<p>Filament takes up water from the air until it is in balance with the room. In the printer nozzle that water turns into steam: it makes bubbles, stringing, a rough surface and weak layers. Drying pulls the water back out with warm, dry air.</p>' +
+        '<div class="callout blue"><strong>The rule:</strong> dry hot enough to move the water, but stay below the temperature at which the plastic softens.</div>' +
+        '<h3>Temperature</h3><p>Stay below the glass transition temperature. PLA softens around 55\u201360 \u00b0C, so drying it hotter fuses the turns of the spool together. PETG tolerates 65 \u00b0C, ABS and ASA about 80 \u00b0C, nylon and PC 80\u2013100 \u00b0C or more.</p>' +
+        '<h3>Time</h3><p>Water has to travel out of the whole 1.75 mm strand and out of the inner turns of the spool, which see little of the warm air. That is why the times are counted in hours, and why a full spool needs longer than a few loose metres.</p>' +
+        '<h3>Check that it worked</h3><p>Weigh the spool before and after drying on a kitchen scale. The weight lost is the water that came out: a 1 kg nylon spool that loses 15 g held about 1.5 % water.</p>' +
+        '<div class="callout warning">After drying, store the spool sealed with fresh desiccant. The <a href="#/print3d">Filament Storage</a> tool tells you how long it stays dry.</div>' +
+        '<div class="mc-refs">Drying settings from the manufacturers\u2019 data sheets in Database \u203a 3D Filaments (Bambu Lab, Polymaker, Prusament, colorFabb, UltiMaker, eSUN) and the Prusa Knowledge Base, \u201cDrying filament\u201d.</div>') +
     '</div>';
   }
   window.renderP3Drying = function () { stopAnims(); return loadingHTML('dr-root'); };
@@ -671,8 +808,13 @@
         '<div class="form-group"><label for="cm-metric">Property</label><select class="form-input" id="cm-metric">' + Object.keys(METRICS).map(function (k) { return '<option value="' + k + '"' + (k === cmp.metric ? ' selected' : '') + '>' + METRICS[k].label + '</option>'; }).join('') + '</select></div>' +
       '</div></div>' +
       '<div class="card"><h2 id="cm-title"></h2><div id="cm-legend" style="margin-bottom:8px"></div><canvas id="cm-cv" role="img" aria-label="Bar chart comparing filaments"></canvas><p id="cm-note" style="font-size:0.72rem;color:var(--text-light);margin:0.5rem 0 0"></p></div>' +
-      '<div class="card methodology-card" style="margin-top:1rem;border-left:4px solid var(--primary)"><h2>Reading the chart</h2>' +
-        '<p style="font-size:.82rem;line-height:1.6">Water absorption is what the filament holds at equilibrium in the brand’s test, not how fast it gets wet. Two materials with the same value can differ in speed: a filled or foamed filament takes up water faster than a dense one. Heat deflection temperature (HDT) tells you how hot a printed part can get before it sags under a light load. All values come from the data sheets in Database › 3D Filaments.</p></div>' +
+      methodology('Reading the chart',
+        '<p>The chart puts the filaments of one brand side by side. Each brand measures in its own way, so mixing brands in one chart would compare different tests rather than different plastics.</p>' +
+        '<h3>Water absorption</h3><p>This is how much water the filament holds when it has fully settled in the brand\u2019s test conditions, as a percentage of its weight. It says how much water there is to remove, not how fast the filament gets wet: a foamed or filled filament reaches its value faster than a dense one.</p>' +
+        '<div class="callout blue"><strong>Bambu Lab</strong> measures every filament at 25 \u00b0C and 55 % RH until saturation, so its chart is the cleanest comparison between materials.</div>' +
+        '<h3>Heat deflection temperature (HDT)</h3><p>The temperature at which a test bar starts to bend under a light load (0.45 MPa). It is a practical guide to how hot a printed part can get before it sags, for example inside a car in summer.</p>' +
+        '<h3>Density</h3><p>Grams per cubic centimetre. A denser filament gives fewer metres per kilogram, so a spool of PETG prints a little less length than the same weight of PLA.</p>' +
+        '<div class="mc-refs">All values come from the manufacturers\u2019 technical data sheets listed in Database \u203a 3D Filaments, each with its link.</div>') +
     '</div>';
   }
   function refreshCmp() {
