@@ -47,7 +47,9 @@ var NAV_GROUPS = [
     id: 'print3d',
     label: ' 3D Printing ',
     tabs: [
-      { id: 'print3d', label: 'Filament Storage' }
+      { id: 'print3d',    label: 'Filament Storage'    },
+      { id: 'p3-drying',  label: 'Drying Guide'        },
+      { id: 'p3-compare', label: 'Material Comparison' }
     ]
   },
   {

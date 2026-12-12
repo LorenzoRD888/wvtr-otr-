@@ -203,6 +203,10 @@ Modules.register('filaments',   { title: '3D Filaments Database', scripts: ['js/
                                   render: function () { return _call('renderFilamentsDB'); }, post: function () { _call('wireFilamentsDB'); } });
 Modules.register('print3d',     { title: 'Filament Storage', scripts: ['js/print3d.js'],
                                   render: function () { return _call('renderPrint3D'); }, post: function () { _call('wirePrint3D'); } });
+Modules.register('p3-drying',   { title: 'Drying Guide', scripts: ['js/print3d.js'],
+                                  render: function () { return _call('renderP3Drying'); }, post: function () { _call('wireP3Drying'); } });
+Modules.register('p3-compare',  { title: 'Material Comparison', scripts: ['js/print3d.js'],
+                                  render: function () { return _call('renderP3Compare'); }, post: function () { _call('wireP3Compare'); } });
 
 Modules.register('shelflife',   { title: 'Shelf Life', scripts: ['js/shelflife.js'],
                                   render: function () { return _call('renderShelfLife'); } });
