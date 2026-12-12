@@ -144,33 +144,37 @@
         byId('fl-count').innerHTML = 'Showing <strong>' + list.length + '</strong> of ' + F.length + ' filaments';
         byId('fl-list').innerHTML = list.length ? list.map(function (f) { return filCard(f, q); }).join('') : '<div class="empty-state"><p>No filaments match these filters</p></div>';
       }
-      root.addEventListener('input', apply); root.addEventListener('change', apply);
+      root.addEventListener('input', apply); root.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') apply(); });
       apply();
     }).catch(function (e) { var r = byId('fil-root'); if (r) r.innerHTML = failHTML(e); });
   };
 
   // ── Database › Storage Bags ──────────────────────────────────────
-  function bagCard(b) {
+  var KIND = { foil: 'Aluminium foil', metallised: 'Metallised', clear: 'Clear / plastic', rigid: 'Rigid box wall' };
+  function bagSrc(b) { return b.source === 'calculated' ? 'Calculated structure' : b.source === 'datasheet' ? 'Manufacturer data sheet' : 'Product page'; }
+  function wfmt(v) { return v == null ? null : (v < 0.01 ? v.toExponential(1) : v < 1 ? v.toFixed(3) : v.toFixed(2)) + ' g/m²·day'; }
+  function bagCard(b, i) {
+    var badge = b.source === 'calculated' ? '<span class="badge" style="font-size:0.65rem;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe" title="Calculated from typical layer values with the series-resistance model">Calculated</span> ' : statusBadge(b.status);
     return '<div class="material-item' + (b.status === 'verified_from_source' ? ' verified-item' : '') + '" onclick="this.classList.toggle(\'expanded\')">' +
       '<div class="mat-header"><div style="flex:1;min-width:0;overflow:hidden">' +
         '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
           '<h3 style="margin:0;font-size:0.9rem;font-weight:600">' + esc(b.product) + '</h3>' +
+          '<span style="font-size:0.7rem;font-weight:400;color:var(--text-light)">[' + esc(KIND[b.kind] || '') + ']</span>' +
           '<span style="font-size:0.7rem;color:var(--text-light)">- ' + esc(b.brand) + '</span></div>' +
-        '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px">' +
-          pill('WVTR', b.wvtr_g_m2_day == null ? null : b.wvtr_g_m2_day + ' g/m²·day') + statusBadge(b.status) + '</div></div>' +
+        '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px">' + pill('WVTR', wfmt(b.wvtr_g_m2_day)) + badge + '</div></div>' +
         '<svg class="chevron" style="margin-left:8px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>' +
       '</div>' +
       '<div class="mat-body"><div class="mat-body-content">' +
         section('Barrier',
           box('WVTR as declared', esc(b.wvtr || 'not published')) +
-          box('WVTR', b.wvtr_g_m2_day == null ? '-' : esc(b.wvtr_g_m2_day) + ' g/m²·day') +
+          box('WVTR', b.wvtr_g_m2_day == null ? '-' : esc(wfmt(b.wvtr_g_m2_day))) +
           box('Conditions / method', '<span style="font-weight:500">' + esc(b.wvtrConditions || '-') + '</span>') +
           box('OTR as declared', '<span style="font-weight:500">' + esc(b.otr || '-') + '</span>')) +
-        section('Construction', box('Layers', '<span style="font-weight:500">' + esc(b.construction || '-') + '</span>') + box('Thickness', esc(b.thickness || '-'))) +
-        section('Source', box('Manufacturer', esc(b.brand)) + box('Datasheet', link(b.tdsUrl, 'View datasheet')) +
+        section('Construction', box('Layers', '<span style="font-weight:500">' + esc(b.construction || '-') + '</span>') + box('Thickness', esc(b.thickness || '-')) + box('Type', esc(KIND[b.kind] || '-'))) +
+        section('Source', box('Brand', esc(b.brand)) + box('Data', esc(bagSrc(b))) + (b.tdsUrl ? box('Data sheet', link(b.tdsUrl, 'View data sheet')) : '') +
           (b.note ? box('Note', '<span style="font-weight:500">' + esc(b.note) + '</span>') : '')) +
         '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-light,#f1f5f9)">' +
-          '<button class="btn btn-sm btn-primary" onclick="event.stopPropagation();P3D_useBag(' + JSON.stringify(b.product).replace(/"/g, '&quot;') + ')"' + (b.wvtr_g_m2_day == null ? ' disabled style="opacity:0.5"' : '') + '>Use in Filament Storage</button>' +
+          '<button class="btn btn-sm btn-primary" onclick="event.stopPropagation();P3D_useBag(' + i + ')"' + (b.wvtr_g_m2_day == null || b.kind === 'rigid' ? ' disabled style="opacity:0.5"' : '') + '>Use in Filament Storage</button>' +
         '</div>' +
       '</div></div></div>';
   }
@@ -178,14 +182,45 @@
   window.wireBagsDB = function () {
     load().then(function (d) {
       var root = byId('bag-root'); if (!root) return;
-      var B = d.storageBags;
+      var B = d.storageBags, nData = B.filter(function (b) { return b.source === 'datasheet'; }).length;
       root.innerHTML =
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">' +
           '<div style="font-size:1rem;font-weight:600">Storage and barrier bags <span class="badge badge-blue">' + B.length + '</span>' +
           ' <a href="#/print3d" style="font-size:0.78rem;font-weight:600;margin-left:0.5rem;color:var(--primary);text-decoration:none">Filament storage →</a></div></div>' +
-        selCompare('Consumer filament vacuum bags rarely publish a WVTR. Foil moisture-barrier bags for electronics do, usually at 38–40 °C / 90 % RH (ASTM F1249).') +
-        '<div style="font-size:0.75rem;color:var(--text-light);margin-bottom:0.5rem">Showing <strong>' + B.length + '</strong> bags</div>' +
-        '<div style="display:flex;flex-direction:column;gap:6px">' + B.map(bagCard).join('') + '</div>';
+        selCompare('<strong>' + nData + ' bags</strong> come with a water vapour rate from the manufacturer’s data sheet. The other structures are <strong>calculated</strong> from typical values of each layer: use them to compare what to buy. All values are at 38–40 °C / 90 % RH; at room temperature a bag lets in about a tenth of this.') +
+        '<div class="card" style="margin-bottom:0.75rem">' +
+          '<div style="font-size:0.75rem;font-weight:600;color:var(--text-light);margin-bottom:0.6rem">Filters</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">' +
+            '<div class="form-group" style="margin:0"><label>Type</label><select class="form-input" id="bf-kind" style="font-size:0.78rem"><option value="">All types</option>' + Object.keys(KIND).map(function (k) { return '<option value="' + k + '">' + KIND[k] + '</option>'; }).join('') + '</select></div>' +
+            '<div class="form-group" style="margin:0"><label>Data</label><select class="form-input" id="bf-src" style="font-size:0.78rem"><option value="">All</option><option value="datasheet">From a data sheet</option><option value="calculated">Calculated structures</option></select></div>' +
+            '<div class="form-group" style="margin:0"><label>Brand</label><select class="form-input" id="bf-brand" style="font-size:0.78rem">' + opts(uniq(B.map(function (b) { return b.brand; })), 'All brands') + '</select></div>' +
+            '<div class="form-group" style="margin:0"><label>WVTR level</label><select class="form-input" id="bf-w" style="font-size:0.78rem"><option value="">Any</option><option value="a">&lt; 0.01 (foil grade)</option><option value="b">0.01–1</option><option value="c">1–5</option><option value="d">&gt; 5</option></select></div>' +
+            '<div class="form-group" style="margin:0"><label>Sort by</label><select class="form-input" id="bf-sort" style="font-size:0.78rem"><option value="w">Best barrier first</option><option value="name">Name</option></select></div>' +
+          '</div></div>' +
+        '<div style="position:relative;margin-bottom:0.75rem"><input type="text" class="form-input" id="bf-q" style="font-size:0.82rem" placeholder="Search by name, brand or layer (e.g. foil, nylon, PAKVF, Dri-Shield)…"></div>' +
+        '<div style="font-size:0.75rem;color:var(--text-light);margin-bottom:0.5rem" id="bf-count"></div>' +
+        '<div id="bf-list" style="display:flex;flex-direction:column;gap:6px"></div>';
+      function apply() {
+        var q = byId('bf-q').value.trim().toLowerCase(), k = byId('bf-kind').value, sr = byId('bf-src').value, br = byId('bf-brand').value, wv = byId('bf-w').value, so = byId('bf-sort').value;
+        var idx = B.map(function (b, i) { return i; }).filter(function (i) {
+          var b = B[i], w = b.wvtr_g_m2_day;
+          if (k && b.kind !== k) return false;
+          if (sr && b.source !== sr) return false;
+          if (br && b.brand !== br) return false;
+          if (wv) { if (w == null) return false; if (wv === 'a' && !(w < 0.01)) return false; if (wv === 'b' && !(w >= 0.01 && w <= 1)) return false; if (wv === 'c' && !(w > 1 && w <= 5)) return false; if (wv === 'd' && !(w > 5)) return false; }
+          if (q && (b.brand + ' ' + b.product + ' ' + (b.construction || '') + ' ' + (KIND[b.kind] || '')).toLowerCase().indexOf(q) < 0) return false;
+          return true;
+        });
+        idx.sort(function (a, c) {
+          var x = B[a], y = B[c];
+          if (so === 'w') { if (x.wvtr_g_m2_day == null) return 1; if (y.wvtr_g_m2_day == null) return -1; return x.wvtr_g_m2_day - y.wvtr_g_m2_day; }
+          return (x.brand + x.product).localeCompare(y.brand + y.product);
+        });
+        byId('bf-count').innerHTML = 'Showing <strong>' + idx.length + '</strong> of ' + B.length + ' bags and structures';
+        byId('bf-list').innerHTML = idx.length ? idx.map(function (i) { return bagCard(B[i], i); }).join('') : '<div class="empty-state"><p>No bags match these filters</p></div>';
+      }
+      root.addEventListener('input', apply); root.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') apply(); });
+      apply();
     }).catch(function (e) { var r = byId('bag-root'); if (r) r.innerHTML = failHTML(e); });
   };
 
@@ -262,7 +297,7 @@
     vac:      { label: 'PA/PE vacuum bag with valve', kind: 'bag', wv: 3, tt: 38, trh: 90, leak: 0.05, air: 0.3, src: 'Estimate: about 80 µm PA/PE wall plus valve and zip leaks. Forum users report these bags rising above 20 % RH within about three months.' },
     box:      { label: 'Airtight plastic box with gasket, about 4 L', kind: 'box', vol: 4, wall: 0.13, leak: 0.03, air: 3, src: 'Estimate: 1.5 mm polypropylene wall plus gasket leakage, which usually dominates.' },
     drybox:   { label: 'Dry box for 2–4 spools, about 20 L', kind: 'box', vol: 20, wall: 0.13, leak: 0.08, air: 16, src: 'Estimate: polypropylene box with gasket and PTFE feed fittings; leaks at the fittings dominate.' },
-    custom:   { label: 'Custom bag: enter its WVTR', kind: 'bag', wv: 3, tt: 38, trh: 90, leak: 0, air: 0.3, src: 'Your values.' },
+    custom:   { label: 'Custom bag or bag from the database', kind: 'bag', wv: 3, tt: 38, trh: 90, leak: 0, air: 0.3, src: 'Your values.' },
     measured: { label: 'Measured with the home test below', kind: 'measured', rate: 0.1, air: 0.3, src: 'Your measurement: water gained by the desiccant per day, at your room conditions.' }
   };
   var st = { fil: 'Bambu Lab|PA6-CF', mass: 1, cont: 'vac', w: 35, h: 40, wv: 3, tt: 38, trh: 90, leak: 0.05, vol: 4, rate: 0.1, air: 0.3,
@@ -529,8 +564,7 @@
     var f, html = '';
     if (st.step === 1) {
       html = '<h3 class="p3-q">Which filament are you storing?</h3><p class="p3-qs">Pick it from the database: every filament links to its data sheet in Database \u203a 3D Filaments.</p>' +
-        filPicker() +
-        '<div class="p3-row"><span>How many spools?</span>' + [1, 2, 3, 4].map(function (n) { return chip('mass', n, n + (n === 1 ? ' spool' : ' spools'), st.mass === n); }).join('') + '</div>';
+        filPicker();
     } else if (st.step === 2) {
       html = '<h3 class="p3-q">Where do you keep it?</h3><p class="p3-qs">Water vapour gets through every plastic slowly, and faster through zips, valves and lids.</p><div class="p3-tiles">' +
         tile('cont', 'vac', 'Vacuum bag', 'Clear plastic bag with a valve', 'vac', st.cont === 'vac') +
@@ -538,7 +572,9 @@
         tile('cont', 'foilseal', 'Sealed foil bag', 'Like a new spool from the factory', 'foilseal', st.cont === 'foilseal') +
         tile('cont', 'box', 'Airtight box', 'Food box with a gasket, ~4 L', 'box', st.cont === 'box') +
         tile('cont', 'drybox', 'Dry box', 'Box for 2–4 spools that feeds the printer', 'drybox', st.cont === 'drybox') +
-        tile('cont', 'measured', 'I measured mine', 'Use the weighing test below', 'scale', st.cont === 'measured') + '</div>';
+        tile('cont', 'measured', 'I measured mine', 'Use the weighing test below', 'scale', st.cont === 'measured') + '</div>' +
+        '<details class="p3-more"' + (st.cont === 'custom' ? ' open' : '') + '><summary>Or pick the exact bag from the database (' + DATA.storageBags.length + ' bags and structures)</summary>' + bagSelect('g-bag') +
+        (st.cont === 'custom' && st.bagIdx != null ? '<div style="font-size:.78rem;color:var(--text-light);margin-top:.35rem">Using: ' + esc(DATA.storageBags[st.bagIdx].product) + ' \u2014 add the zip or valve leak in All settings if it has one.</div>' : '') + '</details>';
     } else if (st.step === 3) {
       html = '<h3 class="p3-q">What keeps it dry inside?</h3><p class="p3-qs">The desiccant soaks up the water that gets in. When it is full, the filament starts to get wet.</p><div class="p3-tiles p3-tiles-2">' +
         tile('dtype', 'silica', 'Silica gel', 'The usual beads or sachets, blue or orange', 'silica', st.dtype === 'silica') +
@@ -557,7 +593,9 @@
   }
   function story() {
     var r = calc(), fname = r.f ? r.f.brand + ' ' + r.f.product : 'your filament', ffam = r.f ? family(r.f.material) : '';
-    var cont = { vac: 'vacuum bag', foilzip: 'foil bag with zip', foilseal: 'sealed foil bag', box: 'airtight box', drybox: 'dry box', measured: 'container you measured', custom: 'bag' }[st.cont] || 'container', dname = st.dtype === 'sieve' ? 'molecular sieve' : 'silica gel';
+    var cont = { vac: 'vacuum bag', foilzip: 'foil bag with zip', foilseal: 'sealed foil bag', box: 'airtight box', drybox: 'dry box', measured: 'container you measured', custom: 'bag' }[st.cont] || 'container';
+    if (st.cont === 'custom' && st.bagIdx != null) cont = DATA.storageBags[st.bagIdx].product;
+    var dname = st.dtype === 'sieve' ? 'molecular sieve' : 'silica gel';
     var need = isFinite(r.need) ? Math.ceil(r.need / 5) * 5 : NaN, regen = dateIn(r.tTarget * 0.8);
     var main = r.tTarget < 1 ? 'is already too humid: the desiccant cannot keep up'
       : 'stays dry (below ' + st.target + ' % humidity) for about <strong>' + fmtDays(r.tTarget) + '</strong>';
@@ -589,7 +627,8 @@
         '</div>' +
         '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin:.6rem 0 .3rem">Container</div>' +
         '<div class="grid grid-3">' +
-          '<div class="form-group"><label for="p3-cont">Container</label><select class="form-input" id="p3-cont">' + containerOptions() + '</select></div>' +
+          '<div class="form-group"><label for="p3-cont">Container</label><select class="form-input" id="p3-cont">' + containerOptions() + '</select>' +
+            '<details class="p3-more" style="margin-top:.4rem"><summary>Pick a bag from the database</summary>' + bagSelect('p3-bagdb') + '</details></div>' +
           containerFields() +
           '<div class="form-group"><label>Openings per month / free air (L)</label><div class="std-row">' + num('p3-open', st.open, '1') + '<span class="std-sep">/</span>' + num('p3-air', st.air, '0.1') + '</div><span style="' + HINT + '">Each opening lets room air in.</span></div>' +
         '</div>' +
@@ -660,17 +699,28 @@
     if (c.kind === 'box') { st.vol = c.vol; st.leak = c.leak; }
     st.air = c.air;
   }
-  function setBag(v) {   // used by Database › Storage Bags
-    if (v.indexOf('db') !== 0) return;
-    var b = DATA.storageBags[+v.slice(2)], m = /(\d+(?:\.\d+)?)\s*°C\s*\/\s*(\d+(?:\.\d+)?)\s*%/.exec(b.wvtrConditions || '');
-    setContainer('custom'); st.wv = b.wvtr_g_m2_day; st.leak = 0; if (m) { st.tt = +m[1]; st.trh = +m[2]; }
+  function setBag(i) {   // a bag from Database › Storage Bags
+    var b = DATA.storageBags[+i]; if (!b || b.wvtr_g_m2_day == null) return;
+    var m = /(\d+(?:\.\d+)?)\s*°C\s*\/\s*(\d+(?:\.\d+)?)\s*%/.exec(b.wvtrConditions || ''), f = /100\s*°F/.test(b.wvtrConditions || '');
+    setContainer('custom'); st.bagIdx = +i; st.wv = b.wvtr_g_m2_day; st.leak = 0; st.contPicked = true;
+    if (m) { st.tt = +m[1]; st.trh = +m[2]; } else { st.tt = f ? 37.8 : 38; st.trh = 90; }
   }
-  window.P3D_useBag = function (product) {
+  window.P3D_useBag = function (i) {
     load().then(function () {
-      DATA.storageBags.forEach(function (b, i) { if (b.product === product) setBag('db' + i); });
+      setBag(i); st.done = st.mode === 'guided' ? false : st.done; if (st.mode === 'guided') { st.step = 2; st.maxStep = Math.max(st.maxStep, 2); }
       if (typeof goTo === 'function') goTo('print3d');
     });
   };
+  function bagSelect(id) {
+    var groups = {};
+    DATA.storageBags.forEach(function (b, i) { if (b.wvtr_g_m2_day == null || b.kind === 'rigid') return; (groups[KIND[b.kind]] = groups[KIND[b.kind]] || []).push([i, b]); });
+    return '<select class="form-input" id="' + id + '"><option value="">— choose a bag (' + DATA.storageBags.filter(function (b) { return b.wvtr_g_m2_day != null && b.kind !== 'rigid'; }).length + ') —</option>' +
+      Object.keys(groups).map(function (g) {
+        return '<optgroup label="' + esc(g) + '">' + groups[g].sort(function (a, c) { return a[1].wvtr_g_m2_day - c[1].wvtr_g_m2_day; }).map(function (x) {
+          return '<option value="' + x[0] + '"' + (st.cont === 'custom' && st.bagIdx === x[0] ? ' selected' : '') + '>' + esc((x[1].brand === 'Generic structure' ? '' : x[1].brand + ' ') + x[1].product) + ' — ' + wfmt(x[1].wvtr_g_m2_day) + '</option>';
+        }).join('') + '</optgroup>';
+      }).join('') + '</select>';
+  }
   function rerenderStorage() { var root = byId('p3-root'); if (!root) return; root.innerHTML = storageHTML(); refreshStorage(); }
   window.renderPrint3D = function () { stopAnims(); return loadingHTML('p3-root'); };
   window.wirePrint3D = function () {
@@ -697,6 +747,7 @@
         var id = e.target.id, v = e.target.value;
         if (id === 'p3-fil') { st.fil = v; st.filPicked = true; refreshStorage(); }
         else if (id === 'g-fb') { st.fb = v; filterTiles(); }
+        else if ((id === 'g-bag' || id === 'p3-bagdb') && v !== '') { var y0 = window.scrollY; setBag(v); rerenderStorage(); window.scrollTo(0, y0); }
         else if (id === 'p3-cont') { setContainer(v); rerenderStorage(); }
         else if (id === 'p3-dtype') { st.dtype = v; rerenderStorage(); }
         else if (id === 'p3-target') { st.target = +v; refreshStorage(); }
