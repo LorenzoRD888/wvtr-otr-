@@ -1,0 +1,55 @@
+<!-- title: Why 3D printing filament absorbs water, and how much | desc: How much water PLA, PETG, ABS, TPU, nylon and PC filaments take up, why the numbers on different brands' data sheets cannot be compared, and what wet filament does to a print. | order: 13 -->
+<h1>Why 3D printing filament absorbs water, and how much</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 12 December 2026 · 5 min read</p>
+<p class="lead">Every filament takes up some water from the air. A little is harmless; too much turns into steam in the hot nozzle and ruins the print. How much a filament can hold depends on the plastic, and the number on the data sheet depends on how the brand measured it.</p>
+
+<h2>What wet filament does to a print</h2>
+<p>At 200–300 °C the water inside the strand boils. The steam makes small bubbles and pops at the nozzle, which you see as:</p>
+<ul>
+<li>stringing and oozing between parts,</li>
+<li>a rough, foamy or dull surface,</li>
+<li>weak layer adhesion and brittle parts,</li>
+<li>for nylon and PC, a clear loss of strength even when the print looks fine.</li>
+</ul>
+<p>Some plastics also react chemically with water at printing temperature: polyesters such as PET and polyamides lose molecular weight, so the damage is not only cosmetic.</p>
+
+<h2>How much water each material takes up</h2>
+<p>Bambu Lab measures all its filaments the same way, at 25 °C and 55 % RH until saturation, so its values can be compared with each other:</p>
+<table>
+<thead><tr><th>Material</th><th>Saturated water absorption (%)</th></tr></thead>
+<tbody>
+<tr><td>PPS-CF</td><td>0.05</td></tr>
+<tr><td>PC FR / PC</td><td>0.12 / 0.25</td></tr>
+<tr><td>PETG, PETG-CF, PET-CF</td><td>0.30–0.40</td></tr>
+<tr><td>PLA (Basic, Matte, Silk, Metal…)</td><td>0.40–0.52</td></tr>
+<tr><td>ASA / ABS</td><td>0.45 / 0.65</td></tr>
+<tr><td>TPU (85A to 68D)</td><td>0.61–1.20</td></tr>
+<tr><td>PLA Wood</td><td>1.25</td></tr>
+<tr><td>PPA-CF / PAHT-CF</td><td>1.30 / 0.88</td></tr>
+<tr><td>PA6-CF / PA6-GF</td><td>2.35 / 2.56</td></tr>
+</tbody>
+</table>
+<p>Three patterns stand out. Polyamides (nylon) hold five to fifty times more water than PLA or PETG, and long-chain nylons such as PA12 and PA612 far less than PA6. Fillers that like water, such as wood powder, triple the uptake of plain PLA. Water-soluble support (PVA) is in a class of its own, around 10 %.</p>
+
+<h2>Why brands cannot be compared directly</h2>
+<p>There is no common test for filament. Bambu Lab reports saturation at 55 % RH; Polymaker an equilibrium value read from a curve at 23 °C and 70 % RH; Prusament the uptake after 24 hours and 7 days at the humidity of its lab, often 20–40 % RH. The same PETG can read 0.10 % on one sheet and 0.5 % on another and both are correct.</p>
+<p>The reason is the sorption isotherm: the water a plastic holds at equilibrium rises with the surrounding humidity. A value measured at 70 % RH is always higher than one at 55 % RH for the same material. When you compare two filaments, check that the conditions match; the filament database shows them next to every value.</p>
+
+<h2>How fast it happens</h2>
+<p>The saturation value is the end point, not the speed. A 1.75 mm strand in humid air gets close to it in a few days; the outer turns of a spool get wet first and the core much later. The printable limit is far below saturation: for nylon a few tenths of a percent already causes trouble, while PLA tolerates more.</p>
+
+<h2>What to do about it</h2>
+<ul>
+<li>Dry hygroscopic filaments (nylon, TPU, PC, PVA) before printing, and PLA or PETG when you see stringing or a rough surface. See <a href="drying-3d-printing-filament.html">drying 3D printing filament</a>.</li>
+<li>Store spools sealed with desiccant, and know how long the desiccant lasts. See <a href="desiccant-for-filament-storage.html">how much desiccant a filament box needs</a>.</li>
+<li>Choose a bag that actually blocks water vapour. See <a href="filament-storage-bags-wvtr.html">filament storage bags compared</a>.</li>
+</ul>
+
+<div class="cta-row"><a class="cta" href="../#/filaments">Browse 100 filaments with their data sheets →</a> <a class="cta ghost" href="../#/p3-compare">Compare materials →</a></div>
+
+<h2>References</h2>
+<ul class="refs">
+<li>Bambu Lab, filament guide and technical data sheets (saturated water absorption at 25 °C / 55 % RH).</li>
+<li>Polymaker, technical data sheets V5.4 and later, moisture absorption curves at 23 °C / 70 % RH.</li>
+<li>Prusa Polymers, Prusament technical data sheets.</li>
+</ul>

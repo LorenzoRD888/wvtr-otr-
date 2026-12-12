@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drying 3D printing filament: temperatures, times and checks — WVTR/OTR Calculator</title>
+<meta name="description" content="How to dry PLA, PETG, ABS, ASA, TPU, nylon and PC filament without fusing the spool: temperature and time by material, why the glass transition is the limit, and how to check the result with a kitchen scale.">
+<meta name="author" content="Lorenzo Venturelli">
+<link rel="canonical" href="https://wvtr-otr-calculator.com/guides/drying-3d-printing-filament.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WVTR/OTR Calculator">
+<meta property="og:title" content="Drying 3D printing filament: temperatures, times and checks">
+<meta property="og:description" content="How to dry PLA, PETG, ABS, ASA, TPU, nylon and PC filament without fusing the spool: temperature and time by material, why the glass transition is the limit, and how to check the result with a kitchen scale.">
+<meta property="og:url" content="https://wvtr-otr-calculator.com/guides/drying-3d-printing-filament.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="guides.css?v=5d1432d0">
+<script src="../js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8643763701588437" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Drying 3D printing filament: temperatures, times and checks","description":"How to dry PLA, PETG, ABS, ASA, TPU, nylon and PC filament without fusing the spool: temperature and time by material, why the glass transition is the limit, and how to check the result with a kitchen scale.",
+ "author":{"@type":"Person","name":"Lorenzo Venturelli","url":"https://wvtr-otr-calculator.com/about.html"},
+ "publisher":{"@type":"Organization","name":"WVTR/OTR Calculator","url":"https://wvtr-otr-calculator.com/"},
+ "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/drying-3d-printing-filament.html"}
+</script>
+</head>
+<body class="g-body">
+<link rel="stylesheet" href="../css/site-header.css">
+<header class="app-hdr">
+  <div class="hdr-top">
+    <a class="brand" href="../" aria-label="WVTR/OTR Calculator home">
+      <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></span>
+      <span><span class="brand-name">WVTR/OTR Calculator</span><span class="brand-sub">Barrier · shelf life · PPWR</span></span>
+    </a>
+    <div class="mode-switch">
+      <span class="mode-switch-label" id="hdr-mode-label">Permeability type</span>
+      <div class="mode-toggle" role="group" aria-labelledby="hdr-mode-label">
+        <button type="button" data-mode="wvtr" aria-pressed="true" title="Water Vapour Transmission Rate (g/m²·day)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>WVTR</button>
+        <button type="button" data-mode="otr" aria-pressed="false" title="Oxygen Transmission Rate (cc/m²·day)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/></svg>OTR</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
+</header>
+<script src="../js/site-header.js" defer></script>
+<header class="g-hero"><div class="g-wrap g-hero-grid"><div><a class="g-back" href="./">← All guides</a><span class="g-tag">3D printing</span><h1>Drying 3D printing filament: temperatures, times and checks</h1><p class="lead">Drying is simple physics: warm, dry air pulls the water back out of the plastic. The two things that go wrong are drying too hot, which fuses the spool, and drying too briefly, which only dries the outside.</p><p class="meta">By Lorenzo Venturelli · Updated 12 December 2026 · 5 min read</p></div><div class="g-hero-art"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="170" fill="#fff7ed"/><rect x="70" y="36" width="180" height="110" rx="16" fill="#fff" stroke="#f97316" stroke-width="3"/><circle cx="140" cy="92" r="36" fill="#fed7aa"/><circle cx="140" cy="92" r="14" fill="#9a3412"/><rect x="196" y="58" width="40" height="22" rx="5" fill="#0f172a"/><text x="216" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#fb923c" font-family="monospace">55°</text><path d="M110 30 c-6 -8 6 -12 0 -20" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M140 30 c-6 -8 6 -12 0 -20" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M170 30 c-6 -8 6 -12 0 -20" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="100" cy="20" r="4" fill="#0ea5e9"/><circle cx="182" cy="16" r="4" fill="#0ea5e9"/></svg></div></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
+<h2 id="temperature-stay-below-the-softening-point">Temperature: stay below the softening point</h2>
+<p>Each plastic softens at its glass transition temperature (Tg). Drying close to or above it makes the turns of the spool stick together and can deform a plastic spool. Manufacturers therefore keep drying temperatures below Tg:</p>
+<table>
+<thead><tr><th>Material</th><th>Typical drying</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>PLA</td><td>45–55 °C, 6–8 h</td><td>Tg around 55–60 °C: the tightest margin</td></tr>
+<tr><td>PETG / PET</td><td>55–65 °C, 6–8 h</td><td>Tg around 70–80 °C</td></tr>
+<tr><td>ABS / ASA</td><td>70–80 °C, 4–8 h</td><td>Tg around 100 °C</td></tr>
+<tr><td>TPU</td><td>60–70 °C, 4–8 h</td><td>Soft material, takes up water quickly</td></tr>
+<tr><td>PC and blends</td><td>75–90 °C, 4–8 h</td><td>Tg above 110 °C</td></tr>
+<tr><td>Nylon (PA)</td><td>70–100 °C, 8–12 h</td><td>Holds a lot of water; needs time</td></tr>
+<tr><td>PPA, PPS</td><td>100–140 °C, 8–12 h</td><td>High-temperature engineering plastics</td></tr>
+</tbody>
+</table>
+<p>These are ranges across the brands in the database; the setting for your exact filament is on its data sheet and in the Drying Guide tool.</p>
+
+
+<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<h2 id="time-water-has-to-travel">Time: water has to travel</h2>
+<p>Water leaves the strand by diffusion, from the centre to the surface, and then has to escape from between the turns of the spool, where the warm air barely moves. That is why drying takes hours, why a full spool needs longer than a few loose metres, and why a dryer that moves air works better than a closed box with a heater.</p>
+
+<h2 id="check-that-it-worked">Check that it worked</h2>
+<p>Weigh the spool on a kitchen scale before and after drying. The weight lost is the water that came out:</p>
+<div class="formula">water content (%) ≈ weight lost / filament weight × 100</div>
+<div class="example"><strong>Example.</strong> A 1 kg nylon spool that loses 15 g in the dryer held about 1.5 % water, more than half of its saturation value of about 2.5 %: it was clearly wet.</div>
+<p>If the weight stops changing between two weighings a few hours apart, the spool is as dry as that temperature can make it.</p>
+
+<h2 id="after-drying">After drying</h2>
+<p>A dried spool starts taking up water again as soon as it is back in room air: nylon within hours, PLA within days. Print from a dry box, or seal the spool in a barrier bag with fresh desiccant. A closed dry box keeps a dry spool dry; it does not dry a wet one.</p>
+
+
+<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<div class="cta-row"><a class="cta" href="../#/p3-drying">Open the Drying Guide →</a> <a class="cta ghost" href="../#/print3d">How long does it stay dry? →</a></div>
+
+<h2 id="references">References</h2>
+<ul class="refs">
+<li>Drying settings from the manufacturers' technical data sheets (Bambu Lab, Polymaker, Prusament, colorFabb, UltiMaker, eSUN).</li>
+<li>Prusa Knowledge Base, “Drying filament”.</li>
+</ul>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#temperature-stay-below-the-softening-point">Temperature: stay below the softening point</a></li><li><a href="#time-water-has-to-travel">Time: water has to travel</a></li><li><a href="#check-that-it-worked">Check that it worked</a></li><li><a href="#after-drying">After drying</a></li><li><a href="#references">References</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/p3-drying">Open the Drying Guide →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
+<div class="cards">
+<a class="card g-card" href="3d-printing-filament-moisture.html" data-cat="3D printing"><div class="g-art"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="170" fill="#f0f9ff"/><circle cx="150" cy="88" r="56" fill="#bfdbfe"/><circle cx="150" cy="88" r="28" fill="none" stroke="#93c5fd" stroke-width="2"/><circle cx="150" cy="88" r="36" fill="none" stroke="#93c5fd" stroke-width="2"/><circle cx="150" cy="88" r="44" fill="none" stroke="#93c5fd" stroke-width="2"/><circle cx="150" cy="88" r="52" fill="none" stroke="#93c5fd" stroke-width="2"/><circle cx="150" cy="88" r="20" fill="#1e3a8a"/><circle cx="150" cy="88" r="7" fill="#eff6ff"/><path d="M206 88 C230 88 238 110 262 112" stroke="#60a5fa" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="40" r="6" fill="#0ea5e9"/><circle cx="60" cy="76" r="6" fill="#0ea5e9"/><circle cx="84" cy="120" r="6" fill="#0ea5e9"/><circle cx="236" cy="46" r="6" fill="#0ea5e9"/><circle cx="250" cy="70" r="6" fill="#0ea5e9"/><circle cx="228" cy="140" r="6" fill="#0ea5e9"/></svg></div><div class="g-card-body"><span class="g-tag">3D printing</span><h2>Why 3D printing filament absorbs water, and how much</h2><p>How much water PLA, PETG, ABS, TPU, nylon and PC filaments take up, why the numbers on different brands' data sheets cannot be compared, and what wet filament does to a print.</p><span class="g-more">3 min read <b>→</b></span></div></a>
+<a class="card g-card" href="desiccant-for-filament-storage.html" data-cat="3D printing"><div class="g-art"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="170" fill="#ecfeff"/><rect x="62" y="40" width="90" height="100" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/><circle cx="84" cy="76" r="6" fill="#38bdf8"/><circle cx="106" cy="72" r="6" fill="#38bdf8"/><circle cx="128" cy="80" r="6" fill="#38bdf8"/><circle cx="92" cy="100" r="6" fill="#38bdf8"/><circle cx="116" cy="96" r="6" fill="#38bdf8"/><circle cx="134" cy="106" r="6" fill="#38bdf8"/><circle cx="86" cy="124" r="6" fill="#38bdf8"/><circle cx="110" cy="122" r="6" fill="#38bdf8"/><circle cx="132" cy="128" r="6" fill="#38bdf8"/><text x="107" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b" font-family="sans-serif">SILICA GEL</text><circle cx="226" cy="88" r="44" fill="#fff" stroke="#0f172a" stroke-width="3"/><path d="M196 104 A34 34 0 1 1 256 104" stroke="#e2e8f0" stroke-width="8" fill="none"/><path d="M196 104 A34 34 0 0 1 204 64" stroke="#22c55e" stroke-width="8" fill="none"/><text x="226" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="sans-serif">18%</text></svg></div><div class="g-card-body"><span class="g-tag">3D printing</span><h2>How much desiccant does a filament box or bag need?</h2><p>How to size silica gel or molecular sieve for filament storage: water entering per day, useful capacity at 20 or 30 % RH, how long a sachet lasts and when to regenerate it, with worked numbers.</p><span class="g-more">2 min read <b>→</b></span></div></a>
+<a class="card g-card" href="filament-storage-bags-wvtr.html" data-cat="3D printing"><div class="g-art"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="170" fill="#f8fafc"/><path d="M40 44h70v100H40z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/><path d="M125 44h70v100h-70z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/><path d="M210 44h70v100h-70z" fill="#f8fafc" stroke="#475569" stroke-width="4"/><path d="M210 52h70" stroke="#475569" stroke-width="3"/><circle cx="30" cy="70" r="5" fill="#0ea5e9"/><circle cx="60" cy="90" r="5" fill="#0ea5e9"/><circle cx="80" cy="112" r="5" fill="#0ea5e9"/><circle cx="92" cy="76" r="5" fill="#0ea5e9"/><circle cx="118" cy="96" r="5" fill="#0ea5e9"/><circle cx="150" cy="110" r="5" fill="#0ea5e9"/><circle cx="204" cy="80" r="5" fill="#0ea5e9"/><text x="75" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">PE</text><text x="160" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">mylar</text><text x="245" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">foil</text></svg></div><div class="g-card-body"><span class="g-tag">3D printing</span><h2>Filament storage bags compared: vacuum, mylar and foil</h2><p>Which bags actually keep 3D printing filament dry: water vapour rates of PE, PA/PE vacuum, metallised (mylar) and aluminium foil bags, why the vacuum valve matters, and how to measure your own bag at home.</p><span class="g-more">2 min read <b>→</b></span></div></a>
+</div></section>
+<footer class="g-foot">
+  <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
+  <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
+</footer>
+<script src="guides.js?v=5d1432d0" defer></script>
+</body>
+</html>

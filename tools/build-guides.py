@@ -95,8 +95,10 @@ CATS = {  # slug -> category shown on cards and in the hero
     'convert-wvtr-otr-between-test-standards.html': 'Testing', 'arrhenius-barrier-temperature.html': 'Temperature & humidity',
     'evoh-humidity-barrier.html': 'Temperature & humidity', 'metallised-and-oxide-coated-films.html': 'Materials',
     'barrier-films-perovskite-solar-cells.html': 'Materials', 'pharmaceutical-blister-mvtr.html': 'Applications',
-    'shelf-life-from-barrier.html': 'Applications', 'ppwr-labelling.html': 'Regulation'}
-CAT_ORDER = ['Fundamentals', 'Testing', 'Temperature & humidity', 'Materials', 'Applications', 'Regulation']
+    'shelf-life-from-barrier.html': 'Applications', 'ppwr-labelling.html': 'Regulation',
+    '3d-printing-filament-moisture.html': '3D printing', 'drying-3d-printing-filament.html': '3D printing',
+    'desiccant-for-filament-storage.html': '3D printing', 'filament-storage-bags-wvtr.html': '3D printing'}
+CAT_ORDER = ['Fundamentals', 'Testing', 'Temperature & humidity', 'Materials', 'Applications', 'Regulation', '3D printing']
 
 def words(h): return len(re.sub(r'<[^>]+>', ' ', h).split())
 def minutes(p): return max(2, round(words(p['body']) / 220))

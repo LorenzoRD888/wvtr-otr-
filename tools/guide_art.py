@@ -114,6 +114,39 @@ ART = {
         + ''.join(f'<path d="M78 {60 + i * 14} H146" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>'
                   f'<path d="M174 {60 + i * 14} H242" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' for i in range(5))
         + '<text x="112" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="' + B3 + '" font-family="sans-serif">WVTR</text>', '#eff6ff'),
+    # spool soaking up water
+    '3d-printing-filament-moisture.html': _svg(
+        '<circle cx="150" cy="88" r="56" fill="#bfdbfe"/>'
+        + ''.join(f'<circle cx="150" cy="88" r="{r}" fill="none" stroke="#93c5fd" stroke-width="2"/>' for r in (28, 36, 44, 52))
+        + '<circle cx="150" cy="88" r="20" fill="#1e3a8a"/><circle cx="150" cy="88" r="7" fill="#eff6ff"/>'
+          '<path d="M206 88 C230 88 238 110 262 112" stroke="#60a5fa" stroke-width="5" fill="none" stroke-linecap="round"/>'
+        + dots([(70, 40), (60, 76), (84, 120), (236, 46), (250, 70), (228, 140)], WATER, 6), '#f0f9ff'),
+    # filament dryer
+    'drying-3d-printing-filament.html': _svg(
+        '<rect x="70" y="36" width="180" height="110" rx="16" fill="#fff" stroke="#f97316" stroke-width="3"/>'
+        '<circle cx="140" cy="92" r="36" fill="#fed7aa"/><circle cx="140" cy="92" r="14" fill="#9a3412"/>'
+        '<rect x="196" y="58" width="40" height="22" rx="5" fill="#0f172a"/>'
+        '<text x="216" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#fb923c" font-family="monospace">55°</text>'
+        + ''.join(f'<path d="M{x} 30 c-6 -8 6 -12 0 -20" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"/>' for x in (110, 140, 170))
+        + dots([(100, 20), (182, 16)], WATER, 4), '#fff7ed'),
+    # desiccant sachet + hygrometer
+    'desiccant-for-filament-storage.html': _svg(
+        '<rect x="62" y="40" width="90" height="100" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>'
+        + dots([(84, 76), (106, 72), (128, 80), (92, 100), (116, 96), (134, 106), (86, 124), (110, 122), (132, 128)], '#38bdf8', 6)
+        + '<text x="107" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b" font-family="sans-serif">SILICA GEL</text>'
+          '<circle cx="226" cy="88" r="44" fill="#fff" stroke="#0f172a" stroke-width="3"/>'
+          '<path d="M196 104 A34 34 0 1 1 256 104" stroke="#e2e8f0" stroke-width="8" fill="none"/>'
+          '<path d="M196 104 A34 34 0 0 1 204 64" stroke="#22c55e" stroke-width="8" fill="none"/>'
+          '<text x="226" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="sans-serif">18%</text>', '#ecfeff'),
+    # three bags side by side
+    'filament-storage-bags-wvtr.html': _svg(
+        '<path d="M40 44h70v100H40z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>'
+        '<path d="M125 44h70v100h-70z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>'
+        '<path d="M210 44h70v100h-70z" fill="#f8fafc" stroke="#475569" stroke-width="4"/><path d="M210 52h70" stroke="#475569" stroke-width="3"/>'
+        + dots([(30, 70), (60, 90), (80, 112), (92, 76), (118, 96), (150, 110), (204, 80)], WATER, 5)
+        + '<text x="75" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">PE</text>'
+          '<text x="160" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">mylar</text>'
+          '<text x="245" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">foil</text>', '#f8fafc'),
 }
 
 

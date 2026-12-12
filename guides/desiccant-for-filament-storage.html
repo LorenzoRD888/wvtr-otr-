@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much desiccant does a filament box or bag need? — WVTR/OTR Calculator</title>
+<meta name="description" content="How to size silica gel or molecular sieve for filament storage: water entering per day, useful capacity at 20 or 30 % RH, how long a sachet lasts and when to regenerate it, with worked numbers.">
+<meta name="author" content="Lorenzo Venturelli">
+<link rel="canonical" href="https://wvtr-otr-calculator.com/guides/desiccant-for-filament-storage.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WVTR/OTR Calculator">
+<meta property="og:title" content="How much desiccant does a filament box or bag need?">
+<meta property="og:description" content="How to size silica gel or molecular sieve for filament storage: water entering per day, useful capacity at 20 or 30 % RH, how long a sachet lasts and when to regenerate it, with worked numbers.">
+<meta property="og:url" content="https://wvtr-otr-calculator.com/guides/desiccant-for-filament-storage.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="guides.css?v=5d1432d0">
+<script src="../js/analytics.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8643763701588437" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"How much desiccant does a filament box or bag need?","description":"How to size silica gel or molecular sieve for filament storage: water entering per day, useful capacity at 20 or 30 % RH, how long a sachet lasts and when to regenerate it, with worked numbers.",
+ "author":{"@type":"Person","name":"Lorenzo Venturelli","url":"https://wvtr-otr-calculator.com/about.html"},
+ "publisher":{"@type":"Organization","name":"WVTR/OTR Calculator","url":"https://wvtr-otr-calculator.com/"},
+ "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/desiccant-for-filament-storage.html"}
+</script>
+</head>
+<body class="g-body">
+<link rel="stylesheet" href="../css/site-header.css">
+<header class="app-hdr">
+  <div class="hdr-top">
+    <a class="brand" href="../" aria-label="WVTR/OTR Calculator home">
+      <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></span>
+      <span><span class="brand-name">WVTR/OTR Calculator</span><span class="brand-sub">Barrier · shelf life · PPWR</span></span>
+    </a>
+    <div class="mode-switch">
+      <span class="mode-switch-label" id="hdr-mode-label">Permeability type</span>
+      <div class="mode-toggle" role="group" aria-labelledby="hdr-mode-label">
+        <button type="button" data-mode="wvtr" aria-pressed="true" title="Water Vapour Transmission Rate (g/m²·day)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>WVTR</button>
+        <button type="button" data-mode="otr" aria-pressed="false" title="Oxygen Transmission Rate (cc/m²·day)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/></svg>OTR</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
+</header>
+<script src="../js/site-header.js" defer></script>
+<header class="g-hero"><div class="g-wrap g-hero-grid"><div><a class="g-back" href="./">← All guides</a><span class="g-tag">3D printing</span><h1>How much desiccant does a filament box or bag need?</h1><p class="lead">A desiccant sachet does not keep a box dry forever: it fills up with the water that leaks in. How long it lasts is a simple division — what the desiccant can still hold, divided by the water that gets in each day.</p><p class="meta">By Lorenzo Venturelli · Updated 12 December 2026 · 6 min read</p></div><div class="g-hero-art"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="170" fill="#ecfeff"/><rect x="62" y="40" width="90" height="100" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/><circle cx="84" cy="76" r="6" fill="#38bdf8"/><circle cx="106" cy="72" r="6" fill="#38bdf8"/><circle cx="128" cy="80" r="6" fill="#38bdf8"/><circle cx="92" cy="100" r="6" fill="#38bdf8"/><circle cx="116" cy="96" r="6" fill="#38bdf8"/><circle cx="134" cy="106" r="6" fill="#38bdf8"/><circle cx="86" cy="124" r="6" fill="#38bdf8"/><circle cx="110" cy="122" r="6" fill="#38bdf8"/><circle cx="132" cy="128" r="6" fill="#38bdf8"/><text x="107" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b" font-family="sans-serif">SILICA GEL</text><circle cx="226" cy="88" r="44" fill="#fff" stroke="#0f172a" stroke-width="3"/><path d="M196 104 A34 34 0 1 1 256 104" stroke="#e2e8f0" stroke-width="8" fill="none"/><path d="M196 104 A34 34 0 0 1 204 64" stroke="#22c55e" stroke-width="8" fill="none"/><text x="226" y="96" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="sans-serif">18%</text></svg></div></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
+<div class="formula">days below target = desiccant mass × capacity at target RH / water entering per day</div>
+
+<h2 id="step-1-how-much-water-gets-in">Step 1: how much water gets in</h2>
+<p>Water enters a closed container in three ways:</p>
+<ul>
+<li><strong>Through the walls.</strong> Every plastic lets some water vapour through. A bag's data sheet gives it as WVTR, usually at 38 °C and 90 % RH; at room conditions the same bag lets in roughly a tenth of that.</li>
+<li><strong>Through leaks.</strong> Zips, vacuum valves and lid gaskets. On boxes and reclosable bags this is often the biggest route.</li>
+<li><strong>Each time you open it.</strong> Room air at 23 °C and 50 % RH carries about 10 g of water per cubic metre, so opening a 20-litre dry box adds about 0.2 g.</li>
+</ul>
+<p>Typical totals: a sealed foil bag lets in thousandths of a gram per day, a vacuum bag around 0.1 g, a dry box with feed fittings 0.1–0.4 g.</p>
+
+
+<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<h2 id="step-2-what-the-desiccant-can-hold">Step 2: what the desiccant can hold</h2>
+<p>A desiccant has no single capacity: how much it holds depends on how dry it has to keep the air.</p>
+<table>
+<thead><tr><th>Desiccant</th><th>At 10 % RH</th><th>At 20 % RH</th><th>At 30 % RH</th></tr></thead>
+<tbody>
+<tr><td>Silica gel (regular density)</td><td>about 5 %</td><td>about 11 %</td><td>about 16 %</td></tr>
+<tr><td>Molecular sieve (4A / 13X)</td><td>about 19 %</td><td>about 20 %</td><td>about 21 %</td></tr>
+</tbody>
+</table>
+<p>Values are percent of the desiccant's own weight, typical for 25 °C; check your product's sheet. Silica gel is fine for PLA and PETG (target 30 % RH). For nylon, TPU, PC and PVA (target 20 % RH or less), molecular sieve holds twice as much at the humidity that matters.</p>
+
+<h2 id="worked-example">Worked example</h2>
+<div class="example"><strong>Nylon in a vacuum bag.</strong> About 0.12 g of water per day gets in. With 50 g of silica gel and a 20 % RH target, the useful capacity is 50 × 11 % = 5.5 g, which lasts 5.5 / 0.12 ≈ 45 days. Molecular sieve in the same bag: 50 × 20 % = 10 g, about 3 months. For 6 months with silica gel you would need 0.12 × 182 / 0.11 ≈ 200 g — or a foil bag, where the same 50 g lasts years.</div>
+
+<h2 id="regenerating">Regenerating</h2>
+<ul>
+<li><strong>Silica gel:</strong> about 120 °C for 2–3 hours. Indicator types (orange to green) should not be heated beyond what the maker states.</li>
+<li><strong>Molecular sieve:</strong> needs 200–300 °C; a kitchen oven at its maximum only regenerates it partly.</li>
+<li><strong>Calcium chloride</strong> tubs absorb a lot but turn into a corrosive liquid when full: never use them in an AMS or near electronics.</li>
+</ul>
+<p>A cheap hygrometer inside the box is the best check: when it reads your target humidity, regenerate.</p>
+
+
+<aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<div class="cta-row"><a class="cta" href="../#/print3d">Calculate your own box or bag →</a></div>
+
+<h2 id="references">References</h2>
+<ul class="refs">
+<li>Typical sorption isotherms of regular-density silica gel and 4A/13X molecular sieve at 25 °C (manufacturers' data).</li>
+<li>Bambu Lab Wiki, desiccant status in the AMS; Prusa Knowledge Base, “Drying filament”.</li>
+</ul>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#step-1-how-much-water-gets-in">Step 1: how much water gets in</a></li><li><a href="#step-2-what-the-desiccant-can-hold">Step 2: what the desiccant can hold</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#regenerating">Regenerating</a></li><li><a href="#references">References</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/print3d">Calculate your own box or bag →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
+<div class="cards">
+<a class="card g-card" href="3d-printing-filament-moisture.html" data-cat="3D printing"><div class="g-art"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="170" fill="#f0f9ff"/><circle cx="150" cy="88" r="56" fill="#bfdbfe"/><circle cx="150" cy="88" r="28" fill="none" stroke="#93c5fd" stroke-width="2"/><circle cx="150" cy="88" r="36" fill="none" stroke="#93c5fd" stroke-width="2"/><circle cx="150" cy="88" r="44" fill="none" stroke="#93c5fd" stroke-width="2"/><circle cx="150" cy="88" r="52" fill="none" stroke="#93c5fd" stroke-width="2"/><circle cx="150" cy="88" r="20" fill="#1e3a8a"/><circle cx="150" cy="88" r="7" fill="#eff6ff"/><path d="M206 88 C230 88 238 110 262 112" stroke="#60a5fa" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="40" r="6" fill="#0ea5e9"/><circle cx="60" cy="76" r="6" fill="#0ea5e9"/><circle cx="84" cy="120" r="6" fill="#0ea5e9"/><circle cx="236" cy="46" r="6" fill="#0ea5e9"/><circle cx="250" cy="70" r="6" fill="#0ea5e9"/><circle cx="228" cy="140" r="6" fill="#0ea5e9"/></svg></div><div class="g-card-body"><span class="g-tag">3D printing</span><h2>Why 3D printing filament absorbs water, and how much</h2><p>How much water PLA, PETG, ABS, TPU, nylon and PC filaments take up, why the numbers on different brands' data sheets cannot be compared, and what wet filament does to a print.</p><span class="g-more">3 min read <b>→</b></span></div></a>
+<a class="card g-card" href="drying-3d-printing-filament.html" data-cat="3D printing"><div class="g-art"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="170" fill="#fff7ed"/><rect x="70" y="36" width="180" height="110" rx="16" fill="#fff" stroke="#f97316" stroke-width="3"/><circle cx="140" cy="92" r="36" fill="#fed7aa"/><circle cx="140" cy="92" r="14" fill="#9a3412"/><rect x="196" y="58" width="40" height="22" rx="5" fill="#0f172a"/><text x="216" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#fb923c" font-family="monospace">55°</text><path d="M110 30 c-6 -8 6 -12 0 -20" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M140 30 c-6 -8 6 -12 0 -20" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M170 30 c-6 -8 6 -12 0 -20" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="100" cy="20" r="4" fill="#0ea5e9"/><circle cx="182" cy="16" r="4" fill="#0ea5e9"/></svg></div><div class="g-card-body"><span class="g-tag">3D printing</span><h2>Drying 3D printing filament: temperatures, times and checks</h2><p>How to dry PLA, PETG, ABS, ASA, TPU, nylon and PC filament without fusing the spool: temperature and time by material, why the glass transition is the limit, and how to check the result with a kitchen scale.</p><span class="g-more">2 min read <b>→</b></span></div></a>
+<a class="card g-card" href="filament-storage-bags-wvtr.html" data-cat="3D printing"><div class="g-art"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="170" fill="#f8fafc"/><path d="M40 44h70v100H40z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/><path d="M125 44h70v100h-70z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/><path d="M210 44h70v100h-70z" fill="#f8fafc" stroke="#475569" stroke-width="4"/><path d="M210 52h70" stroke="#475569" stroke-width="3"/><circle cx="30" cy="70" r="5" fill="#0ea5e9"/><circle cx="60" cy="90" r="5" fill="#0ea5e9"/><circle cx="80" cy="112" r="5" fill="#0ea5e9"/><circle cx="92" cy="76" r="5" fill="#0ea5e9"/><circle cx="118" cy="96" r="5" fill="#0ea5e9"/><circle cx="150" cy="110" r="5" fill="#0ea5e9"/><circle cx="204" cy="80" r="5" fill="#0ea5e9"/><text x="75" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">PE</text><text x="160" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">mylar</text><text x="245" y="160" text-anchor="middle" font-size="11" fill="#64748b" font-family="sans-serif">foil</text></svg></div><div class="g-card-body"><span class="g-tag">3D printing</span><h2>Filament storage bags compared: vacuum, mylar and foil</h2><p>Which bags actually keep 3D printing filament dry: water vapour rates of PE, PA/PE vacuum, metallised (mylar) and aluminium foil bags, why the vacuum valve matters, and how to measure your own bag at home.</p><span class="g-more">2 min read <b>→</b></span></div></a>
+</div></section>
+<footer class="g-foot">
+  <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
+  <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
+</footer>
+<script src="guides.js?v=5d1432d0" defer></script>
+</body>
+</html>

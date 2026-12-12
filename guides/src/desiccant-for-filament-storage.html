@@ -1,0 +1,45 @@
+<!-- title: How much desiccant does a filament box or bag need? | desc: How to size silica gel or molecular sieve for filament storage: water entering per day, useful capacity at 20 or 30 % RH, how long a sachet lasts and when to regenerate it, with worked numbers. | order: 15 -->
+<h1>How much desiccant does a filament box or bag need?</h1>
+<p class="meta">By Lorenzo Venturelli · Updated 12 December 2026 · 6 min read</p>
+<p class="lead">A desiccant sachet does not keep a box dry forever: it fills up with the water that leaks in. How long it lasts is a simple division — what the desiccant can still hold, divided by the water that gets in each day.</p>
+
+<div class="formula">days below target = desiccant mass × capacity at target RH / water entering per day</div>
+
+<h2>Step 1: how much water gets in</h2>
+<p>Water enters a closed container in three ways:</p>
+<ul>
+<li><strong>Through the walls.</strong> Every plastic lets some water vapour through. A bag's data sheet gives it as WVTR, usually at 38 °C and 90 % RH; at room conditions the same bag lets in roughly a tenth of that.</li>
+<li><strong>Through leaks.</strong> Zips, vacuum valves and lid gaskets. On boxes and reclosable bags this is often the biggest route.</li>
+<li><strong>Each time you open it.</strong> Room air at 23 °C and 50 % RH carries about 10 g of water per cubic metre, so opening a 20-litre dry box adds about 0.2 g.</li>
+</ul>
+<p>Typical totals: a sealed foil bag lets in thousandths of a gram per day, a vacuum bag around 0.1 g, a dry box with feed fittings 0.1–0.4 g.</p>
+
+<h2>Step 2: what the desiccant can hold</h2>
+<p>A desiccant has no single capacity: how much it holds depends on how dry it has to keep the air.</p>
+<table>
+<thead><tr><th>Desiccant</th><th>At 10 % RH</th><th>At 20 % RH</th><th>At 30 % RH</th></tr></thead>
+<tbody>
+<tr><td>Silica gel (regular density)</td><td>about 5 %</td><td>about 11 %</td><td>about 16 %</td></tr>
+<tr><td>Molecular sieve (4A / 13X)</td><td>about 19 %</td><td>about 20 %</td><td>about 21 %</td></tr>
+</tbody>
+</table>
+<p>Values are percent of the desiccant's own weight, typical for 25 °C; check your product's sheet. Silica gel is fine for PLA and PETG (target 30 % RH). For nylon, TPU, PC and PVA (target 20 % RH or less), molecular sieve holds twice as much at the humidity that matters.</p>
+
+<h2>Worked example</h2>
+<div class="example"><strong>Nylon in a vacuum bag.</strong> About 0.12 g of water per day gets in. With 50 g of silica gel and a 20 % RH target, the useful capacity is 50 × 11 % = 5.5 g, which lasts 5.5 / 0.12 ≈ 45 days. Molecular sieve in the same bag: 50 × 20 % = 10 g, about 3 months. For 6 months with silica gel you would need 0.12 × 182 / 0.11 ≈ 200 g — or a foil bag, where the same 50 g lasts years.</div>
+
+<h2>Regenerating</h2>
+<ul>
+<li><strong>Silica gel:</strong> about 120 °C for 2–3 hours. Indicator types (orange to green) should not be heated beyond what the maker states.</li>
+<li><strong>Molecular sieve:</strong> needs 200–300 °C; a kitchen oven at its maximum only regenerates it partly.</li>
+<li><strong>Calcium chloride</strong> tubs absorb a lot but turn into a corrosive liquid when full: never use them in an AMS or near electronics.</li>
+</ul>
+<p>A cheap hygrometer inside the box is the best check: when it reads your target humidity, regenerate.</p>
+
+<div class="cta-row"><a class="cta" href="../#/print3d">Calculate your own box or bag →</a></div>
+
+<h2>References</h2>
+<ul class="refs">
+<li>Typical sorption isotherms of regular-density silica gel and 4A/13X molecular sieve at 25 °C (manufacturers' data).</li>
+<li>Bambu Lab Wiki, desiccant status in the AMS; Prusa Knowledge Base, “Drying filament”.</li>
+</ul>

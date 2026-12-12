@@ -839,7 +839,7 @@
         '<h3>Time</h3><p>Water has to travel out of the whole 1.75 mm strand and out of the inner turns of the spool, which see little of the warm air. That is why the times are counted in hours, and why a full spool needs longer than a few loose metres.</p>' +
         '<h3>Check that it worked</h3><p>Weigh the spool before and after drying on a kitchen scale. The weight lost is the water that came out: a 1 kg nylon spool that loses 15 g held about 1.5 % water.</p>' +
         '<div class="callout warning">After drying, store the spool sealed with fresh desiccant. The <a href="#/print3d">Filament Storage</a> tool tells you how long it stays dry.</div>' +
-        '<div class="mc-refs">Drying settings from the manufacturers\u2019 data sheets in Database \u203a 3D Filaments (Bambu Lab, Polymaker, Prusament, colorFabb, UltiMaker, eSUN) and the Prusa Knowledge Base, \u201cDrying filament\u201d.</div>') +
+        '<div class="mc-refs">Drying settings from the manufacturers\u2019 data sheets in Database \u203a 3D Filaments (Bambu Lab, Polymaker, Prusament, colorFabb, UltiMaker, eSUN) and the Prusa Knowledge Base, \u201cDrying filament\u201d. Guide: <a href="guides/drying-3d-printing-filament.html">drying 3D printing filament</a>.</div>') +
     '</div>';
   }
   window.renderP3Drying = function () { stopAnims(); return loadingHTML('dr-root'); };
