@@ -239,118 +239,179 @@
   var HINT = 'font-size:0.7rem;color:var(--text-light);display:block;margin-top:3px';
 
   // ── 3D Printing › Filament Storage ───────────────────────────────
-  var EA = 35;            // kJ/mol, activation energy of permeability through a polyolefin-type wall
-  var st = { fil: 'Bambu Lab|PA6-CF', mass: 1, w: 35, h: 40, bag: 'pape', wv: 3, tt: 38, trh: 90, rt: 23, rrh: 50, des: 50, cap: 8 };
-  var PAPE = { label: 'PA/PE vacuum bag, about 80 µm (typical estimate)', wv: 3, tt: 38, trh: 90 };
-  function psat(T) { return 0.61094 * Math.exp(17.625 * T / (T + 243.04)); } // kPa, Magnus
-  function factor() {
-    var dp = (st.rrh / 100 * psat(st.rt)) / (st.trh / 100 * psat(st.tt));
-    var arr = Math.exp(-EA * 1000 / 8.314 * (1 / (st.rt + 273.15) - 1 / (st.tt + 273.15)));
-    return { dp: dp, arr: arr, f: dp * arr };
+  // Water entering a closed container = wall permeation + leaks + openings.
+  // The desiccant keeps the air below the target RH while its loading is
+  // below its capacity at that RH; the time below target is the answer the
+  // user needs (when to regenerate), and the inverse gives grams for a goal.
+  var EA = 35;   // kJ/mol, permeability of polyolefin-type walls
+  var R_GAS = 8.314;
+  // Typical equilibrium capacity (g water / 100 g desiccant) at 25 °C vs RH (%).
+  var DESICCANTS = {
+    silica: { label: 'Silica gel (regular density)', iso: [[0, 0], [10, 5.5], [20, 11], [30, 16], [40, 21], [60, 30], [80, 35], [100, 38]],
+      regen: '120 °C for 2–3 h (orange indicator types: no hotter than the maker says)', note: '' },
+    sieve: { label: 'Molecular sieve (4A / 13X)', iso: [[0, 0], [2, 12], [5, 17], [10, 19], [20, 20], [40, 21], [60, 22], [100, 23]],
+      regen: 'about 200–300 °C: a kitchen oven at its highest setting regenerates it only partly', note: 'Holds water strongly even at very low humidity: the best choice for nylon and other hygroscopic filaments.' },
+    custom: { label: 'Other: enter the capacity', iso: null, regen: 'see the product sheet', note: '' }
+  };
+  var CONTAINERS = {
+    foilseal: { label: 'Foil barrier bag, heat-sealed', kind: 'bag', wv: 0.00775, tt: 40, trh: 90, leak: 0, air: 0.3, src: 'WVTR from the SCS 817I data sheet; no leak once heat-sealed.' },
+    foilzip:  { label: 'Foil bag with zip closure', kind: 'bag', wv: 0.01, tt: 38, trh: 90, leak: 0.01, air: 0.3, src: 'Estimate: foil wall plus a small leak at the zip. Measure yours with the test below.' },
+    vac:      { label: 'PA/PE vacuum bag with valve', kind: 'bag', wv: 3, tt: 38, trh: 90, leak: 0.05, air: 0.3, src: 'Estimate: about 80 µm PA/PE wall plus valve and zip leaks. Forum users report these bags rising above 20 % RH within about three months.' },
+    box:      { label: 'Airtight plastic box with gasket, about 4 L', kind: 'box', vol: 4, wall: 0.13, leak: 0.03, air: 3, src: 'Estimate: 1.5 mm polypropylene wall plus gasket leakage, which usually dominates.' },
+    drybox:   { label: 'Dry box for 2–4 spools, about 20 L', kind: 'box', vol: 20, wall: 0.13, leak: 0.08, air: 16, src: 'Estimate: polypropylene box with gasket and PTFE feed fittings; leaks at the fittings dominate.' },
+    custom:   { label: 'Custom bag: enter its WVTR', kind: 'bag', wv: 3, tt: 38, trh: 90, leak: 0, air: 0.3, src: 'Your values.' },
+    measured: { label: 'Measured with the home test below', kind: 'measured', rate: 0.1, air: 0.3, src: 'Your measurement: water gained by the desiccant per day, at your room conditions.' }
+  };
+  var st = { fil: 'Bambu Lab|PA6-CF', mass: 1, cont: 'vac', w: 35, h: 40, wv: 3, tt: 38, trh: 90, leak: 0.05, vol: 4, rate: 0.1, air: 0.3,
+    rt: 23, rrh: 50, open: 4, des: 50, dtype: 'silica', cap: 11, used: 0, target: 20, goal: 6, wet: false,
+    test: { m0: 50, m1: 52, days: 14 } };
+  function psat(T) { return 0.61094 * Math.exp(17.625 * T / (T + 243.04)); } // kPa
+  function absHum(T, rh) { return 1000 * psat(T) * rh / 100 * 18.015 / (R_GAS * (T + 273.15)); } // g/m³
+  function interp(tab, x, inv) {
+    var a = inv ? 1 : 0, b = inv ? 0 : 1;
+    if (x <= tab[0][a]) return tab[0][b];
+    for (var i = 1; i < tab.length; i++) if (x <= tab[i][a]) { var p = tab[i - 1], q = tab[i]; return p[b] + (q[b] - p[b]) * (x - p[a]) / (q[a] - p[a]); }
+    return tab[tab.length - 1][b];
+  }
+  function capAt(rh) { var d = DESICCANTS[st.dtype]; return d.iso ? interp(d.iso, rh) : st.cap * Math.min(1, rh / Math.max(st.target, 1)); }
+  function rhFromLoading(pct) { var d = DESICCANTS[st.dtype]; if (d.iso) return interp(d.iso, pct, true); return Math.min(100, st.target * pct / Math.max(st.cap, 1e-9)); }
+  function tempFactor(tt, trh, insideRH) {
+    var dp = (st.rrh - insideRH) / 100 * psat(st.rt) / (trh / 100 * psat(tt));
+    var arr = Math.exp(-EA * 1000 / R_GAS * (1 / (st.rt + 273.15) - 1 / (tt + 273.15)));
+    return { dp: Math.max(0, dp), arr: arr, f: Math.max(0, dp) * arr };
+  }
+  function areaOf(c) { return c.kind === 'box' ? 6 * Math.pow(st.vol / 1000, 2 / 3) : 2 * st.w * st.h / 1e4; }
+  // daily ingress (g/day) with the inside at insideRH
+  function ingress(insideRH) {
+    // leaks and the measured rate are entered for a dry inside (fresh desiccant, about 5 % RH)
+    var c = CONTAINERS[st.cont], wall = 0, k = null, drive = Math.max(0, st.rrh - insideRH) / Math.max(st.rrh - 5, 1);
+    var open = openingWater(insideRH) * st.open / 30.4;
+    if (c.kind === 'measured') return { wall: 0, leak: st.rate * drive, k: null, area: 0, openings: open };
+    if (c.kind === 'box') { k = tempFactor(38, 90, insideRH); wall = c.wall * k.f * areaOf(c); }
+    else { k = tempFactor(st.tt, st.trh, insideRH); wall = st.wv * k.f * areaOf(c); }
+    return { wall: wall, leak: st.leak * drive, k: k, area: areaOf(c), openings: open };
+  }
+  function openingWater(insideRH) { return Math.max(0, absHum(st.rt, st.rrh) - absHum(st.rt, insideRH)) * st.air / 1000; } // g per opening
+  function simulate(days) {
+    // desiccant loading in % of its dry mass, stepped over the horizon
+    var stepN = 400, dt = days / stepN, mass = Math.max(st.des, 1e-6), pts = [], tTarget = null;
+    var f = filament(), wet = st.wet && isFinite(f.water) ? f.water : 0;
+    var load = st.used / 100 * capAt(st.target) + wet / mass * 100;   // a wet spool hands its water to the desiccant (worst case: all of it)
+    for (var i = 0; i <= stepN; i++) {
+      var t = i * dt, rh = Math.min(st.rrh, rhFromLoading(load));
+      pts.push([t, rh]);
+      if (tTarget === null && rh > st.target) tTarget = t;
+      var g = ingress(rh);
+      load += (g.wall + g.leak + g.openings) * dt / mass * 100;
+    }
+    return { pts: pts, tTarget: tTarget };
+  }
+  function filament() {
+    var f = DATA.filaments.filter(function (x) { return x.brand + '|' + x.product === st.fil; })[0];
+    return { f: f, water: f && f.waterAbsorptionPct != null ? st.mass * 1000 * f.waterAbsorptionPct / 100 : NaN };
   }
   function calc() {
-    var f = DATA.filaments.filter(function (x) { return x.brand + '|' + x.product === st.fil; })[0];
-    var water = f && f.waterAbsorptionPct != null ? st.mass * 1000 * f.waterAbsorptionPct / 100 : NaN;
-    var area = 2 * st.w * st.h / 1e4, k = factor(), rate = st.wv * k.f * area, desCap = st.des * st.cap / 100;
-    var tDes = desCap / rate, tFil = water / rate;
-    return { f: f, water: water, area: area, k: k, rate: rate, desCap: desCap, tDes: tDes, tFil: tFil, total: tDes + tFil };
+    var fl = filament(), g0 = ingress(st.target / 2), rate = g0.wall + g0.leak + g0.openings;
+    var capT = capAt(st.target), useful = Math.max(0, st.des * (capT - st.used / 100 * capT) / 100);
+    var wetLoad = st.wet && isFinite(fl.water) ? fl.water : 0;
+    var tTarget = Math.max(0, useful - wetLoad) / rate;
+    var need = capT > 0 ? (rate * st.goal * 30.4 + wetLoad) / (capT / 100) : Infinity;
+    return { f: fl.f, water: fl.water, g: g0, rate: rate, capT: capT, useful: useful, wetLoad: wetLoad, tTarget: tTarget, need: need };
   }
+  function dateIn(days) {
+    if (!isFinite(days) || days > 3650) return null;
+    var d = new Date(Date.now() + days * 864e5);
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function g3(v) { return v < 0.01 ? v.toExponential(1) : v < 1 ? v.toFixed(3) : v.toFixed(1); }
   function results(r) {
-    var noW = !isFinite(r.water);
+    var regen = dateIn(r.tTarget * 0.8);
+    var need = isFinite(r.need) ? Math.ceil(r.need / 5) * 5 : NaN;
     return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">' +
-      kpi('Water the spool can take up', noW ? 'not published' : r.water.toFixed(1) + ' g', noW ? 'pick a filament with a value' : r.f.waterAbsorptionPct + ' % of ' + st.mass + ' kg') +
-      kpi('Water entering per day', (r.rate < 0.01 ? r.rate.toExponential(1) : r.rate.toFixed(3)) + ' g', r.area.toFixed(2) + ' m² of bag wall') +
-      kpi('Desiccant stays effective', fmtDays(r.tDes), r.desCap.toFixed(1) + ' g of water capacity', true) +
-      kpi('Then the filament saturates in', noW ? '—' : fmtDays(r.tFil), 'if the bag stays closed', true) +
+      kpi('Stays below ' + st.target + ' % RH for', r.tTarget < 1 ? 'not at all' : fmtDays(r.tTarget), 'with ' + st.des + ' g of ' + DESICCANTS[st.dtype].label.split(' (')[0].toLowerCase(), true) +
+      (r.tTarget < 1 ? kpi('Regenerate the desiccant by', 'already full', 'more water than the desiccant can hold at ' + st.target + ' % RH', true)
+        : kpi('Regenerate the desiccant by', regen || 'no need in the next 10 years', regen ? 'about 80 % of the time, as a margin' : 'the container is not the limit', true)) +
+      kpi('Desiccant for ' + st.goal + ' months', isFinite(need) ? need + ' g' : '—', 'to stay below ' + st.target + ' % RH without opening it more often') +
+      kpi('Water entering per day', g3(r.rate) + ' g', 'wall ' + g3(r.g.wall) + ' · leaks ' + g3(r.g.leak) + ' · openings ' + g3(r.g.openings)) +
     '</div>';
   }
   function verdict(r) {
-    var d = r.tDes, msg, col;
-    if (d > 730) { msg = 'The bag wall is not the problem: with this bag, storage time is limited by the seal, zipper or valve.'; col = '#166534'; }
-    else if (d > 90) { msg = 'Good for a season of storage. Replace or regenerate the desiccant every ' + fmtDays(d * 0.7) + ' to stay on the safe side.'; col = '#166534'; }
-    else if (d > 21) { msg = 'The desiccant is the weak point: regenerate it every ' + fmtDays(d * 0.7) + ', or use more of it.'; col = '#92400e'; }
-    else { msg = 'This bag lets water in quickly: the desiccant is spent in ' + fmtDays(d) + '. Use a foil barrier bag or a sealed box for this filament.'; col = '#991b1b'; }
+    var d = r.tTarget, msg, col, f = r.f, w = f && f.waterAbsorptionPct;
+    if (st.wet) { msg = 'A closed container does not dry a wet spool: it only moves the water into the desiccant, which then fills up early. Dry the spool first (see Drying Guide).'; col = '#991b1b'; }
+    else if (d > 730) { msg = 'This container is not the limit: check the desiccant once or twice a year.'; col = '#166534'; }
+    else if (d > 90) { msg = 'Good for a season. Put a hygrometer inside and regenerate when it reads ' + st.target + ' % RH.'; col = '#166534'; }
+    else if (d > 21) { msg = 'The desiccant is the weak point: regenerate it every ' + fmtDays(d * 0.8) + ', or use ' + (isFinite(r.need) ? Math.ceil(r.need / 5) * 5 + ' g' : 'more') + ' to reach ' + st.goal + ' months.'; col = '#92400e'; }
+    else { msg = 'Water gets in faster than the desiccant can take it: use a foil bag or a better-sealed box' + (w > 1 ? ', especially for this filament' : '') + '.'; col = '#991b1b'; }
     return '<div style="margin-top:10px;font-size:0.82rem;font-weight:600;color:' + col + '">' + msg + '</div>';
   }
   function explain(r) {
-    return '<p style="font-size:0.75rem;color:var(--text-light);margin:0.6rem 0 0;line-height:1.55">The bag WVTR at test conditions is multiplied by ' + r.k.f.toFixed(3) +
-      ': ' + r.k.dp.toFixed(3) + ' for the lower water-vapour pressure difference and ' + r.k.arr.toFixed(2) + ' for slower diffusion at room temperature (E<sub>a</sub> ' + EA + ' kJ/mol). Leaks at the seal, zipper or valve are not included.</p>';
+    var c = CONTAINERS[st.cont], d = DESICCANTS[st.dtype];
+    return '<p style="font-size:0.75rem;color:var(--text-light);margin:0.6rem 0 0;line-height:1.55">' +
+      'Container: ' + esc(c.src) + ' ' +
+      (r.g.k ? 'Wall rate at room conditions = test value × ' + r.g.k.f.toFixed(3) + ' (vapour-pressure difference × slower diffusion, E<sub>a</sub> ' + EA + ' kJ/mol) × ' + r.g.area.toFixed(2) + ' m². ' : '') +
+      'Each opening replaces ' + st.air + ' L of dry air with room air: ' + g3(openingWater(st.target / 2)) + ' g of water. ' +
+      'Useful desiccant capacity at ' + st.target + ' % RH: ' + r.capT.toFixed(1) + ' % of its weight (' + (d.iso ? 'typical isotherm, check your product' : 'your value') + '). Regeneration: ' + d.regen + '.</p>';
   }
-  function drawBag(cv, r) {
-    var S = setupCanvas(cv, 230), ctx = S.ctx, W = S.w, H = S.h;
-    var foil = st.wv < 0.1;
-    var bx = W * 0.22, by = 26, bw = W * 0.56, bh = H - 60;
-    var horizon = Math.min(r.total * 1.15, 36500); if (!isFinite(horizon) || horizon <= 0) horizon = 365;
-    var nBalls = Math.round(Math.max(1, Math.min(26, 6 + 5 * Math.log10(r.rate * 1000 + 1e-9))));
+  function drawBag(cv, r, sim) {
+    var S = setupCanvas(cv, 230), ctx = S.ctx, W = S.w, H = S.h, c = CONTAINERS[st.cont];
+    var foil = (c.kind === 'bag' && st.wv < 0.1), box = c.kind === 'box';
+    var bx = W * 0.2, by = 26, bw = W * 0.6, bh = H - 62;
+    var horizon = sim.horizon, nBalls = Math.round(Math.max(2, Math.min(26, 8 + 5 * Math.log10(r.rate + 1e-9))));
     loop(cv, function (t) {
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = 'rgba(56,189,248,0.07)'; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#64748b'; ctx.font = '600 11px ' + FONT; ctx.textAlign = 'left';
       ctx.fillText('Room ' + st.rt + ' °C / ' + st.rrh + ' % RH', 10, 16);
-      // ambient water
       for (var i = 0; i < 26; i++) { var x = hash(i) * W, y = 30 + hash(i + 50) * (H - 50); if (x > bx - 8 && x < bx + bw + 8) continue; ball(ctx, x + Math.sin(t * 0.8 + i) * 4, y + Math.cos(t * 0.6 + i) * 4, 3.2, 0.5); }
-      // bag
-      ctx.save(); rrect(ctx, bx, by, bw, bh, 14);
+      ctx.save(); rrect(ctx, bx, by, bw, bh, box ? 8 : 16);
       var g = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
-      if (foil) { g.addColorStop(0, '#e5e7eb'); g.addColorStop(0.5, '#f8fafc'); g.addColorStop(1, '#cbd5e1'); } else { g.addColorStop(0, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(226,232,240,0.85)'); }
-      ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = foil ? 4 : 2.5; ctx.strokeStyle = foil ? '#94a3b8' : '#cbd5e1'; ctx.stroke(); ctx.restore();
-      // spool
-      var cx = bx + bw * 0.42, cy = by + bh * 0.52, R = Math.min(bw, bh) * 0.32;
-      var tDay = (t * horizon / 10) % horizon;
-      var filFrac = isFinite(r.tFil) && tDay > r.tDes ? Math.min(1, (tDay - r.tDes) / r.tFil) : 0;
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fillStyle = filFrac > 0 ? 'rgb(' + Math.round(203 - 120 * filFrac) + ',' + Math.round(213 - 40 * filFrac) + ',' + Math.round(225 + 20 * filFrac) + ')' : '#cbd5e1'; ctx.fill();
+      if (foil) { g.addColorStop(0, '#e5e7eb'); g.addColorStop(0.5, '#f8fafc'); g.addColorStop(1, '#cbd5e1'); }
+      else if (box) { g.addColorStop(0, 'rgba(241,245,249,0.95)'); g.addColorStop(1, 'rgba(226,232,240,0.95)'); }
+      else { g.addColorStop(0, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(226,232,240,0.85)'); }
+      ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = foil ? 4 : box ? 3.5 : 2.5; ctx.strokeStyle = foil ? '#94a3b8' : box ? '#64748b' : '#cbd5e1'; ctx.stroke(); ctx.restore();
+      if (box) { ctx.fillStyle = '#64748b'; ctx.fillRect(bx - 4, by - 6, bw + 8, 8); }
+      var tDay = (t * horizon / 10) % horizon, idx = Math.min(sim.pts.length - 1, Math.round(tDay / horizon * (sim.pts.length - 1))), rh = sim.pts[idx][1];
+      var cx = bx + bw * 0.4, cy = by + bh * 0.52, R = Math.min(bw, bh) * 0.32, over = Math.max(0, Math.min(1, (rh - st.target) / Math.max(st.rrh - st.target, 1)));
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fillStyle = 'rgb(' + Math.round(203 - 120 * over) + ',' + Math.round(213 - 40 * over) + ',' + Math.round(225 + 20 * over) + ')'; ctx.fill();
       for (var k = 1; k <= 5; k++) { ctx.beginPath(); ctx.arc(cx, cy, R * (0.35 + k * 0.12), 0, 7); ctx.strokeStyle = 'rgba(100,116,139,0.35)'; ctx.lineWidth = 1; ctx.stroke(); }
       ctx.beginPath(); ctx.arc(cx, cy, R * 0.3, 0, 7); ctx.fillStyle = '#475569'; ctx.fill();
-      // desiccant sachet
-      var sx = bx + bw * 0.76, sy = by + bh * 0.3, sw = bw * 0.14, sh = bh * 0.45;
-      var desFrac = Math.min(1, tDay / r.tDes);
+      var sx = bx + bw * 0.74, sy = by + bh * 0.28, sw = bw * 0.14, sh = bh * 0.46, frac = Math.min(1, rh / Math.max(st.target, 1));
       rrect(ctx, sx, sy, sw, sh, 5); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.save(); rrect(ctx, sx, sy, sw, sh, 5); ctx.clip(); ctx.fillStyle = desFrac >= 1 ? '#f87171' : '#38bdf8'; ctx.fillRect(sx, sy + sh * (1 - desFrac), sw, sh * desFrac); ctx.restore();
+      ctx.save(); rrect(ctx, sx, sy, sw, sh, 5); ctx.clip(); ctx.fillStyle = rh > st.target ? '#f87171' : '#38bdf8'; ctx.fillRect(sx, sy + sh * (1 - frac), sw, sh * frac); ctx.restore();
       ctx.fillStyle = '#475569'; ctx.font = '600 10px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('desiccant', sx + sw / 2, sy + sh + 13);
-      // water crossing the wall
+      // hygrometer
+      ctx.fillStyle = rh > st.target ? '#991b1b' : '#166534'; ctx.font = '700 12px ' + FONT; ctx.fillText(rh.toFixed(0) + ' % RH', cx, by + 16);
       for (var j = 0; j < nBalls; j++) {
-        var ph = (t * 0.35 + hash(j + 7)) % 1, side = j % 2 ? 1 : -1, yy = by + 20 + hash(j + 3) * (bh - 40);
-        var x0 = side < 0 ? bx - 30 : bx + bw + 30, x1 = side < 0 ? bx + 22 : bx + bw - 22;
-        var tx = side < 0 ? sx - 4 : sx + sw / 2, ty = sy + sh / 2;
-        var xx, yb, a = 0.9;
-        if (ph < 0.5) { xx = x0 + (x1 - x0) * (ph / 0.5); yb = yy; }
-        else { var q = (ph - 0.5) / 0.5, dest = desFrac < 1 ? [tx, ty] : [cx, cy]; xx = x1 + (dest[0] - x1) * q; yb = yy + (dest[1] - yy) * q; a = 0.9 * (1 - q * 0.8); }
+        var ph = (t * 0.35 + hash(j + 7)) % 1, side = j % 2 ? 1 : -1, yy = by + 22 + hash(j + 3) * (bh - 44);
+        var x0 = side < 0 ? bx - 30 : bx + bw + 30, x1 = side < 0 ? bx + 22 : bx + bw - 22, dest = rh <= st.target ? [sx + sw / 2, sy + sh / 2] : [cx, cy], xx, yb, a = 0.9;
+        if (ph < 0.5) { xx = x0 + (x1 - x0) * (ph / 0.5); yb = yy; } else { var q = (ph - 0.5) / 0.5; xx = x1 + (dest[0] - x1) * q; yb = yy + (dest[1] - yy) * q; a = 0.9 * (1 - q * 0.8); }
         ball(ctx, xx, yb, 3.4, a);
       }
-      // labels
-      ctx.textAlign = 'center'; ctx.fillStyle = '#0f172a'; ctx.font = '700 12px ' + FONT;
-      ctx.fillText('Day ' + Math.round(tDay).toLocaleString(), W / 2, H - 14);
+      ctx.textAlign = 'center'; ctx.fillStyle = '#0f172a'; ctx.font = '700 12px ' + FONT; ctx.fillText('Day ' + Math.round(tDay).toLocaleString(), W / 2, H - 16);
       ctx.fillStyle = '#64748b'; ctx.font = '500 10.5px ' + FONT;
-      ctx.fillText(desFrac < 1 ? 'Desiccant ' + Math.round(desFrac * 100) + ' % used' : 'Desiccant spent: filament ' + Math.round(filFrac * 100) + ' % of saturation', W / 2, H - 1);
+      ctx.fillText(rh <= st.target ? 'Desiccant holds the air below ' + st.target + ' % RH' : 'Above target: the filament starts taking up water', W / 2, H - 2);
     });
   }
-  function drawTimeline(cv, r) {
-    var S = setupCanvas(cv, 220), ctx = S.ctx, W = S.w, H = S.h, L = 52, R = 14, T = 14, B = 34;
-    var horizon = Math.min(r.total * 1.15, 36500); if (!isFinite(horizon) || horizon <= 0) horizon = Math.min(r.tDes * 1.5, 36500) || 365;
-    var unit = horizon > 1460 ? 365 : horizon > 120 ? 30.4 : 1, uLab = unit === 365 ? 'years' : unit === 1 ? 'days' : 'months';
-    var ymax = niceMax(Math.max(r.desCap, isFinite(r.water) ? r.water : 0) * 1.05);
-    function X(d) { return L + (W - L - R) * d / horizon; } function Y(g) { return T + (H - T - B) * (1 - g / ymax); }
+  function drawRH(cv, sim) {
+    var S = setupCanvas(cv, 220), ctx = S.ctx, W = S.w, H = S.h, L = 44, R = 14, T = 14, B = 34, horizon = sim.horizon;
+    var unit = horizon > 1460 ? 365 : horizon > 120 ? 30.4 : 1, uLab = unit === 365 ? 'years' : unit === 1 ? 'days' : 'months', ymax = Math.max(60, Math.ceil(st.rrh / 10) * 10);
+    function X(d) { return L + (W - L - R) * d / horizon; } function Y(v) { return T + (H - T - B) * (1 - v / ymax); }
     loop(cv, function (t) {
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.fillStyle = '#64748b'; ctx.font = '10.5px ' + FONT;
-      for (var i = 0; i <= 4; i++) { var gy = ymax * i / 4; ctx.beginPath(); ctx.moveTo(L, Y(gy)); ctx.lineTo(W - R, Y(gy)); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText((gy % 1 ? gy.toFixed(1) : gy.toFixed(0)) + ' g', L - 6, Y(gy) + 3); }
+      ctx.clearRect(0, 0, W, H); ctx.font = '10.5px ' + FONT; ctx.lineWidth = 1;
+      ctx.fillStyle = 'rgba(34,197,94,0.07)'; ctx.fillRect(L, Y(st.target), W - L - R, Y(0) - Y(st.target));
+      for (var v = 0; v <= ymax; v += 10) { ctx.strokeStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(W - R, Y(v)); ctx.stroke(); ctx.fillStyle = '#64748b'; ctx.textAlign = 'right'; ctx.fillText(v + ' %', L - 6, Y(v) + 3); }
       ctx.textAlign = 'center';
       for (var k = 0; k <= 5; k++) { var d = horizon * k / 5; ctx.fillText((d / unit).toFixed(d / unit < 10 && k ? 1 : 0), X(d), H - B + 15); }
       ctx.fillText(uLab, (L + W - R) / 2, H - 4);
-      // desiccant
-      ctx.lineWidth = 2.5; ctx.strokeStyle = '#0ea5e9'; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(Math.min(r.tDes, horizon)), Y(Math.min(r.desCap, r.desCap * horizon / r.tDes))); if (r.tDes < horizon) ctx.lineTo(X(horizon), Y(r.desCap)); ctx.stroke();
-      // filament
-      if (isFinite(r.water) && r.tDes < horizon) {
-        ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(r.tDes), Y(0));
-        var tEnd = Math.min(r.total, horizon); ctx.lineTo(X(tEnd), Y(r.water * (tEnd - r.tDes) / r.tFil)); if (r.total < horizon) ctx.lineTo(X(horizon), Y(r.water)); ctx.stroke();
-        ctx.setLineDash([4, 4]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(r.tDes), T); ctx.lineTo(X(r.tDes), H - B); ctx.stroke(); ctx.setLineDash([]);
-      }
-      // cursor synced with the bag animation
-      var tDay = (t * horizon / 10) % horizon; ctx.strokeStyle = 'rgba(37,99,235,0.5)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(tDay), T); ctx.lineTo(X(tDay), H - B); ctx.stroke();
-      // legend
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = '#16a34a'; ctx.beginPath(); ctx.moveTo(L, Y(st.target)); ctx.lineTo(W - R, Y(st.target)); ctx.stroke();
+      ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(L, Y(st.rrh)); ctx.lineTo(W - R, Y(st.rrh)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#2563eb'; ctx.beginPath();
+      sim.pts.forEach(function (p, i) { if (i) ctx.lineTo(X(p[0]), Y(p[1])); else ctx.moveTo(X(p[0]), Y(p[1])); }); ctx.stroke();
+      var tDay = (t * horizon / 10) % horizon; ctx.strokeStyle = 'rgba(37,99,235,0.45)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(tDay), T); ctx.lineTo(X(tDay), H - B); ctx.stroke();
       ctx.textAlign = 'left'; ctx.font = '600 10.5px ' + FONT;
-      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(L + 8, T + 4, 12, 3); ctx.fillText('water in desiccant', L + 24, T + 9);
-      ctx.fillStyle = '#ef4444'; ctx.fillRect(L + 140, T + 4, 12, 3); ctx.fillText('water in filament', L + 156, T + 9);
+      ctx.fillStyle = '#2563eb'; ctx.fillText('inside the container', L + 8, T + 9);
+      ctx.fillStyle = '#16a34a'; ctx.fillText('target ' + st.target + ' %', L + 128, T + 9);
+      ctx.fillStyle = '#64748b'; ctx.fillText('room ' + st.rrh + ' %', L + 210, T + 9);
     });
   }
   function filOptions(sel, onlyW) {
@@ -359,57 +420,99 @@
     return Object.keys(groups).sort().map(function (b) {
       return '<optgroup label="' + esc(b) + '">' + groups[b].map(function (f) {
         var k = f.brand + '|' + f.product;
-        return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + esc(f.product) + (onlyW ? ' — ' + f.waterAbsorptionPct + ' %' : '') + '</option>';
+        return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + esc(f.product) + (onlyW ? ' \u2014 ' + f.waterAbsorptionPct + ' %' : '') + '</option>';
       }).join('') + '</optgroup>';
     }).join('');
   }
-  function bagOptions() {
-    var o = '<option value="pape"' + (st.bag === 'pape' ? ' selected' : '') + '>' + esc(PAPE.label) + '</option>';
-    DATA.storageBags.forEach(function (b, i) { if (b.wvtr_g_m2_day != null) o += '<option value="db' + i + '"' + (st.bag === 'db' + i ? ' selected' : '') + '>' + esc(b.brand + ' ' + b.product) + '</option>'; });
-    return o + '<option value="custom"' + (st.bag === 'custom' ? ' selected' : '') + '>Custom</option>';
+  function containerOptions() { return Object.keys(CONTAINERS).map(function (k) { return '<option value="' + k + '"' + (k === st.cont ? ' selected' : '') + '>' + esc(CONTAINERS[k].label) + '</option>'; }).join(''); }
+  function containerFields() {
+    var c = CONTAINERS[st.cont];
+    if (c.kind === 'measured') return '<div class="form-group"><label for="p3-rate">Measured water gain of the desiccant (g/day)</label>' + num('p3-rate', st.rate) + '<span style="' + HINT + '">From the home test below, at your room conditions.</span></div>';
+    var leak = '<div class="form-group"><label for="p3-leak">Leaks: zip, valve, gasket (g/day)</label>' + num('p3-leak', st.leak) + '<span style="' + HINT + '">Estimate at room conditions. 0 for a heat-sealed bag.</span></div>';
+    if (c.kind === 'box') return '<div class="form-group"><label for="p3-vol">Box volume (L)</label>' + num('p3-vol', st.vol, '1') + '</div>' + leak;
+    return '<div class="form-group"><label>Bag size, flat (cm)</label><div class="std-row">' + num('p3-w', st.w, '1') + '<span class="std-sep">×</span>' + num('p3-h', st.h, '1') + '</div></div>' +
+      '<div class="form-group"><label for="p3-wv">Wall WVTR at test conditions (g/m²·day)</label>' + num('p3-wv', st.wv) + '<span style="' + HINT + '">From Database › Storage Bags or the bag’s data sheet.</span></div>' +
+      '<div class="form-group"><label>Test conditions: °C / % RH</label><div class="std-row">' + num('p3-tt', st.tt, '1') + '<span class="std-sep">/</span>' + num('p3-trh', st.trh, '1') + '</div></div>' + leak;
+  }
+  function desOptions() { return Object.keys(DESICCANTS).map(function (k) { return '<option value="' + k + '"' + (k === st.dtype ? ' selected' : '') + '>' + DESICCANTS[k].label + '</option>'; }).join(''); }
+  function testHTML() {
+    var m = st.test, gain = m.m1 - m.m0, rate = gain / Math.max(m.days, 0.1);
+    var c = CONTAINERS[st.cont], area = c.kind === 'measured' ? null : areaOf(c);
+    var k = tempFactor(38, 90, 10), app = area ? rate / area / Math.max(k.f, 1e-9) : null;
+    return '<div class="grid grid-3">' +
+        '<div class="form-group"><label for="t-m0">Desiccant weight at the start (g)</label>' + num('t-m0', m.m0, '0.1') + '</div>' +
+        '<div class="form-group"><label for="t-m1">Desiccant weight at the end (g)</label>' + num('t-m1', m.m1, '0.1') + '</div>' +
+        '<div class="form-group"><label for="t-days">Days between the two weighings</label>' + num('t-days', m.days, '1') + '</div>' +
+      '</div><div id="t-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:4px">' +
+        kpi('Water entering your container', gain > 0 ? g3(rate) + ' g/day' : '—', 'at ' + st.rt + ' °C / ' + st.rrh + ' % RH, everything included', true) +
+        (app != null && gain > 0 ? kpi('Equivalent WVTR of the wall', g3(app) + ' g/m²·day', 'at 38 °C / 90 % RH, if all of it came through the wall') : '') +
+      '</div>' +
+      '<button class="btn btn-sm btn-primary" id="t-use" style="margin-top:10px"' + (gain > 0 ? '' : ' disabled') + '>Use this measurement in the calculation</button>';
   }
   function storageHTML() {
     return '<div class="p3d-page">' +
-      '<div class="card"><h2>Filament Storage — how long does a bag keep a spool dry?</h2>' +
-        '<p style="font-size:.78rem;color:var(--text-light);margin-bottom:.75rem">Choose a filament and a bag. The calculation estimates how much water gets through the bag wall at room conditions, how long the desiccant lasts, and how long before the filament reaches the water content given in its data sheet.</p>' +
+      '<div class="card"><h2>Filament Storage — how long does your container stay dry?</h2>' +
+        '<p style="font-size:.78rem;color:var(--text-light);margin-bottom:.75rem">Choose your container and desiccant. The calculation estimates how long the air inside stays below your target humidity, when to regenerate the desiccant, and how much desiccant you need for the time you want.</p>' +
+        '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin:.4rem 0 .3rem">Filament</div>' +
         '<div class="grid grid-3">' +
-          '<div class="form-group"><label for="p3-fil">Filament</label><select class="form-input" id="p3-fil">' + filOptions(st.fil, true) + '</select><span style="' + HINT + '">Filaments that publish an absorption value.</span></div>' +
-          '<div class="form-group"><label for="p3-mass">Filament on the spool (kg)</label>' + num('p3-mass', st.mass, '0.1') + '</div>' +
-          '<div class="form-group"><label>Bag size, flat (cm)</label><div class="std-row">' + num('p3-w', st.w, '1') + '<span class="std-sep">×</span>' + num('p3-h', st.h, '1') + '</div></div>' +
-          '<div class="form-group"><label for="p3-bag">Bag</label><select class="form-input" id="p3-bag">' + bagOptions() + '</select><span style="' + HINT + '">From Database › Storage Bags, or your own value.</span></div>' +
-          '<div class="form-group"><label for="p3-wv">Bag WVTR at test conditions (g/m²·day)</label>' + num('p3-wv', st.wv) + '</div>' +
-          '<div class="form-group"><label>Test conditions: °C / % RH</label><div class="std-row">' + num('p3-tt', st.tt, '1') + '<span class="std-sep">/</span>' + num('p3-trh', st.trh, '1') + '</div><span style="' + HINT + '">Usually 38 °C / 90 % RH (ASTM F1249).</span></div>' +
+          '<div class="form-group"><label for="p3-fil">Filament</label><select class="form-input" id="p3-fil">' + filOptions(st.fil, true) + '</select></div>' +
+          '<div class="form-group"><label for="p3-mass">Filament in the container (kg)</label>' + num('p3-mass', st.mass, '0.5') + '</div>' +
+          '<div class="form-group"><label for="p3-wet">State of the spool</label><select class="form-input" id="p3-wet"><option value="0"' + (st.wet ? '' : ' selected') + '>Dried before storing</option><option value="1"' + (st.wet ? ' selected' : '') + '>Not dried (left open in the room)</option></select></div>' +
+        '</div>' +
+        '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin:.6rem 0 .3rem">Container</div>' +
+        '<div class="grid grid-3">' +
+          '<div class="form-group"><label for="p3-cont">Container</label><select class="form-input" id="p3-cont">' + containerOptions() + '</select></div>' +
+          containerFields() +
+          '<div class="form-group"><label>Openings per month / free air (L)</label><div class="std-row">' + num('p3-open', st.open, '1') + '<span class="std-sep">/</span>' + num('p3-air', st.air, '0.1') + '</div><span style="' + HINT + '">Each opening lets room air in.</span></div>' +
+        '</div>' +
+        '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:.06em;margin:.6rem 0 .3rem">Desiccant and goal</div>' +
+        '<div class="grid grid-3">' +
+          '<div class="form-group"><label for="p3-dtype">Desiccant</label><select class="form-input" id="p3-dtype">' + desOptions() + '</select></div>' +
+          '<div class="form-group"><label>Amount (g) / already used (%)</label><div class="std-row">' + num('p3-des', st.des, '5') + '<span class="std-sep">/</span>' + num('p3-used', st.used, '5') + '</div><span style="' + HINT + '">0 % for fresh or just regenerated.</span></div>' +
+          (st.dtype === 'custom' ? '<div class="form-group"><label for="p3-cap">Capacity at the target RH (% of its weight)</label>' + num('p3-cap', st.cap, '1') + '</div>' : '') +
+          '<div class="form-group"><label for="p3-target">Keep the air below</label><select class="form-input" id="p3-target">' + [10, 15, 20, 30, 40].map(function (v) { return '<option value="' + v + '"' + (v === st.target ? ' selected' : '') + '>' + v + ' % RH' + (v === 20 ? ' (nylon, TPU, PC, PVA)' : v === 30 ? ' (PLA, PETG)' : '') + '</option>'; }).join('') + '</select></div>' +
+          '<div class="form-group"><label for="p3-goal">For how long (months)</label>' + num('p3-goal', st.goal, '1') + '</div>' +
           '<div class="form-group"><label>Room: °C / % RH</label><div class="std-row">' + num('p3-rt', st.rt, '1') + '<span class="std-sep">/</span>' + num('p3-rrh', st.rrh, '1') + '</div></div>' +
-          '<div class="form-group"><label for="p3-des">Desiccant in the bag (g)</label>' + num('p3-des', st.des, '5') + '</div>' +
-          '<div class="form-group"><label for="p3-cap">Desiccant capacity (% of its weight)</label>' + num('p3-cap', st.cap, '1') + '<span style="' + HINT + '">Silica gel at low humidity: about 5–10 %. Molecular sieve: about 15–20 %.</span></div>' +
-        '</div></div>' +
+        '</div>' +
+        (DESICCANTS[st.dtype].note ? '<div style="font-size:0.74rem;color:var(--text-light)">' + DESICCANTS[st.dtype].note + '</div>' : '') +
+        '<div style="font-size:0.74rem;color:#92400e;margin-top:6px">Calcium chloride absorbers are not included: they turn into a corrosive liquid when full and must never go in an AMS or near electronics.</div>' +
+      '</div>' +
       '<div class="grid grid-2">' +
-        '<div class="card"><h2>Inside the bag</h2><canvas id="p3-bagcv" role="img" aria-label="Animation: water vapour crosses the bag wall, fills the desiccant, then reaches the filament"></canvas></div>' +
+        '<div class="card"><h2>Inside the container</h2><canvas id="p3-bagcv" role="img" aria-label="Animation: water vapour enters the container, the desiccant takes it up until it is full, then the filament gets wet"></canvas></div>' +
         '<div class="card"><h2>Result</h2><div id="p3-out"></div></div>' +
       '</div>' +
-      '<div class="card"><h2>Water inside the bag over time</h2><canvas id="p3-timecv" role="img" aria-label="Chart of water taken up by the desiccant and then by the filament over time"></canvas>' +
-        '<p style="font-size:0.72rem;color:var(--text-light);margin:0.4rem 0 0">Blue: the desiccant absorbs everything that enters until it is full (dashed line). Red: after that, the filament takes up the water until it reaches its data-sheet value.</p></div>' +
+      '<div class="card"><h2>Humidity inside over time</h2><canvas id="p3-timecv" role="img" aria-label="Chart of the relative humidity inside the container over time against the target"></canvas>' +
+        '<p style="font-size:0.72rem;color:var(--text-light);margin:0.4rem 0 0">The humidity rises as the desiccant loads up: steadily with silica gel, while molecular sieve holds it very low until it is nearly full and then lets it climb fast. The green band is your target; when the blue line leaves it, regenerate or replace the desiccant. A hygrometer inside the container shows the same curve.</p></div>' +
+      '<div class="card"><h2>Measure your own container</h2>' +
+        '<p style="font-size:.78rem;color:var(--text-light);margin-bottom:.75rem">Most bags and boxes do not publish a water vapour rate. Put a known weight of fresh desiccant in the closed container, without filament, and weigh it again after one or two weeks on a 0.1 g kitchen scale. The gain is the water that got in, through walls, zip, valve and gasket together.</p>' +
+        '<div id="t-root">' + testHTML() + '</div></div>' +
       '<div class="card methodology-card" style="margin-top:1rem;border-left:4px solid var(--primary)">' +
         '<h2>How the calculation works</h2>' +
-        '<p style="font-size:.82rem;line-height:1.6">Water entering per day = WVTR(test) × (p<sub>room</sub>/p<sub>test</sub>) × exp[−E<sub>a</sub>/R · (1/T<sub>room</sub> − 1/T<sub>test</sub>)] × area, with p the water-vapour partial pressure outside the bag and the inside held near 0 % RH by the desiccant. The desiccant lasts for its capacity divided by that rate; after that the filament takes up the water instead.</p>' +
-        '<p style="font-size:.82rem;line-height:1.6"><strong>Limits.</strong> The saturation value is an upper bound: inside a closed bag the filament never sees room humidity. The plastic-bag WVTR is a typical estimate, because consumer bags rarely publish it. Folds, punctures and the vacuum valve can let in more water than the wall. To calculate your own bag film, build it in the <a href="#/calc">Laminate Calculator</a>.</p>' +
+        '<p style="font-size:.82rem;line-height:1.6">Water entering per day = wall permeation + leaks + openings. Wall permeation = WVTR(test) × (Δp<sub>room</sub>/Δp<sub>test</sub>) × exp[−E<sub>a</sub>/R · (1/T<sub>room</sub> − 1/T<sub>test</sub>)] × area. Each opening exchanges the free air with room air. The desiccant takes up this water; its loading sets the humidity inside through its sorption isotherm (silica gel holds about 11 % of its weight at 20 % RH, molecular sieve about 20 %). The container stays below the target as long as the loading is below the capacity at that humidity.</p>' +
+        '<p style="font-size:.82rem;line-height:1.6"><strong>Limits.</strong> Container presets other than the heat-sealed foil bag are estimates: a damaged zip or a worn gasket can let in ten times more. The home test replaces them with your own number. The filament itself also buffers some humidity, which is ignored here (slightly safe side). A dry box keeps a dry spool dry; it does not dry a wet one.</p>' +
       '</div>' +
     '</div>';
   }
   function refreshStorage() {
     stopAnims();
     var r = calc(), o = byId('p3-out');
+    var horizon = Math.min(Math.max(isFinite(r.tTarget) ? r.tTarget * 1.8 : 365, 30), 3650);
+    var sim = simulate(horizon); sim.horizon = horizon;
     if (o) o.innerHTML = results(r) + verdict(r) + explain(r);
     var a = byId('p3-bagcv'), b = byId('p3-timecv');
-    if (a) drawBag(a, r); if (b) drawTimeline(b, r);
+    if (a) drawBag(a, r, sim); if (b) drawRH(b, sim);
+    var tr = byId('t-root'); if (tr && !tr.contains(document.activeElement)) tr.innerHTML = testHTML();
   }
-  function setBag(v) {
-    st.bag = v;
-    if (v === 'pape') { st.wv = PAPE.wv; st.tt = PAPE.tt; st.trh = PAPE.trh; }
-    else if (v.indexOf('db') === 0) {
-      var b = DATA.storageBags[+v.slice(2)], m = /(\d+(?:\.\d+)?)\s*°C\s*\/\s*(\d+(?:\.\d+)?)\s*%/.exec(b.wvtrConditions || '');
-      st.wv = b.wvtr_g_m2_day; if (m) { st.tt = +m[1]; st.trh = +m[2]; }
-    }
+  function setContainer(k) {
+    var c = CONTAINERS[k]; st.cont = k;
+    if (c.kind === 'bag') { st.wv = c.wv; st.tt = c.tt; st.trh = c.trh; st.leak = c.leak; }
+    if (c.kind === 'box') { st.vol = c.vol; st.leak = c.leak; }
+    st.air = c.air;
+  }
+  function setBag(v) {   // used by Database › Storage Bags
+    if (v.indexOf('db') !== 0) return;
+    var b = DATA.storageBags[+v.slice(2)], m = /(\d+(?:\.\d+)?)\s*°C\s*\/\s*(\d+(?:\.\d+)?)\s*%/.exec(b.wvtrConditions || '');
+    setContainer('custom'); st.wv = b.wvtr_g_m2_day; st.leak = 0; if (m) { st.tt = +m[1]; st.trh = +m[2]; }
   }
   window.P3D_useBag = function (product) {
     load().then(function () {
@@ -417,23 +520,39 @@
       if (typeof goTo === 'function') goTo('print3d');
     });
   };
+  function rerenderStorage() { var root = byId('p3-root'); if (!root) return; root.innerHTML = storageHTML(); refreshStorage(); }
   window.renderPrint3D = function () { stopAnims(); return loadingHTML('p3-root'); };
   window.wirePrint3D = function () {
     load().then(function () {
       var root = byId('p3-root'); if (!root) return;
-      root.innerHTML = storageHTML(); refreshStorage();
-      var page = root.querySelector('.p3d-page'), timer;
-      var ids = { 'p3-mass': 'mass', 'p3-w': 'w', 'p3-h': 'h', 'p3-wv': 'wv', 'p3-tt': 'tt', 'p3-trh': 'trh', 'p3-rt': 'rt', 'p3-rrh': 'rrh', 'p3-des': 'des', 'p3-cap': 'cap' };
-      page.addEventListener('input', function (e) {
-        var k = ids[e.target.id]; if (!k) return;
-        var v = parseFloat(e.target.value); if (!isFinite(v) || v <= 0 && k !== 'rrh') return;
+      rerenderStorage();
+      var timer;
+      var ids = { 'p3-mass': 'mass', 'p3-w': 'w', 'p3-h': 'h', 'p3-wv': 'wv', 'p3-tt': 'tt', 'p3-trh': 'trh', 'p3-leak': 'leak', 'p3-vol': 'vol', 'p3-rate': 'rate',
+        'p3-open': 'open', 'p3-air': 'air', 'p3-des': 'des', 'p3-used': 'used', 'p3-cap': 'cap', 'p3-goal': 'goal', 'p3-rt': 'rt', 'p3-rrh': 'rrh' };
+      root.addEventListener('input', function (e) {
+        var id = e.target.id, v = parseFloat(e.target.value);
+        if (id === 't-m0' || id === 't-m1' || id === 't-days') {
+          if (!isFinite(v)) return; st.test[id === 't-m0' ? 'm0' : id === 't-m1' ? 'm1' : 'days'] = v;
+          var out = byId('t-root'); var keep = id; out.innerHTML = testHTML(); var el = byId(keep); if (el) { el.focus(); var l = el.value.length; try { el.setSelectionRange(l, l); } catch (x) {} } return;
+        }
+        var k = ids[id]; if (!k || !isFinite(v) || v < 0) return;
+        if (k === 'used') v = Math.min(v, 100); if (k === 'rrh') v = Math.min(v, 100);
         st[k] = v;
-        if (k === 'wv' || k === 'tt' || k === 'trh') { st.bag = 'custom'; byId('p3-bag').value = 'custom'; }
-        clearTimeout(timer); timer = setTimeout(refreshStorage, 120);
+        if ((k === 'wv' || k === 'tt' || k === 'trh') && st.cont !== 'custom') { st.cont = 'custom'; byId('p3-cont').value = 'custom'; }
+        clearTimeout(timer); timer = setTimeout(refreshStorage, 150);
       });
-      page.addEventListener('change', function (e) {
-        if (e.target.id === 'p3-fil') { st.fil = e.target.value; refreshStorage(); }
-        else if (e.target.id === 'p3-bag') { setBag(e.target.value); byId('p3-wv').value = st.wv; byId('p3-tt').value = st.tt; byId('p3-trh').value = st.trh; refreshStorage(); }
+      root.addEventListener('change', function (e) {
+        var id = e.target.id, v = e.target.value;
+        if (id === 'p3-fil') { st.fil = v; refreshStorage(); }
+        else if (id === 'p3-cont') { setContainer(v); rerenderStorage(); }
+        else if (id === 'p3-dtype') { st.dtype = v; rerenderStorage(); }
+        else if (id === 'p3-target') { st.target = +v; refreshStorage(); }
+        else if (id === 'p3-wet') { st.wet = v === '1'; refreshStorage(); }
+      });
+      root.addEventListener('click', function (e) {
+        if (e.target.id !== 't-use') return;
+        var m = st.test; st.rate = Math.max(0, (m.m1 - m.m0) / Math.max(m.days, 0.1)); st.cont = 'measured'; st.air = CONTAINERS.measured.air;
+        rerenderStorage(); var c = root.querySelector('.card'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth' });
       });
       var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (byId('p3-bagcv')) refreshStorage(); }, 200); });
     }).catch(function (e) { var r = byId('p3-root'); if (r) r.innerHTML = failHTML(e); });
