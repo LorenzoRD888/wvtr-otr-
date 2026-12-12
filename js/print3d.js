@@ -420,11 +420,11 @@
   }
   function filOptions(sel, onlyW) {
     var groups = {};
-    DATA.filaments.forEach(function (f) { if (onlyW && f.waterAbsorptionPct == null) return; (groups[f.brand] = groups[f.brand] || []).push(f); });
+    DATA.filaments.forEach(function (f) { if (onlyW === true && f.waterAbsorptionPct == null) return; (groups[f.brand] = groups[f.brand] || []).push(f); });
     return Object.keys(groups).sort().map(function (b) {
       return '<optgroup label="' + esc(b) + '">' + groups[b].map(function (f) {
         var k = f.brand + '|' + f.product;
-        return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + esc(f.product) + (onlyW ? ' \u2014 ' + f.waterAbsorptionPct + ' %' : '') + '</option>';
+        return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + esc(f.product) + (onlyW && f.waterAbsorptionPct != null ? ' \u2014 ' + f.waterAbsorptionPct + ' %' : '') + '</option>';
       }).join('') + '</optgroup>';
     }).join('');
   }
@@ -486,6 +486,38 @@
   var ROOMS = [{ v: 40, t: 'Dry', s: 'Heated flat in winter', ic: 'dry' }, { v: 50, t: 'Normal', s: 'Most rooms', ic: 'normal' },
     { v: 65, t: 'Humid', s: 'Summer, near the sea', ic: 'humid' }, { v: 75, t: 'Very humid', s: 'Basement, garage', ic: 'cellar' }];
   var STEPS = ['Filament', 'Container', 'Desiccant', 'Room'];
+  var DRY20 = { 'PA / nylon': 1, 'TPU': 1, 'PC and blends': 1, 'PVA / PVB': 1, 'Support': 1 };
+  function targetFor(f) { return f && DRY20[family(f.material)] ? 20 : 30; }
+  function filMatch(f) {
+    var q = (st.q || '').toLowerCase();
+    return (!st.ff || family(f.material) === st.ff) && (!st.fb || f.brand === st.fb) &&
+      (!q || (f.brand + ' ' + f.product + ' ' + f.material).toLowerCase().indexOf(q) >= 0);
+  }
+  function filPicker() {
+    var F = DATA.filaments, fams = uniq(F.map(function (f) { return family(f.material); })), brands = uniq(F.map(function (f) { return f.brand; }));
+    var tiles = F.slice().sort(function (a, b) { return (a.brand + a.product).localeCompare(b.brand + b.product); }).map(function (f) {
+      var k = f.brand + '|' + f.product, fam = family(f.material);
+      return '<button type="button" class="p3-ftile' + (st.filPicked && st.fil === k ? ' on' : '') + '" data-g="fil" data-v="' + esc(k) + '" data-fam="' + esc(fam) + '" data-brand="' + esc(f.brand) + '" data-text="' + esc((f.brand + ' ' + f.product + ' ' + f.material).toLowerCase()) + '"' + (filMatch(f) ? '' : ' hidden') + '>' +
+        '<span class="p3-fdot" style="background:' + (FAM_COL[fam] || '#94a3b8') + '"></span>' +
+        '<span class="p3-fb">' + esc(f.brand) + '</span><span class="p3-fp">' + esc(f.product) + '</span>' +
+        '<span class="p3-fm">' + esc(f.material) + '</span>' +
+        (f.waterAbsorptionPct != null ? '<span class="p3-fw">' + f.waterAbsorptionPct + ' % water</span>' : '') + '</button>';
+    }).join('');
+    var n = F.filter(filMatch).length;
+    return '<div class="p3-fbar"><input type="search" class="form-input" id="g-q" placeholder="Search ' + F.length + ' filaments: brand, product or material\u2026" value="' + esc(st.q || '') + '">' +
+        '<select class="form-input" id="g-fb"><option value="">All brands</option>' + brands.map(function (b) { return '<option' + (b === st.fb ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="p3-row" style="margin-top:.6rem">' + chip('ff', '', 'All materials', !st.ff) + fams.map(function (x) { return chip('ff', x, '<i style="background:' + (FAM_COL[x] || '#94a3b8') + '"></i>' + esc(x), st.ff === x); }).join('') + '</div>' +
+      '<div class="p3-fcount" id="g-count">' + n + ' of ' + F.length + ' filaments from ' + brands.length + ' brands</div>' +
+      '<div class="p3-fgrid" id="g-grid">' + tiles + '</div>';
+  }
+  function filterTiles() {
+    var q = (st.q || '').toLowerCase(), n = 0, all = document.querySelectorAll('#g-grid .p3-ftile');
+    for (var i = 0; i < all.length; i++) {
+      var t = all[i], ok = (!st.ff || t.getAttribute('data-fam') === st.ff) && (!st.fb || t.getAttribute('data-brand') === st.fb) && (!q || t.getAttribute('data-text').indexOf(q) >= 0);
+      t.hidden = !ok; if (ok) n++;
+    }
+    var c = byId('g-count'); if (c) c.textContent = n + ' of ' + all.length + ' filaments' + (n ? '' : ' \u2014 try another search');
+  }
   function famOf() { for (var i = 0; i < FAMS.length; i++) if (FAMS[i].k === st.fam) return FAMS[i]; return null; }
   function stepBar() {
     return '<ol class="p3-steps">' + STEPS.map(function (s, i) {
@@ -496,10 +528,9 @@
   function guidedStep() {
     var f, html = '';
     if (st.step === 1) {
-      html = '<h3 class="p3-q">What are you storing?</h3><p class="p3-qs">Different plastics take up different amounts of water. Pick the closest one.</p>' +
-        '<div class="p3-tiles">' + FAMS.map(function (x) { return tile('fam', x.k, x.t, x.s, 'spool', st.fam === x.k); }).join('') + '</div>' +
-        '<div class="p3-row"><span>How many spools?</span>' + [1, 2, 3, 4].map(function (n) { return chip('mass', n, n + (n === 1 ? ' spool' : ' spools'), st.mass === n); }).join('') + '</div>' +
-        '<details class="p3-more"><summary>Pick the exact product</summary><select class="form-input" id="g-fil">' + filOptions(st.fil, true) + '</select></details>';
+      html = '<h3 class="p3-q">Which filament are you storing?</h3><p class="p3-qs">Pick it from the database: every filament links to its data sheet in Database \u203a 3D Filaments.</p>' +
+        filPicker() +
+        '<div class="p3-row"><span>How many spools?</span>' + [1, 2, 3, 4].map(function (n) { return chip('mass', n, n + (n === 1 ? ' spool' : ' spools'), st.mass === n); }).join('') + '</div>';
     } else if (st.step === 2) {
       html = '<h3 class="p3-q">Where do you keep it?</h3><p class="p3-qs">Water vapour gets through every plastic slowly, and faster through zips, valves and lids.</p><div class="p3-tiles">' +
         tile('cont', 'vac', 'Vacuum bag', 'Clear plastic bag with a valve', 'vac', st.cont === 'vac') +
@@ -519,13 +550,13 @@
         ROOMS.map(function (r) { return tile('rrh', r.v, r.t + ' <small>' + r.v + ' %</small>', r.s, r.ic, st.rrh === r.v); }).join('') + '</div>' +
         '<div class="p3-row"><span>How often do you open it?</span>' + chip('open', 1, 'Rarely', st.open === 1) + chip('open', 4, 'Every week', st.open === 4) + chip('open', 30, 'Every day', st.open === 30) + '</div>';
     }
-    var ready = st.step === 1 ? !!st.fam : st.step === 2 ? !!st.contPicked : true;
+    var ready = st.step === 1 ? !!st.filPicked : st.step === 2 ? !!st.contPicked : true;
     return '<div class="card p3-guide">' + stepBar() + '<div class="p3-step">' + html + '</div>' +
       '<div class="p3-nav">' + (st.step > 1 ? '<button type="button" class="btn btn-outline" data-nav="back">← Back</button>' : '<span></span>') +
       '<button type="button" class="btn btn-primary" data-nav="next"' + (ready ? '' : ' disabled') + '>' + (st.step === 4 ? 'Show my result →' : 'Next →') + '</button></div></div>';
   }
   function story() {
-    var r = calc(), f = famOf(), fname = r.f ? r.f.product : 'your filament';
+    var r = calc(), fname = r.f ? r.f.brand + ' ' + r.f.product : 'your filament', ffam = r.f ? family(r.f.material) : '';
     var cont = { vac: 'vacuum bag', foilzip: 'foil bag with zip', foilseal: 'sealed foil bag', box: 'airtight box', drybox: 'dry box', measured: 'container you measured', custom: 'bag' }[st.cont] || 'container', dname = st.dtype === 'sieve' ? 'molecular sieve' : 'silica gel';
     var need = isFinite(r.need) ? Math.ceil(r.need / 5) * 5 : NaN, regen = dateIn(r.tTarget * 0.8);
     var main = r.tTarget < 1 ? 'is already too humid: the desiccant cannot keep up'
@@ -538,9 +569,9 @@
     else if (isFinite(need) && need > st.des) parts.push('To stay dry for ' + st.goal + ' months you would need about <strong>' + need + ' g</strong>' + (st.cont === 'vac' || st.cont === 'drybox' ? ', or a sealed foil bag.' : '.'));
     return '<div class="card p3-story">' +
       '<div class="p3-story-top"><span class="p3-badge">Your result</span><button type="button" class="btn btn-sm btn-outline" data-nav="restart">Change answers</button></div>' +
-      '<p class="p3-story-main">Your <strong>' + esc(fname) + '</strong> in a <strong>' + esc(cont) + '</strong> with ' + st.des + ' g of ' + dname + ' ' + main + '.</p>' +
+      '<p class="p3-story-main">Your <strong>' + esc(fname) + '</strong> in ' + (/^[aeiou]/.test(cont) ? 'an' : 'a') + ' <strong>' + esc(cont) + '</strong> with ' + st.des + ' g of ' + dname + ' ' + main + '.</p>' +
       '<ul class="p3-story-list">' + parts.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
-      (f && f.target === 20 ? '<p class="p3-story-note">' + esc(f.t) + ' needs drier air than PLA, so the target here is 20 % instead of 30 %.</p>' : '') +
+      (st.target === 20 ? '<p class="p3-story-note">' + esc(ffam) + ' takes up more water than PLA, so the target here is 20 % humidity instead of 30 %.</p>' : '<p class="p3-story-note">For ' + esc(ffam) + ' the target is 30 % humidity.</p>') +
     '</div>';
   }
   function modeSwitch() {
@@ -651,6 +682,7 @@
         'p3-open': 'open', 'p3-air': 'air', 'p3-des': 'des', 'p3-used': 'used', 'p3-cap': 'cap', 'p3-goal': 'goal', 'p3-rt': 'rt', 'p3-rrh': 'rrh' };
       root.addEventListener('input', function (e) {
         var id = e.target.id, v = parseFloat(e.target.value);
+        if (id === 'g-q') { st.q = e.target.value; filterTiles(); return; }
         if (id === 't-m0' || id === 't-m1' || id === 't-days') {
           if (!isFinite(v)) return; st.test[id === 't-m0' ? 'm0' : id === 't-m1' ? 'm1' : 'days'] = v;
           var out = byId('t-root'); var keep = id; out.innerHTML = testHTML(); var el = byId(keep); if (el) { el.focus(); var l = el.value.length; try { el.setSelectionRange(l, l); } catch (x) {} } return;
@@ -663,8 +695,8 @@
       });
       root.addEventListener('change', function (e) {
         var id = e.target.id, v = e.target.value;
-        if (id === 'p3-fil') { st.fil = v; refreshStorage(); }
-        else if (id === 'g-fil') { st.fil = v; if (!st.fam) st.fam = 'pla'; }
+        if (id === 'p3-fil') { st.fil = v; st.filPicked = true; refreshStorage(); }
+        else if (id === 'g-fb') { st.fb = v; filterTiles(); }
         else if (id === 'p3-cont') { setContainer(v); rerenderStorage(); }
         else if (id === 'p3-dtype') { st.dtype = v; rerenderStorage(); }
         else if (id === 'p3-target') { st.target = +v; refreshStorage(); }
@@ -674,7 +706,8 @@
         var b = e.target.closest ? e.target.closest('[data-g],[data-nav],[data-step],[data-mode]') : null;
         if (b && root.contains(b)) {
           var y = window.scrollY, g = b.getAttribute('data-g'), v = b.getAttribute('data-v'), nav = b.getAttribute('data-nav');
-          if (g === 'fam') { st.fam = v; var f = famOf(); st.fil = f.fil; st.target = f.target; }
+          if (g === 'fil') { st.fil = v; st.filPicked = true; var ff = DATA.filaments.filter(function (x) { return x.brand + '|' + x.product === v; })[0]; st.target = targetFor(ff); }
+          else if (g === 'ff') { st.ff = v; filterTiles(); var cs = root.querySelectorAll('[data-g=ff]'); for (var ci = 0; ci < cs.length; ci++) cs[ci].classList.toggle('on', cs[ci].getAttribute('data-v') === v); return; }
           else if (g === 'cont') { setContainer(v); st.contPicked = true; }
           else if (g === 'dtype') st.dtype = v;
           else if (g) st[g] = +v;
