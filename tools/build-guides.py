@@ -41,15 +41,12 @@ HEAD = '''<!DOCTYPE html>
  "datePublished":"{date}","dateModified":"{date}","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/{slug}"}}
 </script>
 </head>
-<body>
+<body class="g-body">
 {hdr}
-<main>
-<div class="crumbs">{crumbs}</div>
 '''
 FOOT = '''
 {related}
-</main>
-<footer>
+<footer class="g-foot">
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
@@ -90,26 +87,81 @@ for f in sorted(glob.glob('guides/src/*.html')):
     pages.append(d)
 pages.sort(key=lambda p: p['order'])
 
-def card(p): return f'<a class="card" href="{p["slug"]}"><h2>{p["title"]}</h2><p>{p["desc"]}</p></a>\n'
+CATS = {  # slug -> category shown on cards and in the hero
+    'wvtr-multilayer-calculation.html': 'Fundamentals', 'wvtr-otr-units-conversion.html': 'Fundamentals',
+    'barrier-glossary.html': 'Fundamentals', 'barrier-test-methods.html': 'Testing',
+    'convert-wvtr-otr-between-test-standards.html': 'Testing', 'arrhenius-barrier-temperature.html': 'Temperature & humidity',
+    'evoh-humidity-barrier.html': 'Temperature & humidity', 'metallised-and-oxide-coated-films.html': 'Materials',
+    'barrier-films-perovskite-solar-cells.html': 'Materials', 'pharmaceutical-blister-mvtr.html': 'Applications',
+    'shelf-life-from-barrier.html': 'Applications', 'ppwr-labelling.html': 'Regulation'}
+CAT_ORDER = ['Fundamentals', 'Testing', 'Temperature & humidity', 'Materials', 'Applications', 'Regulation']
+
+def words(h): return len(re.sub(r'<[^>]+>', ' ', h).split())
+def minutes(p): return max(2, round(words(p['body']) / 220))
+def cat(p): return CATS.get(p['slug'], 'Guides')
+def slug_id(t):
+    t = re.sub(r'<[^>]+>', '', t); t = html.unescape(t).lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:60]
+
+def card(p):
+    return (f'<a class="card g-card" href="{p["slug"]}" data-cat="{html.escape(cat(p))}">'
+            f'<span class="g-tag">{html.escape(cat(p))}</span><h2>{p["title"]}</h2><p>{p["desc"]}</p>'
+            f'<span class="g-more">{minutes(p)} min read <b>→</b></span></a>\n')
+
+def split_body(body):
+    """Pull h1, meta and lead out of the source so they go in the hero."""
+    out = {}
+    for key, rx in (('h1', r'<h1[^>]*>(.*?)</h1>'), ('meta', r'<p class="meta">(.*?)</p>'), ('lead', r'<p class="lead">(.*?)</p>')):
+        m = re.search(rx, body, re.S)
+        out[key] = m.group(1).strip() if m else ''
+        if m: body = body[:m.start()] + body[m.end():]
+    toc, seen = [], set()
+    def add_id(m):
+        attrs, text = m.group(1), m.group(2)
+        if 'id=' in attrs: return m.group(0)
+        i = slug_id(text) or 'section'
+        while i in seen: i += '-2'
+        seen.add(i); toc.append((i, re.sub(r'<[^>]+>', '', text)))
+        return f'<h2{attrs} id="{i}">{text}</h2>'
+    body = re.sub(r'<h2([^>]*)>(.*?)</h2>', add_id, body, flags=re.S)
+    m = re.search(r'<a class="cta"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', body, re.S) or re.search(r'<a[^>]*class="cta"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', body, re.S)
+    out['cta'] = (m.group(1), re.sub(r'<[^>]+>', '', m.group(2))) if m else None
+    out['body'] = body.strip(); out['toc'] = toc
+    return out
 
 for p in pages:
-    related = [q for q in pages if q is not p][:3]
-    rel = '<h2>Related guides</h2>\n<div class="cards">\n' + ''.join(card(q) for q in related) + '</div>'
+    parts = split_body(p['body'])
+    related = [q for q in pages if q is not p and cat(q) == cat(p)] + [q for q in pages if q is not p and cat(q) != cat(p)]
+    rel = ('<section class="g-wrap g-related"><h2>Related guides</h2>\n<div class="cards">\n' +
+           ''.join(card(q) for q in related[:3]) + '</div></section>')
     page = HEAD.format(hdr=HDR, title=p['title'], desc=html.escape(p['desc'], quote=True), slug=p['slug'], client=AD_CLIENT,
-                       schema='TechArticle', date=DATE,
-                       crumbs='<a href="../">Home</a> › <a href="./">Guides</a>')
-    page += with_ads(p['body']) + FOOT.format(related=rel)
+                       schema='TechArticle', date=DATE)
+    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in parts['toc'])
+    cta = (f'<div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p>'
+           f'<a class="cta" href="{parts["cta"][0]}">{parts["cta"][1]}</a></div>') if parts['cta'] else ''
+    page += (f'<header class="g-hero"><div class="g-wrap">'
+             f'<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {html.escape(cat(p))}</div>'
+             f'<span class="g-tag">{html.escape(cat(p))}</span><h1>{parts["h1"] or p["title"]}</h1>'
+             f'<p class="lead">{parts["lead"]}</p><p class="meta">{parts["meta"]}</p></div></header>\n'
+             f'<div class="g-wrap g-layout"><article class="g-article">\n{with_ads(parts["body"])}\n</article>\n'
+             f'<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol>{toc}</ol></nav>{cta}</div></aside></div>\n')
+    page += FOOT.format(related=rel)
     if 'g-anim' in p['body']:
         page = page.replace('</body>', '<script src="anim.js" defer></script>\n</body>', 1)
+    page = page.replace('</body>', '<script src="guides.js" defer></script>\n</body>', 1)
     open('guides/' + p['slug'], 'w', encoding='utf-8').write(page)
 
 idx = HEAD.format(hdr=HDR, title='Guides: barrier packaging calculations',
                   desc='Practical guides for packaging engineers: multilayer WVTR/OTR calculation, units, test methods, temperature and humidity effects, coated films, blisters, shelf life and PPWR labelling.',
-                  slug='', client=AD_CLIENT, schema='CollectionPage', date=DATE,
-                  crumbs='<a href="../">Home</a> › Guides')
-idx += ('<h1>Guides</h1>\n<p class="lead">Short, practical explanations of the calculations behind the WVTR/OTR Calculator, '
-        'with worked examples and their limits. Written by an industrial chemist working in polymer films.</p>\n'
-        '<div class="cards">\n' + ''.join(card(p) for p in pages) + '</div>\n' + AD)
+                  slug='', client=AD_CLIENT, schema='CollectionPage', date=DATE)
+cats = [c for c in CAT_ORDER if any(cat(p) == c for p in pages)]
+chips = '<button class="g-chip active" data-cat="">All guides</button>' + ''.join(f'<button class="g-chip" data-cat="{html.escape(c)}">{html.escape(c)}</button>' for c in cats)
+idx += ('<header class="g-hero g-hero-index"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › Guides</div>'
+        '<h1>Guides</h1><p class="lead">Short, practical explanations of the calculations behind the WVTR/OTR Calculator, '
+        'with worked examples and their limits. Written by an industrial chemist working in polymer films.</p>'
+        f'<div class="g-chips" role="group" aria-label="Filter by topic">{chips}</div></div></header>\n'
+        '<div class="g-wrap"><div class="cards g-grid">\n' + ''.join(card(p) for p in pages) + '</div>\n' + AD + '</div>\n')
 idx += FOOT.format(related='')
+idx = idx.replace('</body>', '<script src="guides.js" defer></script>\n</body>', 1)
 open('guides/index.html', 'w', encoding='utf-8').write(idx)
 print('built', len(pages), 'guides')

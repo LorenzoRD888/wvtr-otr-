@@ -23,7 +23,7 @@
  "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/arrhenius-barrier-temperature.html"}
 </script>
 </head>
-<body>
+<body class="g-body">
 <link rel="stylesheet" href="../css/site-header.css">
 <header class="app-hdr">
   <div class="hdr-top">
@@ -42,13 +42,9 @@
   <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
 </header>
 <script src="../js/site-header.js" defer></script>
-<main>
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
-<h1>Predicting barrier performance at other temperatures</h1>
-<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 8 min read</p>
-<p class="lead">Datasheets give transmission rates at one or two standard conditions, but products are stored at 5 °C, 25 °C or 40 °C. Over a limited temperature range, transmission follows the Arrhenius law, which lets you move between temperatures with a single parameter: the activation energy.</p>
-
-<h2>The Arrhenius law for transmission rates</h2>
+<header class="g-hero"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › Temperature &amp; humidity</div><span class="g-tag">Temperature &amp; humidity</span><h1>Predicting barrier performance at other temperatures</h1><p class="lead">Datasheets give transmission rates at one or two standard conditions, but products are stored at 5 °C, 25 °C or 40 °C. Over a limited temperature range, transmission follows the Arrhenius law, which lets you move between temperatures with a single parameter: the activation energy.</p><p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 8 min read</p></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
+<h2 id="the-arrhenius-law-for-transmission-rates">The Arrhenius law for transmission rates</h2>
 <div class="formula">TR(T) = A · exp(−E<sub>a</sub> / R T) &nbsp;&nbsp;⇔&nbsp;&nbsp; ln TR = ln A − (E<sub>a</sub>/R) · (1/T)</div>
 <p>T is the absolute temperature (K) and R = 8.314 J/(mol·K). Plotting ln TR against 1/T gives a straight line whose slope is −E<sub>a</sub>/R. Once E<sub>a</sub> is known, a value measured at T<sub>1</sub> converts to T<sub>2</sub> as</p>
 <div class="formula">TR(T<sub>2</sub>) = TR(T<sub>1</sub>) · exp[ −(E<sub>a</sub>/R) · (1/T<sub>2</sub> − 1/T<sub>1</sub>) ]</div>
@@ -57,12 +53,12 @@
 
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<h2>Apparent activation energy of WVTR</h2>
+<h2 id="apparent-activation-energy-of-wvtr">Apparent activation energy of WVTR</h2>
 <p>For water vapour there is a subtlety. At constant relative humidity the driving force itself grows with temperature, because the saturation vapour pressure rises: from 2.8 kPa at 23 °C to 6.6 kPa at 38 °C, a factor of 2.36. That alone corresponds to about 44 kJ/mol. The activation energy you obtain by fitting WVTR values measured at the same RH is therefore an <strong>apparent</strong> value:</p>
 <div class="formula">E<sub>a,WVTR</sub> (constant RH) ≈ E<sub>p</sub>(H<sub>2</sub>O) + ΔH<sub>vap</sub> &nbsp;&nbsp;(ΔH<sub>vap</sub> ≈ 43–44 kJ/mol)</div>
 <p>Handbook tables usually list E<sub>p</sub>, the activation energy of the pressure-normalised permeability. Do not mix the two. For oxygen the partial pressure is fixed, so the fitted value equals E<sub>p</sub>(O<sub>2</sub>). Polyamides, EVOH, PET and PLA absorb water, so their E<sub>p</sub>(H<sub>2</sub>O) is small or even negative and their apparent WVTR activation energy stays well below that of polyolefins.</p>
 
-<h2>Fitting E<sub>a</sub> from data — and how much to trust it</h2>
+<h2 id="fitting-ea-from-data-and-how-much-to-trust-it">Fitting E<sub>a</sub> from data — and how much to trust it</h2>
 <ul>
 <li><strong>Same humidity.</strong> Mixing 85 % and 90 % RH points confounds humidity with temperature, especially for hygroscopic polymers.</li>
 <li><strong>Same thickness, or normalised.</strong> Convert every point to one reference thickness first.</li>
@@ -72,7 +68,7 @@
 </ul>
 <p>The Arrhenius predictor in the WVTR/OTR Calculator reports E<sub>a</sub> with its 95 % confidence interval, a fit-quality rating (high / good / poor / unverified for two temperatures) and a 95 % prediction interval at the target temperature.</p>
 
-<h2>A whole laminate</h2>
+<h2 id="a-whole-laminate">A whole laminate</h2>
 <p>Each layer has its own activation energy, so the laminate does not follow a single Arrhenius line exactly. Close to the reference temperature it behaves like one with a resistance-weighted average:</p>
 <div class="formula">E<sub>a,eff</sub> = Σ (R<sub>i</sub> · E<sub>a,i</sub>) / Σ R<sub>i</sub></div>
 <p>The layers that carry most of the resistance dominate. The calculator shows E<sub>a,eff</sub> under every result, uses measured fits where the database has them and family-typical values elsewhere (labelled "estimated"), and lists the expected transmission rate at 5, 23, 30 and 40 °C with a range.</p>
@@ -82,17 +78,20 @@
 <a class="cta" href="../#/arrhenius">Open the Arrhenius predictor →</a>
 
 <p class="refs">Further reading: Brandrup, Immergut, Grulke (eds.), <em>Polymer Handbook</em>, chapter on permeability and diffusion data; Robertson, <em>Food Packaging: Principles and Practice</em>; Siracusa, "Food packaging permeability behaviour: a report", Int. J. Polym. Sci. (2012).</p>
-<h2>Related guides</h2>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#the-arrhenius-law-for-transmission-rates">The Arrhenius law for transmission rates</a></li><li><a href="#apparent-activation-energy-of-wvtr">Apparent activation energy of WVTR</a></li><li><a href="#fitting-ea-from-data-and-how-much-to-trust-it">Fitting Ea from data — and how much to trust it</a></li><li><a href="#a-whole-laminate">A whole laminate</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/arrhenius">Open the Arrhenius predictor →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
 <div class="cards">
-<a class="card" href="wvtr-multilayer-calculation.html"><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p></a>
-<a class="card" href="wvtr-otr-units-conversion.html"><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p></a>
-<a class="card" href="barrier-test-methods.html"><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p></a>
-</div>
-</main>
-<footer>
+<a class="card g-card" href="evoh-humidity-barrier.html" data-cat="Temperature &amp; humidity"><span class="g-tag">Temperature &amp; humidity</span><h2>EVOH oxygen barrier and humidity</h2><p>Why the oxygen barrier of EVOH depends on humidity and ethylene content, where to place EVOH in a laminate, and what retort shock is.</p><span class="g-more">2 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-multilayer-calculation.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p><span class="g-more">4 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-otr-units-conversion.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p><span class="g-more">2 min read <b>→</b></span></a>
+</div></section>
+<footer class="g-foot">
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
 <script src="anim.js" defer></script>
+<script src="guides.js" defer></script>
 </body>
 </html>

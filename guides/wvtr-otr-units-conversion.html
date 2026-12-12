@@ -23,7 +23,7 @@
  "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/wvtr-otr-units-conversion.html"}
 </script>
 </head>
-<body>
+<body class="g-body">
 <link rel="stylesheet" href="../css/site-header.css">
 <header class="app-hdr">
   <div class="hdr-top">
@@ -42,13 +42,9 @@
   <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
 </header>
 <script src="../js/site-header.js" defer></script>
-<main>
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
-<h1>WVTR and OTR units: conversions and normalisation</h1>
-<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 6 min read</p>
-<p class="lead">Datasheets from Europe, the US and Asia report barrier data in different units, at different thicknesses and sometimes per atmosphere of driving force. Before comparing two films, everything has to be brought to the same basis.</p>
-
-<h2>Transmission rate, permeance and permeability</h2>
+<header class="g-hero"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › Fundamentals</div><span class="g-tag">Fundamentals</span><h1>WVTR and OTR units: conversions and normalisation</h1><p class="lead">Datasheets from Europe, the US and Asia report barrier data in different units, at different thicknesses and sometimes per atmosphere of driving force. Before comparing two films, everything has to be brought to the same basis.</p><p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 6 min read</p></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
+<h2 id="transmission-rate-permeance-and-permeability">Transmission rate, permeance and permeability</h2>
 <p>Three quantities are often confused:</p>
 <table>
 <tr><th>Quantity</th><th>What it describes</th><th>Typical unit</th></tr>
@@ -60,22 +56,22 @@
 
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<h2>Area and gauge conversions</h2>
+<h2 id="area-and-gauge-conversions">Area and gauge conversions</h2>
 <p>100 square inches are 0.064516 m², so</p>
 <div class="formula">1 g/100 in²·day = 15.50 g/m²·day &nbsp;&nbsp;·&nbsp;&nbsp; 1 cm³/100 in²·day = 15.50 cm³/m²·day</div>
 <p>Thickness: 1 mil = 25.4 µm, and in North American film trade "gauge" means hundredths of a mil, so 48 gauge ≈ 12 µm and 92 gauge ≈ 23 µm.</p>
 <div class="example"><strong>Example.</strong> A US datasheet gives OTR = 0.05 cm³/100 in²·day for a 48-gauge metallised PET. In metric: 0.05 × 15.5 = 0.78 cm³/m²·day for that film.</div>
 
-<h2>Normalising by thickness</h2>
+<h2 id="normalising-by-thickness">Normalising by thickness</h2>
 <p>For a homogeneous polymer, transmission rate × thickness is constant at the same conditions. A value at one thickness converts to another as</p>
 <div class="formula">TR(t₂) = TR(t₁) × t₁ / t₂</div>
 <p>Kuraray, for example, quotes EVOH OTR "per 20 µm" (cm³·20 µm/m²·day·atm). For a 5 µm EVOH layer that value is multiplied by 20/5 = 4.</p>
 <div class="note"><strong>Do not normalise coatings.</strong> Metallised, AlO<sub>x</sub> and SiO<sub>x</sub> films owe their barrier to a coating tens of nanometres thick. Their transmission rate does not scale with the substrate thickness, so it must be used as measured.</div>
 
-<h2>Normalising by driving force</h2>
+<h2 id="normalising-by-driving-force">Normalising by driving force</h2>
 <p>For water vapour the driving force is the vapour-pressure difference, p<sub>sat</sub>(T) × ΔRH. Two WVTR values at the same temperature but different RH can be compared by scaling with ΔRH — for non-hygroscopic polymers only. 38 °C/90 % RH and 23 °C/85 % RH differ in both temperature and driving force; converting between them needs the Arrhenius law as well (see <a href="arrhenius-barrier-temperature.html">this guide</a>).</p>
 
-<h2>Common pitfalls</h2>
+<h2 id="common-pitfalls">Common pitfalls</h2>
 <ul>
 <li>Mixing a per-20 µm EVOH value with a per-film value of another layer.</li>
 <li>Comparing OTR at 0 % RH with OTR at 85 % RH for EVOH or polyamide — the difference can be an order of magnitude.</li>
@@ -85,16 +81,19 @@
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
 <a class="cta" href="../#/calc">Enter your layers in the calculator →</a>
-<h2>Related guides</h2>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#transmission-rate-permeance-and-permeability">Transmission rate, permeance and permeability</a></li><li><a href="#area-and-gauge-conversions">Area and gauge conversions</a></li><li><a href="#normalising-by-thickness">Normalising by thickness</a></li><li><a href="#normalising-by-driving-force">Normalising by driving force</a></li><li><a href="#common-pitfalls">Common pitfalls</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/calc">Enter your layers in the calculator →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
 <div class="cards">
-<a class="card" href="wvtr-multilayer-calculation.html"><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p></a>
-<a class="card" href="barrier-test-methods.html"><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p></a>
-<a class="card" href="arrhenius-barrier-temperature.html"><h2>Predicting barrier performance at other temperatures (Arrhenius)</h2><p>How WVTR and OTR change with temperature, how to fit an activation energy from datasheet values, why two temperatures are not enough, and how to estimate a whole laminate.</p></a>
-</div>
-</main>
-<footer>
+<a class="card g-card" href="wvtr-multilayer-calculation.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p><span class="g-more">4 min read <b>→</b></span></a>
+<a class="card g-card" href="barrier-glossary.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>Barrier packaging glossary</h2><p>Short definitions of the terms used in barrier packaging and in this calculator: WVTR, OTR, permeance, permeability, activation energy, water activity, GAB isotherm, BIF, optical density and more.</p><span class="g-more">2 min read <b>→</b></span></a>
+<a class="card g-card" href="barrier-test-methods.html" data-cat="Testing"><span class="g-tag">Testing</span><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p><span class="g-more">2 min read <b>→</b></span></a>
+</div></section>
+<footer class="g-foot">
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
+<script src="guides.js" defer></script>
 </body>
 </html>

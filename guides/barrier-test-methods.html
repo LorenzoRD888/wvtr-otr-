@@ -23,7 +23,7 @@
  "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/barrier-test-methods.html"}
 </script>
 </head>
-<body>
+<body class="g-body">
 <link rel="stylesheet" href="../css/site-header.css">
 <header class="app-hdr">
   <div class="hdr-top">
@@ -42,13 +42,9 @@
   <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
 </header>
 <script src="../js/site-header.js" defer></script>
-<main>
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
-<h1>WVTR and OTR test methods compared</h1>
-<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 7 min read</p>
-<p class="lead">A barrier value without its test method and conditions is half a number. Different methods use different sensors, ranges and conditions, and the results of two methods on the same film can differ noticeably.</p>
-
-<h2>Water vapour (WVTR / MVTR)</h2>
+<header class="g-hero"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › Testing</div><span class="g-tag">Testing</span><h1>WVTR and OTR test methods compared</h1><p class="lead">A barrier value without its test method and conditions is half a number. Different methods use different sensors, ranges and conditions, and the results of two methods on the same film can differ noticeably.</p><p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 7 min read</p></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
+<h2 id="water-vapour-wvtr-mvtr">Water vapour (WVTR / MVTR)</h2>
 <table>
 <tr><th>Standard</th><th>Principle</th><th>Notes</th></tr>
 <tr><td>ASTM F1249</td><td>Modulated infrared sensor measures water vapour carried by dry nitrogen</td><td>Most common for packaging films; typically run at 37.8 °C/90 % RH</td></tr>
@@ -60,7 +56,7 @@
 
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<h2>Oxygen (OTR)</h2>
+<h2 id="oxygen-otr">Oxygen (OTR)</h2>
 <table>
 <tr><th>Standard</th><th>Principle</th><th>Notes</th></tr>
 <tr><td>ASTM D3985</td><td>Coulometric sensor, dry conditions</td><td>Reference method for films, usually 23 °C/0 % RH</td></tr>
@@ -70,7 +66,7 @@
 <tr><td>ASTM F2622</td><td>Various sensors</td><td>Alternative to D3985</td></tr>
 </table>
 
-<h2>Why results differ</h2>
+<h2 id="why-results-differ">Why results differ</h2>
 <ul>
 <li><strong>Conditions.</strong> 38 °C/90 % RH and 23 °C/85 % RH can differ by a factor of three or more in WVTR.</li>
 <li><strong>Which side faces the humidity.</strong> For asymmetric laminates with a hygroscopic layer, the orientation in the cell changes the result.</li>
@@ -79,9 +75,9 @@
 <li><strong>Sample damage.</strong> Creases and pinholes from handling dominate high-barrier results.</li>
 </ul>
 
-<h2>How the calculator uses the method</h2>
+<h2 id="how-the-calculator-uses-the-method">How the calculator uses the method</h2>
 <p>Each value in the database carries its test method and conditions. The calculator can filter materials by method, and it only offers test conditions common to every layer, so that a laminate is never calculated from values measured under different conditions.</p>
-<h2>Converting a result to another standard</h2>
+<h2 id="converting-a-result-to-another-standard">Converting a result to another standard</h2>
 <p>The <a href="../#/standards">Test Standards tool</a> takes a WVTR result and estimates what other standards would read at their typical conditions. It separates the part of the uncertainty that comes from temperature and humidity, which can be calculated from the material's own data, from the part that comes from the measuring principle, which is only estimated. A reference film measured in your own laboratory narrows the second part.</p>
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
@@ -90,16 +86,19 @@
 <a class="cta ghost" href="../#/materials">Browse the materials database</a>
 </div>
 <p class="refs">Standards: ASTM F1249, ASTM E96/E96M, ISO 15106-1/-2/-3, ISO 2528, ASTM D3985, ASTM F1927, ASTM F2622, ISO 15105-1/-2.</p>
-<h2>Related guides</h2>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#water-vapour-wvtr-mvtr">Water vapour (WVTR / MVTR)</a></li><li><a href="#oxygen-otr">Oxygen (OTR)</a></li><li><a href="#why-results-differ">Why results differ</a></li><li><a href="#how-the-calculator-uses-the-method">How the calculator uses the method</a></li><li><a href="#converting-a-result-to-another-standard">Converting a result to another standard</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/standards">Compare test standards →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
 <div class="cards">
-<a class="card" href="wvtr-multilayer-calculation.html"><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p></a>
-<a class="card" href="wvtr-otr-units-conversion.html"><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p></a>
-<a class="card" href="arrhenius-barrier-temperature.html"><h2>Predicting barrier performance at other temperatures (Arrhenius)</h2><p>How WVTR and OTR change with temperature, how to fit an activation energy from datasheet values, why two temperatures are not enough, and how to estimate a whole laminate.</p></a>
-</div>
-</main>
-<footer>
+<a class="card g-card" href="convert-wvtr-otr-between-test-standards.html" data-cat="Testing"><span class="g-tag">Testing</span><h2>Convert WVTR and OTR between test standards (ASTM F1249, E96, ISO 15106, D3985)</h2><p>How to compare a WVTR or OTR value measured with one standard against another: temperature, humidity and oxygen corrections, how each instrument reads, and the uncertainty that remains. Free calculator.</p><span class="g-more">4 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-multilayer-calculation.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p><span class="g-more">4 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-otr-units-conversion.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p><span class="g-more">2 min read <b>→</b></span></a>
+</div></section>
+<footer class="g-foot">
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
+<script src="guides.js" defer></script>
 </body>
 </html>

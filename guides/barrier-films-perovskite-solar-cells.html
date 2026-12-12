@@ -23,7 +23,7 @@
  "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/barrier-films-perovskite-solar-cells.html"}
 </script>
 </head>
-<body>
+<body class="g-body">
 <link rel="stylesheet" href="../css/site-header.css">
 <header class="app-hdr">
   <div class="hdr-top">
@@ -42,13 +42,9 @@
   <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
 </header>
 <script src="../js/site-header.js" defer></script>
-<main>
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
-<h1>Barrier films for perovskite solar cells</h1>
-<p class="meta">By Lorenzo Venturelli · Updated 10 December 2026 · 6 min read</p>
-<p class="lead">Perovskite absorbers degrade in contact with moisture and oxygen, so a flexible module is only as durable as its barrier. The required water vapour transmission rate is orders of magnitude below what food packaging films provide.</p>
-
-<h2>How low is low enough?</h2>
+<header class="g-hero"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › Materials</div><span class="g-tag">Materials</span><h1>Barrier films for perovskite solar cells</h1><p class="lead">Perovskite absorbers degrade in contact with moisture and oxygen, so a flexible module is only as durable as its barrier. The required water vapour transmission rate is orders of magnitude below what food packaging films provide.</p><p class="meta">By Lorenzo Venturelli · Updated 10 December 2026 · 6 min read</p></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
+<h2 id="how-low-is-low-enough">How low is low enough?</h2>
 <table class="req">
 <tr><th>Application</th><th>WVTR (g/m²·day)</th><th>Notes</th></tr>
 <tr><td>Food packaging, high barrier</td><td>0.1 – 1</td><td>metallised or AlOx/SiOx films</td></tr>
@@ -59,7 +55,7 @@
 
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<h2>Which barriers reach it</h2>
+<h2 id="which-barriers-reach-it">Which barriers reach it</h2>
 <ul>
 <li><strong>Single oxide-coated films</strong> (AlOx, SiOx on PET): in the WVTR/OTR Calculator database the best transparent oxide-coated films reach about 0.05 g/m²·day at 38–40 °C / 90 % RH. That is one to four orders of magnitude too high for perovskite.</li>
 <li><strong>Multilayer inorganic/organic stacks</strong> (oxide / polymer / oxide…, ALD or sputtered): the route to 10⁻⁴ and below in a flexible format. Few products publish a datasheet with the value and the method.</li>
@@ -67,7 +63,7 @@
 <li><strong>Metallised or foil laminates</strong>: excellent barrier but opaque — only for the back side.</li>
 </ul>
 
-<h2>Testing below 10⁻³</h2>
+<h2 id="testing-below-10">Testing below 10⁻³</h2>
 <p>Standard WVTR instruments stop around 10⁻⁴ g/m²·day [2]. Below that, use high-sensitivity instruments (coulometric or mass-spectrometric) or the calcium test, and always report temperature, humidity and the method. Damp heat at 85 °C / 85 % RH (IEC 61215) is the reference durability test for modules.</p>
 
 
@@ -78,16 +74,19 @@
 </div>
 <p class="note">Do you make an ultra-barrier film with a public datasheet? <a href="mailto:wvtrotrcalculator@gmail.com?subject=Ultra-barrier%20film">Send it</a> and it will be listed with a link to your datasheet.</p>
 <p class="refs">[1] EES Solar (2025), perovskite encapsulation requirements. [2] Encapsulation and Stability Testing of Perovskite Solar Cells for Real Life Applications, ACS Materials Au (2022). [3] Encapsulation of Organic and Perovskite Solar Cells: A Review, Coatings (2019). [4] Perovskite solar cell modules: understanding the device degradation via damp heat testing, Solar Energy (2024), doi:10.1016/j.solener.2024.113174.</p>
-<h2>Related guides</h2>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#how-low-is-low-enough">How low is low enough?</a></li><li><a href="#which-barriers-reach-it">Which barriers reach it</a></li><li><a href="#testing-below-10">Testing below 10⁻³</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/calc">Calculate a PV barrier stack →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
 <div class="cards">
-<a class="card" href="wvtr-multilayer-calculation.html"><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p></a>
-<a class="card" href="wvtr-otr-units-conversion.html"><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p></a>
-<a class="card" href="barrier-test-methods.html"><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p></a>
-</div>
-</main>
-<footer>
+<a class="card g-card" href="metallised-and-oxide-coated-films.html" data-cat="Materials"><span class="g-tag">Materials</span><h2>Metallised and AlOx/SiOx-coated films: how their barrier works</h2><p>Why metallised and oxide-coated films reach high barrier with a few tens of nanometres, what optical density means, and why flexing and lamination can destroy the barrier.</p><span class="g-more">2 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-multilayer-calculation.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p><span class="g-more">4 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-otr-units-conversion.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p><span class="g-more">2 min read <b>→</b></span></a>
+</div></section>
+<footer class="g-foot">
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
+<script src="guides.js" defer></script>
 </body>
 </html>

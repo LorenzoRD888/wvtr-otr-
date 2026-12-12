@@ -23,7 +23,7 @@
  "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/convert-wvtr-otr-between-test-standards.html"}
 </script>
 </head>
-<body>
+<body class="g-body">
 <link rel="stylesheet" href="../css/site-header.css">
 <header class="app-hdr">
   <div class="hdr-top">
@@ -42,18 +42,14 @@
   <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
 </header>
 <script src="../js/site-header.js" defer></script>
-<main>
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
-<h1>Converting WVTR and OTR between test standards</h1>
-<p class="meta">By Lorenzo Venturelli · Updated 10 December 2026 · 6 min read</p>
-<p class="lead">Two datasheets give the water vapour transmission rate of similar films, one measured with ASTM F1249 at 38 °C / 90 % RH, the other with a cup method at 23 °C / 50 % RH. Which film is better? The numbers cannot be compared directly, but most of the difference can be calculated.</p>
-
+<header class="g-hero"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › Testing</div><span class="g-tag">Testing</span><h1>Converting WVTR and OTR between test standards</h1><p class="lead">Two datasheets give the water vapour transmission rate of similar films, one measured with ASTM F1249 at 38 °C / 90 % RH, the other with a cup method at 23 °C / 50 % RH. Which film is better? The numbers cannot be compared directly, but most of the difference can be calculated.</p><p class="meta">By Lorenzo Venturelli · Updated 10 December 2026 · 6 min read</p></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
 <div class="cta-row">
 <a class="cta" href="../#/standards">Open the Test Standards tool →</a>
 <a class="cta ghost" href="barrier-test-methods.html">How the methods work</a>
 </div>
 
-<h2>Three reasons two standards disagree</h2>
+<h2 id="three-reasons-two-standards-disagree">Three reasons two standards disagree</h2>
 <ul>
 <li><strong>Test conditions.</strong> Temperature, humidity and, for oxygen, the oxygen content of the test gas. This part can be calculated.</li>
 <li><strong>How the instrument reads.</strong> An infrared sensor, an electrolytic cell, a humidity sensor and a balance do not see the same thing in the same way. This part can only be estimated.</li>
@@ -63,7 +59,7 @@
 
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<h2>Water vapour: the conversion</h2>
+<h2 id="water-vapour-the-conversion">Water vapour: the conversion</h2>
 <p>For water vapour, three factors change between standards:</p>
 <ol>
 <li><strong>Temperature</strong>, with the Arrhenius law. At constant relative humidity the apparent activation energy includes the rise of the vapour pressure with temperature, so WVTR grows quickly with temperature.</li>
@@ -72,7 +68,7 @@
 </ol>
 <p class="note">WVTR₂ = WVTR₁ · exp[−E<sub>a</sub>/R · (1/T₂ − 1/T₁)] · (ΔRH₂ / ΔRH₁) · exp[β · (RH̅₂ − RH̅₁)]</p>
 
-<h2>Worked example</h2>
+<h2 id="worked-example">Worked example</h2>
 <p>A PET film reads 8 g/m²·day with ASTM E96 procedure A (23 °C, 50 % RH outside, desiccant inside). What would ISO 2528 tropical (38 °C, 90 % RH) give?</p>
 <table>
 <tr><th>Step</th><th>Factor</th></tr>
@@ -83,14 +79,14 @@
 </table>
 <p>Both instruments are cups, so a margin of about ±10 % is added for the method, and the activation energy carries its own uncertainty. The likely range is about 25–39 g/m²·day: a fourfold difference that comes entirely from the test, not from the film.</p>
 
-<h2>Oxygen: what changes</h2>
+<h2 id="oxygen-what-changes">Oxygen: what changes</h2>
 <ul>
 <li><strong>Temperature</strong> acts as for water vapour, with the activation energy for oxygen.</li>
 <li><strong>Oxygen content of the test gas.</strong> The rate is proportional to the oxygen partial pressure. A test with air (about 21 % oxygen) reads about one fifth of a test with pure oxygen; values per atmosphere already remove this.</li>
 <li><strong>Humidity</strong> does not drive oxygen through the film, but it changes the film. EVOH and polyamide become much more permeable to oxygen when wet, while polyolefins and PET hardly change. An OTR value for EVOH without its humidity cannot be converted reliably.</li>
 </ul>
 
-<h2>How the instruments read</h2>
+<h2 id="how-the-instruments-read">How the instruments read</h2>
 <table>
 <tr><th>Principle</th><th>Standards</th><th>Note</th></tr>
 <tr><td>Infrared sensor</td><td>ASTM F1249, ISO 15106-2</td><td>Calibrated with a reference film (relative)</td></tr>
@@ -103,7 +99,7 @@
 </table>
 <p>There is no single correction factor between principles: the differences depend on the material and the laboratory. The calculator therefore does not move the value for the method; it widens the range, by about ±10 % between instruments of the same type and ±25 % between different principles. These margins are working assumptions, stated as such.</p>
 
-<h2>How to reduce the uncertainty</h2>
+<h2 id="how-to-reduce-the-uncertainty">How to reduce the uncertainty</h2>
 <ul>
 <li>Use the material’s own data at several temperatures, so its own activation energy replaces the typical value.</li>
 <li>Always report humidity with OTR and both humidities with WVTR.</li>
@@ -119,16 +115,19 @@
 <a class="cta ghost" href="arrhenius-barrier-temperature.html">Temperature and Arrhenius</a>
 </div>
 <p class="refs">Standards: ASTM F1249, ASTM F3299, ASTM E398, ASTM E96/E96M, ISO 15106-1/-2/-3, ISO 2528, DIN 53122-1, JIS Z0208, ASTM D3985, ASTM F1927, ASTM F2622, ASTM F3136, ASTM D1434, ISO 15105-1/-2.</p>
-<h2>Related guides</h2>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#three-reasons-two-standards-disagree">Three reasons two standards disagree</a></li><li><a href="#water-vapour-the-conversion">Water vapour: the conversion</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#oxygen-what-changes">Oxygen: what changes</a></li><li><a href="#how-the-instruments-read">How the instruments read</a></li><li><a href="#how-to-reduce-the-uncertainty">How to reduce the uncertainty</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/standards">Open the Test Standards tool →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
 <div class="cards">
-<a class="card" href="wvtr-multilayer-calculation.html"><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p></a>
-<a class="card" href="wvtr-otr-units-conversion.html"><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p></a>
-<a class="card" href="barrier-test-methods.html"><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p></a>
-</div>
-</main>
-<footer>
+<a class="card g-card" href="barrier-test-methods.html" data-cat="Testing"><span class="g-tag">Testing</span><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p><span class="g-more">2 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-multilayer-calculation.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p><span class="g-more">4 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-otr-units-conversion.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p><span class="g-more">2 min read <b>→</b></span></a>
+</div></section>
+<footer class="g-foot">
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
+<script src="guides.js" defer></script>
 </body>
 </html>

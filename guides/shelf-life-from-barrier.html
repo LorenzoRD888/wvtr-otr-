@@ -23,7 +23,7 @@
  "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/shelf-life-from-barrier.html"}
 </script>
 </head>
-<body>
+<body class="g-body">
 <link rel="stylesheet" href="../css/site-header.css">
 <header class="app-hdr">
   <div class="hdr-top">
@@ -42,13 +42,9 @@
   <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
 </header>
 <script src="../js/site-header.js" defer></script>
-<main>
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
-<h1>Estimating shelf life from WVTR and OTR</h1>
-<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 7 min read</p>
-<p class="lead">For many dry or fatty foods, the end of shelf life is set by how much water or oxygen gets into the pack. If you know how much the product can tolerate and how fast the package lets it in, you get a first estimate of shelf life before any storage test.</p>
-
-<h2>1. Define the critical limit</h2>
+<header class="g-hero"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › Applications</div><span class="g-tag">Applications</span><h1>Estimating shelf life from WVTR and OTR</h1><p class="lead">For many dry or fatty foods, the end of shelf life is set by how much water or oxygen gets into the pack. If you know how much the product can tolerate and how fast the package lets it in, you get a first estimate of shelf life before any storage test.</p><p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 7 min read</p></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
+<h2 id="1-define-the-critical-limit">1. Define the critical limit</h2>
 <ul>
 <li><strong>Moisture-sensitive products</strong> (biscuits, crisps, cereals, powders): the moisture content, or water activity, at which texture or flow is lost. Example: biscuits go soft above roughly 5 % moisture.</li>
 <li><strong>Oxygen-sensitive products</strong> (nuts, coffee, fatty snacks): the amount of oxygen the product can absorb before rancidity is detectable, often expressed per kg of fat.</li>
@@ -56,21 +52,21 @@
 
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<h2>2. Convert the barrier to storage conditions</h2>
+<h2 id="2-convert-the-barrier-to-storage-conditions">2. Convert the barrier to storage conditions</h2>
 <p>Datasheet WVTR is measured at 38 °C/90 % RH; the product is stored, for example, at 25 °C/60 % RH. Two corrections are needed:</p>
 <ul>
 <li><strong>Temperature</strong> — with the Arrhenius law (see <a href="arrhenius-barrier-temperature.html">this guide</a>).</li>
 <li><strong>Driving force</strong> — WVTR is proportional to the vapour-pressure difference across the film, p<sub>sat</sub>(T)·(RH<sub>out</sub> − RH<sub>in</sub>). Inside a pack of dry product the RH is low, but it rises as the product absorbs water, so the ingress slows down over time.</li>
 </ul>
 
-<h2>3. Integrate over time</h2>
+<h2 id="3-integrate-over-time">3. Integrate over time</h2>
 <p>As a first approximation, with a constant driving force:</p>
 <div class="formula">t<sub>shelf</sub> ≈ (M<sub>crit</sub> − M<sub>0</sub>) · W<sub>dry</sub> / (WVTR<sub>storage</sub> · A)</div>
 <div class="example"><strong>Example.</strong> 100 g of biscuits at 2 % moisture, critical at 5 %: about 3 g of water may enter. Pack area 0.06 m², WVTR at storage conditions 1.0 g/m²·day → about 3 / (1.0 × 0.06) = 50 days. Halving the WVTR doubles the estimate.</div>
 <p>A better estimate follows the product's sorption isotherm (for example the GAB model), which links moisture content to water activity and therefore to the RH inside the pack. The calculator's shelf-life module integrates this day by day.</p>
 <p>For oxygen, the equivalent budget is the oxygen the product may absorb divided by the daily ingress, OTR × A × p(O<sub>2</sub>): with air outside, 0.21 atm.</p>
 
-<h2>4. Give a range, not a number</h2>
+<h2 id="4-give-a-range-not-a-number">4. Give a range, not a number</h2>
 <p>Inter-laboratory reproducibility of WVTR and OTR measurements is typically ±10–20 %. The temperature conversion adds its own uncertainty, and seals, folds and headspace exchange add more. The shelf-life module re-runs the simulation with the barrier rate ±15 % (adjustable) and shows the resulting range. Use the lower end for decisions.</p>
 
 <div class="note">These models describe ingress through the film. Leaking seals, pinholes from flex cracking, and residual oxygen in the headspace are frequent real causes of early failure. Confirm with accelerated and real-time storage tests.</div>
@@ -80,16 +76,19 @@
 <a class="cta" href="../#/shelflife">Open the shelf-life calculator →</a>
 
 <p class="refs">Further reading: Robertson, <em>Food Packaging: Principles and Practice</em> (shelf-life chapters); Labuza, "Moisture sorption: practical aspects of isotherm measurement and use"; van den Berg & Bruin, GAB model (1981).</p>
-<h2>Related guides</h2>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#1-define-the-critical-limit">1. Define the critical limit</a></li><li><a href="#2-convert-the-barrier-to-storage-conditions">2. Convert the barrier to storage conditions</a></li><li><a href="#3-integrate-over-time">3. Integrate over time</a></li><li><a href="#4-give-a-range-not-a-number">4. Give a range, not a number</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/shelflife">Open the shelf-life calculator →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
 <div class="cards">
-<a class="card" href="wvtr-multilayer-calculation.html"><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p></a>
-<a class="card" href="wvtr-otr-units-conversion.html"><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p></a>
-<a class="card" href="barrier-test-methods.html"><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p></a>
-</div>
-</main>
-<footer>
+<a class="card g-card" href="pharmaceutical-blister-mvtr.html" data-cat="Applications"><span class="g-tag">Applications</span><h2>Pharmaceutical blister barrier: PVC, PVdC, Aclar and Alu-Alu</h2><p>How blister materials compare for moisture protection, how ICH climatic zones change the requirement, and how to estimate moisture ingress per cavity.</p><span class="g-more">2 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-multilayer-calculation.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p><span class="g-more">4 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-otr-units-conversion.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p><span class="g-more">2 min read <b>→</b></span></a>
+</div></section>
+<footer class="g-foot">
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
+<script src="guides.js" defer></script>
 </body>
 </html>

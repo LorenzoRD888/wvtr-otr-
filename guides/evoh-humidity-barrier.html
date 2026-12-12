@@ -23,7 +23,7 @@
  "datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://wvtr-otr-calculator.com/guides/evoh-humidity-barrier.html"}
 </script>
 </head>
-<body>
+<body class="g-body">
 <link rel="stylesheet" href="../css/site-header.css">
 <header class="app-hdr">
   <div class="hdr-top">
@@ -42,20 +42,16 @@
   <nav class="nav-tabs" aria-label="Main"><a class="nav-tab home" href="../">Home</a><a class="nav-tab" href="../#/calc">Calculator</a><a class="nav-tab" href="../#/shelflife">Food</a><a class="nav-tab" href="../#/pharma-mvtr">Biomedical</a><a class="nav-tab" href="../#/pv-lifetime">Photovoltaic</a><a class="nav-tab" href="../#/print3d">3D Printing</a><a class="nav-tab" href="../#/materials">Database</a><a class="nav-tab active" href="../guides/" aria-current="page">Guides</a></nav>
 </header>
 <script src="../js/site-header.js" defer></script>
-<main>
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a></div>
-<h1>EVOH oxygen barrier and humidity</h1>
-<p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 6 min read</p>
-<p class="lead">Ethylene-vinyl alcohol copolymer (EVOH) is one of the best oxygen barriers among thermoplastics. Its weak point is water: the same layer that blocks oxygen extremely well when dry lets far more through when it absorbs moisture.</p>
-
-<h2>Why water matters</h2>
+<header class="g-hero"><div class="g-wrap"><div class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › Temperature &amp; humidity</div><span class="g-tag">Temperature &amp; humidity</span><h1>EVOH oxygen barrier and humidity</h1><p class="lead">Ethylene-vinyl alcohol copolymer (EVOH) is one of the best oxygen barriers among thermoplastics. Its weak point is water: the same layer that blocks oxygen extremely well when dry lets far more through when it absorbs moisture.</p><p class="meta">By Lorenzo Venturelli · Updated 8 December 2026 · 6 min read</p></div></header>
+<div class="g-wrap g-layout"><article class="g-article">
+<h2 id="why-water-matters">Why water matters</h2>
 <p>The vinyl-alcohol units form strong hydrogen bonds that pack the chains tightly; that is what blocks oxygen. Water molecules compete for those hydrogen bonds and plasticise the polymer, so the free volume and the diffusion of oxygen increase. Above roughly 75–80 % RH the effect accelerates, and the oxygen transmission rate can be several times — up to an order of magnitude — higher than at 0–65 % RH.</p>
 
 <figure class="g-anim" data-anim="evoh"><canvas aria-label="Animation: as humidity rises, water enters the EVOH layer, its chains loosen and more oxygen molecules pass" role="img"></canvas><figcaption><span class="g-anim-step"></span>Illustrative curve: the shape described in the text (flat when dry, steep above about 75 % RH, up to an order of magnitude). The real curve depends on the grade.</figcaption></figure>
 
 
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
-<h2>Ethylene content</h2>
+<h2 id="ethylene-content">Ethylene content</h2>
 <p>EVOH grades are classified by their ethylene content, typically 24–48 mol %.</p>
 <ul>
 <li><strong>Lower ethylene</strong> (24–32 mol %): best dry oxygen barrier, stiffer, more sensitive to humidity.</li>
@@ -63,7 +59,7 @@
 </ul>
 <p>Datasheets usually give OTR at 20 °C/65 % RH per 20 µm, for example 0.3–0.4 cm³·20 µm/m²·day·atm for 32 mol % grades. That number is a property of dry-ish EVOH: a design at high humidity must account for the increase.</p>
 
-<h2>Where to put EVOH in a structure</h2>
+<h2 id="where-to-put-evoh-in-a-structure">Where to put EVOH in a structure</h2>
 <p>EVOH is almost always buried between moisture barriers (polyolefins) with tie layers. The humidity it actually sees is set by the relative water resistance of the layers on each side:</p>
 <ul>
 <li>A thick polyolefin on the humid side keeps the EVOH drier.</li>
@@ -72,10 +68,10 @@
 </ul>
 <p>The calculator applies a humidity correction, P = P<sub>ref</sub>·exp(β·ΔRH), when the material entry provides the coefficient β.</p>
 
-<h2>Retort shock</h2>
+<h2 id="retort-shock">Retort shock</h2>
 <p>During retort sterilisation (around 121 °C with steam), water penetrates the package and the EVOH layer becomes saturated. Immediately after retort the OTR can be much higher than before, and it recovers only slowly as the layer dries out — over days to weeks, and not always completely. Retortable structures use thicker polyolefin protection, specific retort grades or desiccant-containing layers to limit this.</p>
 
-<h2>Practical checklist</h2>
+<h2 id="practical-checklist">Practical checklist</h2>
 <ul>
 <li>Use OTR data at the RH the EVOH will actually see, not the datasheet's 65 % RH.</li>
 <li>Check the layer position against the product's water activity.</li>
@@ -85,17 +81,20 @@
 <aside class="ad-slot" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8643763701588437" data-ad-slot="7492385316" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
 <a class="cta" href="../#/calc">Model an EVOH structure →</a>
 <p class="refs">Further reading: Kuraray, EVAL™ technical brochures; Lagaron et al., "Mass transport properties of EVOH", Polymer Testing (2001); Robertson, <em>Food Packaging: Principles and Practice</em>.</p>
-<h2>Related guides</h2>
+</article>
+<aside class="g-side"><div class="g-sticky"><nav class="g-box g-toc" aria-label="On this page"><h3>On this page</h3><ol><li><a href="#why-water-matters">Why water matters</a></li><li><a href="#ethylene-content">Ethylene content</a></li><li><a href="#where-to-put-evoh-in-a-structure">Where to put EVOH in a structure</a></li><li><a href="#retort-shock">Retort shock</a></li><li><a href="#practical-checklist">Practical checklist</a></li></ol></nav><div class="g-box g-try"><h3>Try it</h3><p>Run the numbers for your own case.</p><a class="cta" href="../#/calc">Model an EVOH structure →</a></div></div></aside></div>
+
+<section class="g-wrap g-related"><h2>Related guides</h2>
 <div class="cards">
-<a class="card" href="wvtr-multilayer-calculation.html"><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p></a>
-<a class="card" href="wvtr-otr-units-conversion.html"><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p></a>
-<a class="card" href="barrier-test-methods.html"><h2>WVTR and OTR test methods compared (ASTM, ISO)</h2><p>What ASTM F1249, ASTM E96, ISO 15106, ISO 2528, ASTM D3985, ASTM F1927 and ISO 15105 measure, at which conditions, and why their results are not always interchangeable.</p></a>
-</div>
-</main>
-<footer>
+<a class="card g-card" href="arrhenius-barrier-temperature.html" data-cat="Temperature &amp; humidity"><span class="g-tag">Temperature &amp; humidity</span><h2>Predicting barrier performance at other temperatures (Arrhenius)</h2><p>How WVTR and OTR change with temperature, how to fit an activation energy from datasheet values, why two temperatures are not enough, and how to estimate a whole laminate.</p><span class="g-more">3 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-multilayer-calculation.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>How to calculate the WVTR and OTR of a multilayer film</h2><p>The series-resistance model for multilayer packaging films: formula, a worked PET/PE example, how to normalise thickness, and the cases where the simple model fails (hygroscopic layers, coatings, mismatched test conditions).</p><span class="g-more">4 min read <b>→</b></span></a>
+<a class="card g-card" href="wvtr-otr-units-conversion.html" data-cat="Fundamentals"><span class="g-tag">Fundamentals</span><h2>WVTR and OTR units: conversions and normalisation</h2><p>How to convert between g/m²·day, g/100 in²·day, cc/m²·day·atm and cc·mil/100 in²·day, and how to normalise transmission rates by thickness and pressure without mixing up permeance and permeability.</p><span class="g-more">2 min read <b>→</b></span></a>
+</div></section>
+<footer class="g-foot">
   <a href="../">Calculator</a><a href="../materials/">Materials</a><a href="./">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../sources.html">Data sources</a>
   <div>© 2026 WVTR/OTR Calculator · Lorenzo Venturelli · Engineering estimates: validate critical designs with measurements (ASTM F1249, ISO 15106, ASTM D3985, ISO 15105).</div>
 </footer>
 <script src="anim.js" defer></script>
+<script src="guides.js" defer></script>
 </body>
 </html>
